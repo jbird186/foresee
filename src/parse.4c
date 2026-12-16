@@ -749,71 +749,6 @@ static int TOTAL_DATA_SIZE
     %Token+
 }
 
-// ops_dest tok_ptr -- new_tok_ptr
-:parse_fn {
-    %Token+
-    if viewtk TKind.IDENT != {
-        error "Invalid function name\n"puts
-        1 exit
-    }
-    // -- tok_ptr
-    if swap {
-        error "Function '"puts viewtd puts "' must be defined in global scope\n"puts
-        1 exit
-    }
-
-    var int scope: {if IS_PUBLIC { NULL } else { SCOPE_STACK stack_last(int) }}
-    var &char name: {viewtd}
-
-    name scope check_name_availability_fn
-
-    var &Function entry: {name scope FN_MAP scoped_map_get}
-    name =entry@.key.name
-    scope =entry@.key.scope
-    false =entry@.is_used
-    dup =entry@.tok
-    %Token+
-
-    // Function prototype
-    if viewtk TKind.BRACE_START != {
-        NULL =entry@.def
-        return
-    }
-
-    var &Op fn_ptr: {&fn_ops_mem %Op stack_top}
-    fn_ptr =entry@.def
-    %Token+
-
-    0 =ASM_LABEL_ID
-    0 =FN_ALLOC_SIZE
-    0 =CURRENT_ALLOC_SIZE
-    0 OKind.ALLOC &fn_ops_mem op_push
-    new_local_scope
-
-    while viewtk TKind.BRACE_END != {
-        &fn_ops_mem swap parse_tok
-    }
-    %Token+
-
-    if &fn_ops_mem %Op stack_last (Token).kind OKind.RET != {
-        0 OKind.RET &fn_ops_mem op_push
-    }
-
-    // Align to 16 bytes for Windows calling convention
-    if "OS_WINDOWS" has_builtin_flag {
-        16 (FN_ALLOC_SIZE 8+ 16%)- 16% +=FN_ALLOC_SIZE
-    }
-
-    // fn_ops tok_ptr
-    pop_local_scope
-    if FN_ALLOC_SIZE {
-        FN_ALLOC_SIZE =fn_ptr@.data
-    } else {
-        OKind.NOOP =fn_ptr@.kind
-    }
-    0 OKind.EOF &fn_ops_mem op_push
-}
-
 // tok_ptr -- tok_ptr size
 :view_type_size {
     if viewtd STRUCT_MAP scoped_map_find dup slot_is_empty {
@@ -945,6 +880,122 @@ enum ViewTypeError {
         }
     }
     1 exit
+}
+
+// ops_dest tok_ptr -- new_tok_ptr
+:parse_fn {
+    %Token+
+    if viewtk TKind.IDENT != {
+        error "Invalid function name\n"puts
+        1 exit
+    }
+    // -- tok_ptr
+    if swap {
+        error "Function '"puts viewtd puts "' must be defined in global scope\n"puts
+        1 exit
+    }
+
+    var int scope: {if IS_PUBLIC { NULL } else { SCOPE_STACK stack_last(int) }}
+    var &char name: {viewtd}
+
+    name scope check_name_availability_fn
+
+    var &Function entry: {name scope FN_MAP scoped_map_get}
+    name =entry@.key.name
+    scope =entry@.key.scope
+    false =entry@.is_used
+    dup =entry@.tok
+    %Token+
+
+    if viewtk TKind.PAREN_START == {
+        %Token+
+        true =entry@.stack.enabled
+
+        STACK_EFFECT_MEM stack_top =entry@.stack.in_ptr
+        var int stack_effect_n: 0
+        while true {
+            switch viewtk {
+                case TKind.STACK_SEP, TKind.PAREN_END { break }
+            }
+
+            var &Token old_tok_ptr: {dup}
+            try_view_type
+            if {
+                old_tok_ptr error "Unrecognized type\n"puts
+                1 exit
+            }
+            else {
+                STACK_EFFECT_MEM stack_push =(&Type)
+                1+=stack_effect_n
+            }
+        }
+        stack_effect_n =entry@.stack.in_n
+
+        STACK_EFFECT_MEM stack_top =entry@.stack.out_ptr
+        if viewtk TKind.PAREN_END == {
+            0 =entry@.stack.out_n
+        } else {
+            %Token+
+
+            0 =stack_effect_n
+            while viewtk TKind.PAREN_END != {
+                var &Token old_tok_ptr: {dup}
+                try_view_type
+                if {
+                    old_tok_ptr error "Unrecognized type\n"puts
+                    1 exit
+                }
+                else {
+                    STACK_EFFECT_MEM stack_push =(&Type)
+                    1+=stack_effect_n
+                }
+            }
+            stack_effect_n =entry@.stack.out_n
+        }
+
+        %Token+
+    } else {
+        false =entry@.stack.enabled
+    }
+
+    // Function prototype
+    if viewtk TKind.BRACE_START != {
+        NULL =entry@.def
+        return
+    }
+
+    var &Op fn_ptr: {&fn_ops_mem %Op stack_top}
+    fn_ptr =entry@.def
+    %Token+
+
+    0 =ASM_LABEL_ID
+    0 =FN_ALLOC_SIZE
+    0 =CURRENT_ALLOC_SIZE
+    0 OKind.ALLOC &fn_ops_mem op_push
+    new_local_scope
+
+    while viewtk TKind.BRACE_END != {
+        &fn_ops_mem swap parse_tok
+    }
+    %Token+
+
+    if &fn_ops_mem %Op stack_last (Token).kind OKind.RET != {
+        0 OKind.RET &fn_ops_mem op_push
+    }
+
+    // Align to 16 bytes for Windows calling convention
+    if "OS_WINDOWS" has_builtin_flag {
+        16 (FN_ALLOC_SIZE 8+ 16%)- 16% +=FN_ALLOC_SIZE
+    }
+
+    // fn_ops tok_ptr
+    pop_local_scope
+    if FN_ALLOC_SIZE {
+        FN_ALLOC_SIZE =fn_ptr@.data
+    } else {
+        OKind.NOOP =fn_ptr@.kind
+    }
+    0 OKind.EOF &fn_ops_mem op_push
 }
 
 // ops_dest tok_ptr is_static -- new_tok_ptr

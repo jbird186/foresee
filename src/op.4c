@@ -2,7 +2,7 @@
 
 pub enum OKind {
     // Misc / Special
-    EOF
+    EOF: 0
     NOOP
     // Functions
     CALL

@@ -4,7 +4,7 @@
 #use "map.4c"
 
 pub enum TKind {
-    EOF
+    EOF: 0
     INT
     CHAR
     STR
@@ -35,6 +35,8 @@ pub enum TKind {
     SIZE
     CALL
     PUB
+    ASSUME
+    STACK_SEP
     PAREN_START
     PAREN_END
     BRACE_START

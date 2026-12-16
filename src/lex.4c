@@ -230,6 +230,7 @@ static &char file
     match_ident_token("union", TKind.UNION)
     match_ident_token("call", TKind.CALL)
     match_ident_token("pub", TKind.PUB)
+    match_ident_token("assume", TKind.ASSUME)
     TKind.IDENT file line &toks_mem tok_push
     return
 }
@@ -316,6 +317,9 @@ pub :lex_src {
                 else lex_tagged_ident('%', TKind.SIZE)
                 else if (viewc '/' ==) (over 1+ (char) '/' ==) & {
                     while viewc dup ('\n' !=) swap (flag) & { 1+ }
+                } else if (viewc '-' ==) (over 1+ (char) '-' ==) & {
+                    0 TKind.STACK_SEP file line &toks_mem tok_push
+                    2+
                 } else if ((viewc '-' ==) (over 1+ (char) isdigit) &) (over(char) isdigit) | {
                     view_int TKind.INT file line &toks_mem tok_push
                 }
