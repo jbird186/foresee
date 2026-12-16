@@ -169,7 +169,18 @@ pub :preprocess {
     } else {
         // -- tok_ptr
         drop nip
-        dup &out_toks_mem tok_push_clone
+        var &Token entry: {&out_toks_mem %Token stack_push}
+
+        viewtk =entry@.kind
+        viewtd =entry@.data
+        if expansion_depth {
+            expansion_origin@.file_idx =entry@.file_idx
+            expansion_origin@.line =entry@.line
+        } else {
+            viewtf =entry@.file_idx
+            viewtl =entry@.line
+        }
+
         %Token+
     }
 }
@@ -494,7 +505,13 @@ pub :use_file {
             1 -=scope_depth
             &scope_stack stack_shrink
         }
-        dup &out_toks_mem tok_push_clone
+
+        var &Token entry: {&out_toks_mem %Token stack_push}
+        viewtk =entry@.kind
+        viewtd =entry@.data
+        viewtf =entry@.file_idx
+        viewtl =entry@.line
+
         %Token+
     }
 }

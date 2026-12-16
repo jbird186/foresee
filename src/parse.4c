@@ -882,6 +882,60 @@ enum ViewTypeError {
     1 exit
 }
 
+// Starting at (and assuming) the open paren
+// tok_ptr &StackEffect -- new_tok_ptr
+:parse_stack_effect {
+    var &StackEffect effect: {}
+
+    %Token+
+    true =effect@.enabled
+
+    STACK_EFFECT_MEM stack_top =effect@.in_ptr
+    var int stack_effect_n: 0
+    while true {
+        switch viewtk {
+            case TKind.STACK_SEP, TKind.PAREN_END { break }
+        }
+
+        var &Token old_tok_ptr: {dup}
+        try_view_type
+        if {
+            old_tok_ptr error "Unrecognized type\n"puts
+            1 exit
+        }
+        else {
+            STACK_EFFECT_MEM stack_push =(&Type)
+            1+=stack_effect_n
+        }
+    }
+    stack_effect_n =effect@.in_n
+
+    STACK_EFFECT_MEM stack_top =effect@.out_ptr
+    if viewtk TKind.PAREN_END == {
+        0 =effect@.out_n
+        %Token+
+        return
+    }
+    %Token+
+
+    0 =stack_effect_n
+    while viewtk TKind.PAREN_END != {
+        var &Token old_tok_ptr: {dup}
+        try_view_type
+        if {
+            old_tok_ptr error "Unrecognized type\n"puts
+            1 exit
+        }
+        else {
+            STACK_EFFECT_MEM stack_push =(&Type)
+            1+=stack_effect_n
+        }
+    }
+    stack_effect_n =effect@.out_n
+
+    %Token+
+}
+
 // ops_dest tok_ptr -- new_tok_ptr
 :parse_fn {
     %Token+
@@ -908,52 +962,7 @@ enum ViewTypeError {
     %Token+
 
     if viewtk TKind.PAREN_START == {
-        %Token+
-        true =entry@.stack.enabled
-
-        STACK_EFFECT_MEM stack_top =entry@.stack.in_ptr
-        var int stack_effect_n: 0
-        while true {
-            switch viewtk {
-                case TKind.STACK_SEP, TKind.PAREN_END { break }
-            }
-
-            var &Token old_tok_ptr: {dup}
-            try_view_type
-            if {
-                old_tok_ptr error "Unrecognized type\n"puts
-                1 exit
-            }
-            else {
-                STACK_EFFECT_MEM stack_push =(&Type)
-                1+=stack_effect_n
-            }
-        }
-        stack_effect_n =entry@.stack.in_n
-
-        STACK_EFFECT_MEM stack_top =entry@.stack.out_ptr
-        if viewtk TKind.PAREN_END == {
-            0 =entry@.stack.out_n
-        } else {
-            %Token+
-
-            0 =stack_effect_n
-            while viewtk TKind.PAREN_END != {
-                var &Token old_tok_ptr: {dup}
-                try_view_type
-                if {
-                    old_tok_ptr error "Unrecognized type\n"puts
-                    1 exit
-                }
-                else {
-                    STACK_EFFECT_MEM stack_push =(&Type)
-                    1+=stack_effect_n
-                }
-            }
-            stack_effect_n =entry@.stack.out_n
-        }
-
-        %Token+
+        &entry@.stack parse_stack_effect
     } else {
         false =entry@.stack.enabled
     }
@@ -974,10 +983,7 @@ enum ViewTypeError {
     0 OKind.ALLOC &fn_ops_mem op_push
     new_local_scope
 
-    while viewtk TKind.BRACE_END != {
-        &fn_ops_mem swap parse_tok
-    }
-    %Token+
+    &fn_ops_mem swap parse_until(TKind.BRACE_END) nip
 
     if &fn_ops_mem %Op stack_last (Token).kind OKind.RET != {
         0 OKind.RET &fn_ops_mem op_push
@@ -1620,7 +1626,6 @@ enum ViewTypeError {
 pub :parse_out_toks {
     // -- tok_ptr
     &out_toks_mem %int+
-
     while viewtk TKind.EOF != {
         if viewtk is_tok_allowed_outside_main not {
             error "Unexpected token of type "puts viewtk put " outside of 'main'\n"puts

@@ -1,12 +1,15 @@
 #use "stdstr.4c"
 #use "config.4c"
 
+#macro HASH_INIT { 2166136261 }
+#macro HASH_MIXER { 16777619 }
+
 // FNV-1a
-// str_ptr -- int
-:hash {
-    var int res: 2166136261
+// &char -- int
+pub :hash {
+    var int res: HASH_INIT
     while dup(char) {
-        dup(char) res^ 16777619* =res
+        dup(char) res^ HASH_MIXER* =res
         1+
     }
     drop

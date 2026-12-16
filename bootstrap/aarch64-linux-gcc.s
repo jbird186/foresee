@@ -1098,14 +1098,21 @@ f_288:
     str     x0, [x12, #-8]
     sub     x12, x12, 8
     bl      f_2890
+    adrp    x0, b_4816
+    add     x0, x0, :lo12:b_4816
+    ldrb    w0, [x0]
     add     x12, x12, 8
+    cbz     x0, .l_288_3
     bl      f_4359
+    b       .l_288_2
+.l_288_3:
+.l_288_2:
     adrp    x0, bsp
     add     x0, x0, :lo12:bsp
     add     x0, x0, #65536
     sub     x0, x0, x12
     lsr     x0, x0, #3
-    cbz     x0, .l_288_3
+    cbz     x0, .l_288_5
     adrp    x0, b_10678
     add     x0, x0, :lo12:b_10678
     str     x0, [x12, #-8]
@@ -1124,9 +1131,9 @@ f_288:
     str     x0, [x12, #-8]
     sub     x12, x12, 8
     bl      f_6317
-    b       .l_288_2
-.l_288_3:
-.l_288_2:
+    b       .l_288_4
+.l_288_5:
+.l_288_4:
     adrp    x0, b_261
     add     x0, x0, :lo12:b_261
     ldr     x0, [x0]
@@ -1135,7 +1142,7 @@ f_288:
     ldr     x1, [x12, #-8]
     cmp     x1, x0
     cset    w0, ne
-    cbz     x0, .l_288_5
+    cbz     x0, .l_288_7
     adrp    x0, b_15202
     add     x0, x0, :lo12:b_15202
     str     x0, [x12, #-8]
@@ -1152,9 +1159,9 @@ f_288:
     str     x0, [x12, #-8]
     sub     x12, x12, 8
     bl      f_6317
-    b       .l_288_4
-.l_288_5:
-.l_288_4:
+    b       .l_288_6
+.l_288_7:
+.l_288_6:
     mov     sp, x29
     ldp     x29, x30, [sp], #16
     ret
@@ -7150,6 +7157,7 @@ f_2175:
 f_2212:
     stp     x29, x30, [sp, #-16]!
     mov     x29, sp
+    sub     sp, sp, #8
     bl      f_2175
     ldr     x0, [x12]
     str     x0, [x12, #-8]
@@ -7259,17 +7267,57 @@ f_2212:
     b       .l_2212_3
 .l_2212_5:
 .l_2212_3:
-    ldr     x0, [x12]
-    str     x0, [x12, #-8]
     adrp    x0, b_8065
     add     x0, x0, :lo12:b_8065
+    str     x0, [x12, #-8]
+    ldr     x0, =15
     str     x0, [x12, #-16]
     sub     x12, x12, 16
-    bl      f_6343
-    ldr     x0, =15
+    bl      f_1729
+    sub     x0, x29, #8
     ldr     x1, [x12]
+    str     x1, [x0]
+    add     x12, x12, 8
+    bl      f_2175
+    sub     x0, x29, #8
+    ldr     x0, [x0]
+    ldr     x1, [x12]
+    strb    w1, [x0]
+    add     x12, x12, 8
+    bl      f_6176
+    sub     x0, x29, #8
+    ldr     x0, [x0]
+    str     x0, [x12, #-8]
+    ldr     x0, =1
+    ldr     x1, [x12, #-8]
     add 	x0, x1, x0
-    str     x0, [x12]
+    ldr     x1, [x12]
+    str     x1, [x0]
+    add     x12, x12, 8
+    bl      f_1274
+    sub     x0, x29, #8
+    ldr     x0, [x0]
+    str     x0, [x12, #-8]
+    ldr     x0, =9
+    ldr     x1, [x12, #-8]
+    add 	x0, x1, x0
+    ldr     x1, [x12]
+    strh    w1, [x0]
+    add     x12, x12, 8
+    bl      f_2950
+    sub     x0, x29, #8
+    ldr     x0, [x0]
+    str     x0, [x12, #-8]
+    ldr     x0, =11
+    ldr     x1, [x12, #-8]
+    add 	x0, x1, x0
+    ldr     x1, [x12]
+    str     w1, [x0]
+    ldr     x0, =15
+    ldr     x1, [x12, #8]
+    add 	x0, x1, x0
+    str     x0, [x12, #8]
+    add     x12, x12, 8
 .l_2212_0:
     mov     sp, x29
     ldp     x29, x30, [sp], #16
@@ -7406,7 +7454,7 @@ f_2230:
 f_2420:
     stp     x29, x30, [sp, #-16]!
     mov     x29, sp
-    sub     sp, sp, #1
+    sub     sp, sp, #9
     bl      f_2175
     sub     x0, x29, #1
     ldr     x1, [x12]
@@ -7439,14 +7487,93 @@ f_2420:
 .l_2420_1:
     ldr     x0, [x12, #8]
     str     x0, [x12, #16]
-    add     x12, x12, 16
-    ldr     x0, [x12]
-    str     x0, [x12, #-8]
     adrp    x0, b_8065
     add     x0, x0, :lo12:b_8065
+    str     x0, [x12, #8]
+    ldr     x0, =15
+    str     x0, [x12]
+    bl      f_1729
+    sub     x0, x29, #9
+    ldr     x1, [x12]
+    str     x1, [x0]
+    add     x12, x12, 8
+    bl      f_2175
+    sub     x0, x29, #9
+    ldr     x0, [x0]
+    ldr     x1, [x12]
+    strb    w1, [x0]
+    add     x12, x12, 8
+    bl      f_6176
+    sub     x0, x29, #9
+    ldr     x0, [x0]
+    str     x0, [x12, #-8]
+    ldr     x0, =1
+    ldr     x1, [x12, #-8]
+    add 	x0, x1, x0
+    ldr     x1, [x12]
+    str     x1, [x0]
+    adrp    x0, b_3575
+    add     x0, x0, :lo12:b_3575
+    ldr     x0, [x0]
+    add     x12, x12, 8
+    cbz     x0, .l_2420_3
+    adrp    x0, b_4763
+    add     x0, x0, :lo12:b_4763
+    ldr     x0, [x0]
+    str     x0, [x12, #-8]
+    ldr     x0, =9
+    ldr     x1, [x12, #-8]
+    add 	x0, x1, x0
+    ldrh    w0, [x0]
+    str     x0, [x12, #-8]
+    sub     x0, x29, #9
+    ldr     x0, [x0]
     str     x0, [x12, #-16]
-    sub     x12, x12, 16
-    bl      f_6343
+    ldr     x0, =9
+    ldr     x1, [x12, #-16]
+    add 	x0, x1, x0
+    ldr     x1, [x12, #-8]
+    strh    w1, [x0]
+    adrp    x0, b_4763
+    add     x0, x0, :lo12:b_4763
+    ldr     x0, [x0]
+    str     x0, [x12, #-8]
+    ldr     x0, =11
+    ldr     x1, [x12, #-8]
+    add 	x0, x1, x0
+    ldr     w0, [x0]
+    str     x0, [x12, #-8]
+    sub     x0, x29, #9
+    ldr     x0, [x0]
+    str     x0, [x12, #-16]
+    ldr     x0, =11
+    ldr     x1, [x12, #-16]
+    add 	x0, x1, x0
+    ldr     x1, [x12, #-8]
+    str     w1, [x0]
+    b       .l_2420_2
+.l_2420_3:
+    bl      f_1274
+    sub     x0, x29, #9
+    ldr     x0, [x0]
+    str     x0, [x12, #-8]
+    ldr     x0, =9
+    ldr     x1, [x12, #-8]
+    add 	x0, x1, x0
+    ldr     x1, [x12]
+    strh    w1, [x0]
+    add     x12, x12, 8
+    bl      f_2950
+    sub     x0, x29, #9
+    ldr     x0, [x0]
+    str     x0, [x12, #-8]
+    ldr     x0, =11
+    ldr     x1, [x12, #-8]
+    add 	x0, x1, x0
+    ldr     x1, [x12]
+    str     w1, [x0]
+    add     x12, x12, 8
+.l_2420_2:
     ldr     x0, =15
     ldr     x1, [x12]
     add 	x0, x1, x0
@@ -11389,272 +11516,15 @@ f_2870:
     cset    w0, eq
     add     x12, x12, 8
     cbz     x0, .l_2870_7
-    ldr     x0, =15
-    ldr     x1, [x12]
-    add 	x0, x1, x0
-    str     x0, [x12]
-    ldr     x0, =1
-    str     x0, [x12, #-8]
-    sub     x0, x29, #24
-    ldr     x0, [x0]
-    str     x0, [x12, #-16]
-    ldr     x0, =33
-    ldr     x1, [x12, #-16]
-    add 	x0, x1, x0
-    ldr     x1, [x12, #-8]
-    strb    w1, [x0]
-    adrp    x0, b_3098
-    add     x0, x0, :lo12:b_3098
-    str     x0, [x12, #-8]
-    ldr     x0, =8
-    str     x0, [x12, #-16]
-    sub     x12, x12, 16
-    bl      f_3123
     sub     x0, x29, #24
     ldr     x0, [x0]
     str     x0, [x12, #-8]
     ldr     x0, =33
     ldr     x1, [x12, #-8]
     add 	x0, x1, x0
-    str     x0, [x12, #-8]
-    ldr     x0, =3
-    ldr     x1, [x12, #-8]
-    add 	x0, x1, x0
-    ldr     x1, [x12]
-    str     x1, [x0]
-    ldr     x0, =0
-    str     x0, [x12]
-    sub     x0, x29, #32
-    ldr     x1, [x12]
-    str     x1, [x0]
-    add     x12, x12, 8
-.l_2870_8:
-    ldr     x0, =1
-    cbz     x0, .l_2870_9
-    bl      f_2175
-    ldr     x0, [x12]
-    add     x12, x12, 8
-    str     x0, [sp, #-8]
-    ldr     x0, [sp, #-8]
-    cmp     x0, 34
-    b.lt    .l_2870_14
-    b.gt    .l_2870_11
-    b       .l_2870_12
-.l_2870_14:
-    ldr     x0, [sp, #-8]
-    cmp     x0, 32
-    b.ne    .l_2870_11
-    b       .l_2870_12
-.l_2870_12:
-    b       .l_2870_9
-    b       .l_2870_10
-.l_2870_11:
-.l_2870_10:
-    ldr     x0, [x12]
-    str     x0, [x12, #-8]
-    sub     x0, x29, #40
-    ldr     x1, [x12, #-8]
-    str     x1, [x0]
-    bl      f_3397
-    ldr     x0, [x12]
-    add     x12, x12, 8
-    cbz     x0, .l_2870_16
-    sub     x0, x29, #40
-    ldr     x0, [x0]
     str     x0, [x12, #-8]
     sub     x12, x12, 8
-    bl      f_6138
-    adrp    x0, b_8933
-    add     x0, x0, :lo12:b_8933
-    str     x0, [x12, #-8]
-    sub     x12, x12, 8
-    bl      f_6317
-    ldr     x0, =1
-    mov     x8, 93
-    svc     #0
-.l_2870_16:
-    adrp    x0, b_3098
-    add     x0, x0, :lo12:b_3098
-    str     x0, [x12, #-8]
-    ldr     x0, =8
-    str     x0, [x12, #-16]
-    sub     x12, x12, 16
-    bl      f_1729
-    ldr     x0, [x12]
-    ldr     x1, [x12, #8]
-    str     x1, [x0]
-    ldr     x0, =1
-    str     x0, [x12, #8]
-    sub     x0, x29, #32
-    str     x0, [x12]
-    ldr     x0, [x12]
-    ldr     x0, [x0]
-    ldr     x1, [x12]
-    ldr     x2, [x12, #8]
-    str     x1, [x12, #8]
-    str     x0, [x12]
-    mov     x0, x2
-    ldr     x1, [x12]
-    add 	x0, x1, x0
-    ldr     x1, [x12, #8]
-    str     x0, [x12, #8]
-    mov     x0, x1
-    ldr     x1, [x12, #8]
-    str     x1, [x0]
-    add     x12, x12, 16
-.l_2870_15:
-    b       .l_2870_8
-.l_2870_9:
-    sub     x0, x29, #32
-    ldr     x0, [x0]
-    str     x0, [x12, #-8]
-    sub     x0, x29, #24
-    ldr     x0, [x0]
-    str     x0, [x12, #-16]
-    ldr     x0, =33
-    ldr     x1, [x12, #-16]
-    add 	x0, x1, x0
-    str     x0, [x12, #-16]
-    ldr     x0, =1
-    ldr     x1, [x12, #-16]
-    add 	x0, x1, x0
-    ldr     x1, [x12, #-8]
-    strh    w1, [x0]
-    adrp    x0, b_3098
-    add     x0, x0, :lo12:b_3098
-    str     x0, [x12, #-8]
-    ldr     x0, =8
-    str     x0, [x12, #-16]
-    sub     x12, x12, 16
-    bl      f_3123
-    sub     x0, x29, #24
-    ldr     x0, [x0]
-    str     x0, [x12, #-8]
-    ldr     x0, =33
-    ldr     x1, [x12, #-8]
-    add 	x0, x1, x0
-    str     x0, [x12, #-8]
-    ldr     x0, =13
-    ldr     x1, [x12, #-8]
-    add 	x0, x1, x0
-    ldr     x1, [x12]
-    str     x1, [x0]
-    add     x12, x12, 8
-    bl      f_2175
-    ldr     x0, =34
-    ldr     x1, [x12]
-    cmp     x1, x0
-    cset    w0, eq
-    add     x12, x12, 8
-    cbz     x0, .l_2870_18
-    ldr     x0, =0
-    str     x0, [x12, #-8]
-    sub     x0, x29, #24
-    ldr     x0, [x0]
-    str     x0, [x12, #-16]
-    ldr     x0, =33
-    ldr     x1, [x12, #-16]
-    add 	x0, x1, x0
-    str     x0, [x12, #-16]
-    ldr     x0, =11
-    ldr     x1, [x12, #-16]
-    add 	x0, x1, x0
-    ldr     x1, [x12, #-8]
-    strh    w1, [x0]
-    b       .l_2870_17
-.l_2870_18:
-    ldr     x0, =15
-    ldr     x1, [x12]
-    add 	x0, x1, x0
-    str     x0, [x12]
-    ldr     x0, =0
-    str     x0, [x12, #-8]
-    sub     x0, x29, #32
-    ldr     x1, [x12, #-8]
-    str     x1, [x0]
-.l_2870_19:
-    bl      f_2175
-    ldr     x0, =34
-    ldr     x1, [x12]
-    cmp     x1, x0
-    cset    w0, ne
-    add     x12, x12, 8
-    cbz     x0, .l_2870_20
-    ldr     x0, [x12]
-    str     x0, [x12, #-8]
-    sub     x0, x29, #40
-    ldr     x1, [x12, #-8]
-    str     x1, [x0]
-    bl      f_3397
-    ldr     x0, [x12]
-    add     x12, x12, 8
-    cbz     x0, .l_2870_22
-    sub     x0, x29, #40
-    ldr     x0, [x0]
-    str     x0, [x12, #-8]
-    sub     x12, x12, 8
-    bl      f_6138
-    adrp    x0, b_8933
-    add     x0, x0, :lo12:b_8933
-    str     x0, [x12, #-8]
-    sub     x12, x12, 8
-    bl      f_6317
-    ldr     x0, =1
-    mov     x8, 93
-    svc     #0
-.l_2870_22:
-    adrp    x0, b_3098
-    add     x0, x0, :lo12:b_3098
-    str     x0, [x12, #-8]
-    ldr     x0, =8
-    str     x0, [x12, #-16]
-    sub     x12, x12, 16
-    bl      f_1729
-    ldr     x0, [x12]
-    ldr     x1, [x12, #8]
-    str     x1, [x0]
-    ldr     x0, =1
-    str     x0, [x12, #8]
-    sub     x0, x29, #32
-    str     x0, [x12]
-    ldr     x0, [x12]
-    ldr     x0, [x0]
-    ldr     x1, [x12]
-    ldr     x2, [x12, #8]
-    str     x1, [x12, #8]
-    str     x0, [x12]
-    mov     x0, x2
-    ldr     x1, [x12]
-    add 	x0, x1, x0
-    ldr     x1, [x12, #8]
-    str     x0, [x12, #8]
-    mov     x0, x1
-    ldr     x1, [x12, #8]
-    str     x1, [x0]
-    add     x12, x12, 16
-.l_2870_21:
-    b       .l_2870_19
-.l_2870_20:
-    sub     x0, x29, #32
-    ldr     x0, [x0]
-    str     x0, [x12, #-8]
-    sub     x0, x29, #24
-    ldr     x0, [x0]
-    str     x0, [x12, #-16]
-    ldr     x0, =33
-    ldr     x1, [x12, #-16]
-    add 	x0, x1, x0
-    str     x0, [x12, #-16]
-    ldr     x0, =11
-    ldr     x1, [x12, #-16]
-    add 	x0, x1, x0
-    ldr     x1, [x12, #-8]
-    strh    w1, [x0]
-.l_2870_17:
-    ldr     x0, =15
-    ldr     x1, [x12]
-    add 	x0, x1, x0
-    str     x0, [x12]
+    bl      f_3178
     b       .l_2870_6
 .l_2870_7:
     ldr     x0, =0
@@ -11674,7 +11544,7 @@ f_2870:
     cmp     x1, x0
     cset    w0, ne
     add     x12, x12, 8
-    cbz     x0, .l_2870_24
+    cbz     x0, .l_2870_9
     ldr     x0, =0
     str     x0, [x12, #-8]
     sub     x0, x29, #24
@@ -11688,8 +11558,8 @@ f_2870:
     mov     sp, x29
     ldp     x29, x30, [sp], #16
     ret
-.l_2870_24:
-.l_2870_23:
+.l_2870_9:
+.l_2870_8:
     adrp    x0, b_7064
     add     x0, x0, :lo12:b_7064
     str     x0, [x12, #-8]
@@ -11743,33 +11613,82 @@ f_2870:
     sub     x12, x12, 16
     bl      f_934
     bl      f_4051
-.l_2870_25:
-    bl      f_2175
-    ldr     x0, =36
-    ldr     x1, [x12]
-    cmp     x1, x0
-    cset    w0, ne
-    add     x12, x12, 8
-    cbz     x0, .l_2870_26
     adrp    x0, b_7064
     add     x0, x0, :lo12:b_7064
     ldr     x1, [x12]
     str     x0, [x12]
     str     x1, [x12, #-8]
     sub     x12, x12, 8
+    ldr     x0, [x12]
+    str     x0, [x12, #-8]
+    sub     x0, x29, #40
+    ldr     x1, [x12, #-8]
+    str     x1, [x0]
+.l_2870_10:
+    bl      f_2175
+    ldr     x0, =36
+    ldr     x1, [x12]
+    cmp     x1, x0
+    cset    w0, ne
+    add     x12, x12, 8
+    cbz     x0, .l_2870_11
+    bl      f_2175
+    ldr     x0, =0
+    ldr     x1, [x12]
+    cmp     x1, x0
+    cset    w0, eq
+    add     x12, x12, 8
+    cbz     x0, .l_2870_13
+    sub     x0, x29, #40
+    ldr     x0, [x0]
+    str     x0, [x12, #-8]
+    sub     x12, x12, 8
+    bl      f_6138
+    adrp    x0, b_10398
+    add     x0, x0, :lo12:b_10398
+    str     x0, [x12, #-8]
+    sub     x12, x12, 8
+    bl      f_6317
+    ldr     x0, =36
+    str     x0, [x12, #-8]
+    sub     x12, x12, 8
+    bl      f_7036
+    adrp    x0, b_13156
+    add     x0, x0, :lo12:b_13156
+    str     x0, [x12, #-8]
+    sub     x12, x12, 8
+    bl      f_6317
+    bl      f_2175
+    bl      f_7036
+    adrp    x0, b_8646
+    add     x0, x0, :lo12:b_8646
+    str     x0, [x12, #-8]
+    sub     x12, x12, 8
+    bl      f_6317
+    ldr     x0, =1
+    mov     x8, 93
+    svc     #0
+.l_2870_13:
+.l_2870_12:
+    add     x0, x12, #8
+    ldr     x0, [x0]
+    ldr     x1, [x12]
+    str     x0, [x12]
+    str     x1, [x12, #-8]
+    sub     x12, x12, 8
     bl      f_6380
-    b       .l_2870_25
-.l_2870_26:
+    b       .l_2870_10
+.l_2870_11:
     ldr     x0, =15
     ldr     x1, [x12]
     add 	x0, x1, x0
-    str     x0, [x12]
+    str     x0, [x12, #8]
     adrp    x0, b_7064
     add     x0, x0, :lo12:b_7064
-    str     x0, [x12, #-8]
+    str     x0, [x12]
     ldr     x0, =9
-    str     x0, [x12, #-16]
-    sub     x12, x12, 16
+    str     x0, [x12, #-8]
+    sub     x12, x12, 8
     bl      f_5825
     ldr     x0, [x12]
     ldrb    w0, [x0]
@@ -11779,7 +11698,7 @@ f_2870:
     cmp     x1, x0
     cset    w0, ne
     add     x12, x12, 8
-    cbz     x0, .l_2870_28
+    cbz     x0, .l_2870_15
     ldr     x0, =0
     str     x0, [x12, #-8]
     ldr     x0, =5
@@ -11789,9 +11708,9 @@ f_2870:
     str     x0, [x12, #-24]
     sub     x12, x12, 24
     bl      f_934
-    b       .l_2870_27
-.l_2870_28:
-.l_2870_27:
+    b       .l_2870_14
+.l_2870_15:
+.l_2870_14:
     adrp    x0, b_11459
     add     x0, x0, :lo12:b_11459
     str     x0, [x12, #-8]
@@ -11799,7 +11718,7 @@ f_2870:
     bl      f_2550
     ldr     x0, [x12]
     add     x12, x12, 8
-    cbz     x0, .l_2870_30
+    cbz     x0, .l_2870_17
     ldr     x0, =16
     str     x0, [x12, #-8]
     adrp    x0, b_1210
@@ -11847,14 +11766,14 @@ f_2870:
     ldr     x1, [x12, #8]
     str     x1, [x0]
     add     x12, x12, 16
-    b       .l_2870_29
-.l_2870_30:
-.l_2870_29:
+    b       .l_2870_16
+.l_2870_17:
+.l_2870_16:
     bl      f_3073
     adrp    x0, b_1210
     add     x0, x0, :lo12:b_1210
     ldr     x0, [x0]
-    cbz     x0, .l_2870_32
+    cbz     x0, .l_2870_19
     adrp    x0, b_1210
     add     x0, x0, :lo12:b_1210
     ldr     x0, [x0]
@@ -11867,15 +11786,15 @@ f_2870:
     add 	x0, x1, x0
     ldr     x1, [x12, #-8]
     str     x1, [x0]
-    b       .l_2870_31
-.l_2870_32:
+    b       .l_2870_18
+.l_2870_19:
     ldr     x0, =1
     str     x0, [x12, #-8]
     sub     x0, x29, #32
     ldr     x0, [x0]
     ldr     x1, [x12, #-8]
     strb    w1, [x0]
-.l_2870_31:
+.l_2870_18:
     ldr     x0, =0
     str     x0, [x12, #-8]
     ldr     x0, =0
@@ -13052,6 +12971,264 @@ f_3176:
     str     x0, [x12, #-8]
     sub     x12, x12, 8
     bl      f_6962
+    mov     sp, x29
+    ldp     x29, x30, [sp], #16
+    ret
+f_3178:
+    stp     x29, x30, [sp, #-16]!
+    mov     x29, sp
+    sub     sp, sp, #24
+    sub     x0, x29, #8
+    ldr     x1, [x12]
+    str     x1, [x0]
+    ldr     x0, =15
+    ldr     x1, [x12, #8]
+    add 	x0, x1, x0
+    str     x0, [x12, #8]
+    ldr     x0, =1
+    str     x0, [x12]
+    sub     x0, x29, #8
+    ldr     x0, [x0]
+    ldr     x1, [x12]
+    strb    w1, [x0]
+    adrp    x0, b_3098
+    add     x0, x0, :lo12:b_3098
+    str     x0, [x12]
+    ldr     x0, =8
+    str     x0, [x12, #-8]
+    sub     x12, x12, 8
+    bl      f_3123
+    sub     x0, x29, #8
+    ldr     x0, [x0]
+    str     x0, [x12, #-8]
+    ldr     x0, =3
+    ldr     x1, [x12, #-8]
+    add 	x0, x1, x0
+    ldr     x1, [x12]
+    str     x1, [x0]
+    ldr     x0, =0
+    str     x0, [x12]
+    sub     x0, x29, #16
+    ldr     x1, [x12]
+    str     x1, [x0]
+    add     x12, x12, 8
+.l_3178_0:
+    ldr     x0, =1
+    cbz     x0, .l_3178_1
+    bl      f_2175
+    ldr     x0, [x12]
+    add     x12, x12, 8
+    str     x0, [sp, #-8]
+    ldr     x0, [sp, #-8]
+    cmp     x0, 34
+    b.lt    .l_3178_6
+    b.gt    .l_3178_3
+    b       .l_3178_4
+.l_3178_6:
+    ldr     x0, [sp, #-8]
+    cmp     x0, 32
+    b.ne    .l_3178_3
+    b       .l_3178_4
+.l_3178_4:
+    b       .l_3178_1
+    b       .l_3178_2
+.l_3178_3:
+.l_3178_2:
+    ldr     x0, [x12]
+    str     x0, [x12, #-8]
+    sub     x0, x29, #24
+    ldr     x1, [x12, #-8]
+    str     x1, [x0]
+    bl      f_3397
+    ldr     x0, [x12]
+    add     x12, x12, 8
+    cbz     x0, .l_3178_8
+    sub     x0, x29, #24
+    ldr     x0, [x0]
+    str     x0, [x12, #-8]
+    sub     x12, x12, 8
+    bl      f_6138
+    adrp    x0, b_8933
+    add     x0, x0, :lo12:b_8933
+    str     x0, [x12, #-8]
+    sub     x12, x12, 8
+    bl      f_6317
+    ldr     x0, =1
+    mov     x8, 93
+    svc     #0
+.l_3178_8:
+    adrp    x0, b_3098
+    add     x0, x0, :lo12:b_3098
+    str     x0, [x12, #-8]
+    ldr     x0, =8
+    str     x0, [x12, #-16]
+    sub     x12, x12, 16
+    bl      f_1729
+    ldr     x0, [x12]
+    ldr     x1, [x12, #8]
+    str     x1, [x0]
+    ldr     x0, =1
+    str     x0, [x12, #8]
+    sub     x0, x29, #16
+    str     x0, [x12]
+    ldr     x0, [x12]
+    ldr     x0, [x0]
+    ldr     x1, [x12]
+    ldr     x2, [x12, #8]
+    str     x1, [x12, #8]
+    str     x0, [x12]
+    mov     x0, x2
+    ldr     x1, [x12]
+    add 	x0, x1, x0
+    ldr     x1, [x12, #8]
+    str     x0, [x12, #8]
+    mov     x0, x1
+    ldr     x1, [x12, #8]
+    str     x1, [x0]
+    add     x12, x12, 16
+.l_3178_7:
+    b       .l_3178_0
+.l_3178_1:
+    sub     x0, x29, #16
+    ldr     x0, [x0]
+    str     x0, [x12, #-8]
+    sub     x0, x29, #8
+    ldr     x0, [x0]
+    str     x0, [x12, #-16]
+    ldr     x0, =1
+    ldr     x1, [x12, #-16]
+    add 	x0, x1, x0
+    ldr     x1, [x12, #-8]
+    strh    w1, [x0]
+    adrp    x0, b_3098
+    add     x0, x0, :lo12:b_3098
+    str     x0, [x12, #-8]
+    ldr     x0, =8
+    str     x0, [x12, #-16]
+    sub     x12, x12, 16
+    bl      f_3123
+    sub     x0, x29, #8
+    ldr     x0, [x0]
+    str     x0, [x12, #-8]
+    ldr     x0, =13
+    ldr     x1, [x12, #-8]
+    add 	x0, x1, x0
+    ldr     x1, [x12]
+    str     x1, [x0]
+    add     x12, x12, 8
+    bl      f_2175
+    ldr     x0, =34
+    ldr     x1, [x12]
+    cmp     x1, x0
+    cset    w0, eq
+    add     x12, x12, 8
+    cbz     x0, .l_3178_10
+    ldr     x0, =0
+    str     x0, [x12, #-8]
+    sub     x0, x29, #8
+    ldr     x0, [x0]
+    str     x0, [x12, #-16]
+    ldr     x0, =11
+    ldr     x1, [x12, #-16]
+    add 	x0, x1, x0
+    ldr     x1, [x12, #-8]
+    strh    w1, [x0]
+    ldr     x0, =15
+    ldr     x1, [x12]
+    add 	x0, x1, x0
+    str     x0, [x12]
+    mov     sp, x29
+    ldp     x29, x30, [sp], #16
+    ret
+.l_3178_10:
+.l_3178_9:
+    ldr     x0, =15
+    ldr     x1, [x12]
+    add 	x0, x1, x0
+    str     x0, [x12]
+    ldr     x0, =0
+    str     x0, [x12, #-8]
+    sub     x0, x29, #16
+    ldr     x1, [x12, #-8]
+    str     x1, [x0]
+.l_3178_11:
+    bl      f_2175
+    ldr     x0, =34
+    ldr     x1, [x12]
+    cmp     x1, x0
+    cset    w0, ne
+    add     x12, x12, 8
+    cbz     x0, .l_3178_12
+    ldr     x0, [x12]
+    str     x0, [x12, #-8]
+    sub     x0, x29, #24
+    ldr     x1, [x12, #-8]
+    str     x1, [x0]
+    bl      f_3397
+    ldr     x0, [x12]
+    add     x12, x12, 8
+    cbz     x0, .l_3178_14
+    sub     x0, x29, #24
+    ldr     x0, [x0]
+    str     x0, [x12, #-8]
+    sub     x12, x12, 8
+    bl      f_6138
+    adrp    x0, b_8933
+    add     x0, x0, :lo12:b_8933
+    str     x0, [x12, #-8]
+    sub     x12, x12, 8
+    bl      f_6317
+    ldr     x0, =1
+    mov     x8, 93
+    svc     #0
+.l_3178_14:
+    adrp    x0, b_3098
+    add     x0, x0, :lo12:b_3098
+    str     x0, [x12, #-8]
+    ldr     x0, =8
+    str     x0, [x12, #-16]
+    sub     x12, x12, 16
+    bl      f_1729
+    ldr     x0, [x12]
+    ldr     x1, [x12, #8]
+    str     x1, [x0]
+    ldr     x0, =1
+    str     x0, [x12, #8]
+    sub     x0, x29, #16
+    str     x0, [x12]
+    ldr     x0, [x12]
+    ldr     x0, [x0]
+    ldr     x1, [x12]
+    ldr     x2, [x12, #8]
+    str     x1, [x12, #8]
+    str     x0, [x12]
+    mov     x0, x2
+    ldr     x1, [x12]
+    add 	x0, x1, x0
+    ldr     x1, [x12, #8]
+    str     x0, [x12, #8]
+    mov     x0, x1
+    ldr     x1, [x12, #8]
+    str     x1, [x0]
+    add     x12, x12, 16
+.l_3178_13:
+    b       .l_3178_11
+.l_3178_12:
+    sub     x0, x29, #16
+    ldr     x0, [x0]
+    str     x0, [x12, #-8]
+    sub     x0, x29, #8
+    ldr     x0, [x0]
+    str     x0, [x12, #-16]
+    ldr     x0, =11
+    ldr     x1, [x12, #-16]
+    add 	x0, x1, x0
+    ldr     x1, [x12, #-8]
+    strh    w1, [x0]
+    ldr     x0, =15
+    ldr     x1, [x12]
+    add 	x0, x1, x0
+    str     x0, [x12]
     mov     sp, x29
     ldp     x29, x30, [sp], #16
     ret
@@ -16629,20 +16806,6 @@ f_4099:
 f_4359:
     stp     x29, x30, [sp, #-16]!
     mov     x29, sp
-    adrp    x0, b_4816
-    add     x0, x0, :lo12:b_4816
-    ldrb    w0, [x0]
-    str     x0, [x12, #-8]
-    ldr     x0, =0
-    ldr     x1, [x12, #-8]
-    cmp     x1, x0
-    cset    w0, eq
-    cbz     x0, .l_4359_1
-    mov     sp, x29
-    ldp     x29, x30, [sp], #16
-    ret
-.l_4359_1:
-.l_4359_0:
     adrp    x0, b_5194
     add     x0, x0, :lo12:b_5194
     ldr     x0, [x0]
@@ -16655,7 +16818,7 @@ f_4359:
     ldr     x1, [x12, #-8]
     cmp     x1, x0
     cset    w0, gt
-    cbz     x0, .l_4359_3
+    cbz     x0, .l_4359_1
     adrp    x0, b_14240
     add     x0, x0, :lo12:b_14240
     str     x0, [x12, #-8]
@@ -16671,9 +16834,9 @@ f_4359:
     str     x0, [x12, #-8]
     sub     x12, x12, 8
     bl      f_6317
-    b       .l_4359_2
-.l_4359_3:
-.l_4359_2:
+    b       .l_4359_0
+.l_4359_1:
+.l_4359_0:
     adrp    x0, b_2158
     add     x0, x0, :lo12:b_2158
     ldr     x0, [x0]
@@ -16690,7 +16853,7 @@ f_4359:
     ldr     x1, [x12, #-8]
     cmp     x1, x0
     cset    w0, gt
-    cbz     x0, .l_4359_5
+    cbz     x0, .l_4359_3
     adrp    x0, b_14240
     add     x0, x0, :lo12:b_14240
     str     x0, [x12, #-8]
@@ -16706,9 +16869,9 @@ f_4359:
     str     x0, [x12, #-8]
     sub     x12, x12, 8
     bl      f_6317
-    b       .l_4359_4
-.l_4359_5:
-.l_4359_4:
+    b       .l_4359_2
+.l_4359_3:
+.l_4359_2:
     adrp    x0, b_8065
     add     x0, x0, :lo12:b_8065
     ldr     x0, [x0]
@@ -16725,7 +16888,7 @@ f_4359:
     ldr     x1, [x12, #-8]
     cmp     x1, x0
     cset    w0, gt
-    cbz     x0, .l_4359_7
+    cbz     x0, .l_4359_5
     adrp    x0, b_14240
     add     x0, x0, :lo12:b_14240
     str     x0, [x12, #-8]
@@ -16741,9 +16904,9 @@ f_4359:
     str     x0, [x12, #-8]
     sub     x12, x12, 8
     bl      f_6317
-    b       .l_4359_6
-.l_4359_7:
-.l_4359_6:
+    b       .l_4359_4
+.l_4359_5:
+.l_4359_4:
     adrp    x0, b_7064
     add     x0, x0, :lo12:b_7064
     ldr     x0, [x0]
@@ -16760,7 +16923,7 @@ f_4359:
     ldr     x1, [x12, #-8]
     cmp     x1, x0
     cset    w0, gt
-    cbz     x0, .l_4359_9
+    cbz     x0, .l_4359_7
     adrp    x0, b_14240
     add     x0, x0, :lo12:b_14240
     str     x0, [x12, #-8]
@@ -16776,11 +16939,46 @@ f_4359:
     str     x0, [x12, #-8]
     sub     x12, x12, 8
     bl      f_6317
+    b       .l_4359_6
+.l_4359_7:
+.l_4359_6:
+    adrp    x0, b_3970
+    add     x0, x0, :lo12:b_3970
+    ldr     x0, [x0]
+    str     x0, [x12, #-8]
+    ldr     x0, =16
+    ldr     x1, [x12, #-8]
+    mul 	x0, x1, x0
+    str     x0, [x12, #-8]
+    ldr     x0, =4
+    ldr     x1, [x12, #-8]
+    mul 	x0, x1, x0
+    str     x0, [x12, #-8]
+    ldr     x0, =131080
+    ldr     x1, [x12, #-8]
+    cmp     x1, x0
+    cset    w0, gt
+    cbz     x0, .l_4359_9
+    adrp    x0, b_14240
+    add     x0, x0, :lo12:b_14240
+    str     x0, [x12, #-8]
+    sub     x12, x12, 8
+    bl      f_6317
+    adrp    x0, b_12161
+    add     x0, x0, :lo12:b_12161
+    str     x0, [x12, #-8]
+    sub     x12, x12, 8
+    bl      f_6317
+    adrp    x0, b_11966
+    add     x0, x0, :lo12:b_11966
+    str     x0, [x12, #-8]
+    sub     x12, x12, 8
+    bl      f_6317
     b       .l_4359_8
 .l_4359_9:
 .l_4359_8:
-    adrp    x0, b_3970
-    add     x0, x0, :lo12:b_3970
+    adrp    x0, b_7863
+    add     x0, x0, :lo12:b_7863
     ldr     x0, [x0]
     str     x0, [x12, #-8]
     ldr     x0, =16
@@ -16801,8 +16999,8 @@ f_4359:
     str     x0, [x12, #-8]
     sub     x12, x12, 8
     bl      f_6317
-    adrp    x0, b_12161
-    add     x0, x0, :lo12:b_12161
+    adrp    x0, b_16054
+    add     x0, x0, :lo12:b_16054
     str     x0, [x12, #-8]
     sub     x12, x12, 8
     bl      f_6317
@@ -16814,11 +17012,11 @@ f_4359:
     b       .l_4359_10
 .l_4359_11:
 .l_4359_10:
-    adrp    x0, b_7863
-    add     x0, x0, :lo12:b_7863
+    adrp    x0, b_3098
+    add     x0, x0, :lo12:b_3098
     ldr     x0, [x0]
     str     x0, [x12, #-8]
-    ldr     x0, =16
+    ldr     x0, =21
     ldr     x1, [x12, #-8]
     mul 	x0, x1, x0
     str     x0, [x12, #-8]
@@ -16826,7 +17024,7 @@ f_4359:
     ldr     x1, [x12, #-8]
     mul 	x0, x1, x0
     str     x0, [x12, #-8]
-    ldr     x0, =131080
+    ldr     x0, =204808
     ldr     x1, [x12, #-8]
     cmp     x1, x0
     cset    w0, gt
@@ -16836,8 +17034,8 @@ f_4359:
     str     x0, [x12, #-8]
     sub     x12, x12, 8
     bl      f_6317
-    adrp    x0, b_16054
-    add     x0, x0, :lo12:b_16054
+    adrp    x0, b_13105
+    add     x0, x0, :lo12:b_13105
     str     x0, [x12, #-8]
     sub     x12, x12, 8
     bl      f_6317
@@ -23323,6 +23521,10 @@ f_6138:
     stp     x29, x30, [sp, #-16]!
     mov     x29, sp
     bl      f_1274
+    ldr     x0, [x12]
+    add     x12, x12, 8
+    cbz     x0, .l_6138_1
+    bl      f_1274
     adrp    x0, b_6246
     add     x0, x0, :lo12:b_6246
     str     x0, [x12, #-8]
@@ -23333,6 +23535,13 @@ f_6138:
     ldr     x0, [x12]
     ldr     x0, [x0]
     str     x0, [x12]
+    b       .l_6138_0
+.l_6138_1:
+    adrp    x0, b_15629
+    add     x0, x0, :lo12:b_15629
+    str     x0, [x12, #-8]
+    sub     x12, x12, 8
+.l_6138_0:
     bl      f_6317
     adrp    x0, b_11620
     add     x0, x0, :lo12:b_11620
@@ -27244,80 +27453,6 @@ f_6317:
     str     x0, [x12]
     b       .l_6317_0
 .l_6317_1:
-    add     x12, x12, 16
-    mov     sp, x29
-    ldp     x29, x30, [sp], #16
-    ret
-f_6343:
-    stp     x29, x30, [sp, #-16]!
-    mov     x29, sp
-    sub     sp, sp, #16
-    ldr     x0, =15
-    str     x0, [x12, #-8]
-    sub     x12, x12, 8
-    bl      f_1729
-    sub     x0, x29, #8
-    ldr     x1, [x12]
-    str     x1, [x0]
-    sub     x0, x29, #16
-    ldr     x1, [x12, #8]
-    str     x1, [x0]
-    sub     x0, x29, #16
-    ldr     x0, [x0]
-    ldrb    w0, [x0]
-    str     x0, [x12, #8]
-    sub     x0, x29, #8
-    ldr     x0, [x0]
-    ldr     x1, [x12, #8]
-    strb    w1, [x0]
-    sub     x0, x29, #16
-    ldr     x0, [x0]
-    str     x0, [x12, #8]
-    ldr     x0, =1
-    ldr     x1, [x12, #8]
-    add 	x0, x1, x0
-    ldr     x0, [x0]
-    str     x0, [x12, #8]
-    sub     x0, x29, #8
-    ldr     x0, [x0]
-    str     x0, [x12]
-    ldr     x0, =1
-    ldr     x1, [x12]
-    add 	x0, x1, x0
-    ldr     x1, [x12, #8]
-    str     x1, [x0]
-    sub     x0, x29, #16
-    ldr     x0, [x0]
-    str     x0, [x12, #8]
-    ldr     x0, =9
-    ldr     x1, [x12, #8]
-    add 	x0, x1, x0
-    ldrh    w0, [x0]
-    str     x0, [x12, #8]
-    sub     x0, x29, #8
-    ldr     x0, [x0]
-    str     x0, [x12]
-    ldr     x0, =9
-    ldr     x1, [x12]
-    add 	x0, x1, x0
-    ldr     x1, [x12, #8]
-    strh    w1, [x0]
-    sub     x0, x29, #16
-    ldr     x0, [x0]
-    str     x0, [x12, #8]
-    ldr     x0, =11
-    ldr     x1, [x12, #8]
-    add 	x0, x1, x0
-    ldr     w0, [x0]
-    str     x0, [x12, #8]
-    sub     x0, x29, #8
-    ldr     x0, [x0]
-    str     x0, [x12]
-    ldr     x0, =11
-    ldr     x1, [x12]
-    add 	x0, x1, x0
-    ldr     x1, [x12, #8]
-    str     w1, [x0]
     add     x12, x12, 16
     mov     sp, x29
     ldp     x29, x30, [sp], #16
@@ -35910,6 +36045,7 @@ _start:
     b_13086: .ascii "], cl\n\0"
     b_13088: .ascii "]\0"
     b_13098: .ascii "    sub     r12, \0"
+    b_13105: .ascii "stack_effect\0"
     b_13106: .ascii "    mov     x8, #57\n\0"
     b_13113: .ascii "    cmp     x1, x0\n\0"
     b_13122: .ascii "CommandLineToArgvW\0"
@@ -36159,6 +36295,7 @@ _start:
     b_15607: .ascii ": WARNING: \0"
     b_15612: .ascii "    movzx   rax, byte [\0"
     b_15618: .ascii "Invalid escape character '\\\0"
+    b_15629: .ascii "CORE\0"
     b_15643: .ascii "__OP_FETCH2\0"
     b_15648: .ascii "extern ExitProcess\n\0"
     b_15662: .ascii "ERROR: flag '\0"

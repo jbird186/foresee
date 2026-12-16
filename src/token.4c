@@ -56,16 +56,6 @@ pub :tok_push {
     =entry@.data
 }
 
-// src dest --
-pub :tok_push_clone {
-    var &Token entry: {%Token stack_push}
-    var &Token src: {}
-    src@.kind =entry@.kind
-    src@.data =entry@.data
-    src@.file_idx =entry@.file_idx
-    src@.line =entry@.line
-}
-
 pub :viewtk { dup (Token).kind }
 pub :viewtd { dup (Token).data }
 pub :viewtf { dup (Token).file_idx }
@@ -146,7 +136,7 @@ pub :show_tok {
 
 // tok_ptr -- tok_ptr
 pub :error {
-    viewtf FILE_SET map_idx(&char) puts ":"puts viewtl put ": ERROR: "puts
+    if viewtf {viewtf FILE_SET map_idx(&char)} else {"CORE"} puts ":"puts viewtl put ": ERROR: "puts
 }
 
 // tok_ptr -- tok_ptr
