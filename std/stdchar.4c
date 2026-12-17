@@ -1,54 +1,44 @@
 #flag STD_CHAR
 
-// char -- bool
-pub :isdigit {
+pub :isdigit (char -- bool) {
     dup ('0' >=) swap ('9' <=) &
 }
 
-// char -- bool
-pub :isupper {
+pub :isupper (char -- bool) {
     dup ('A' >=) swap ('Z' <=) &
 }
 
-// char -- bool
-pub :islower {
+pub :islower (char -- bool) {
     dup ('a' >=) swap ('z' <=) &
 }
 
-// char -- bool
-pub :isalpha {
+pub :isalpha (char -- bool) {
     dup isupper swap islower |
 }
 
-// char -- bool
-pub :isalnum {
+pub :isalnum (char -- bool) {
     dup isalpha swap isdigit |
 }
 
-// char -- bool
-pub :isspace {
+pub :isspace (char -- bool) {
     switch {
         case ' ', '\t', '\n', '\r', '\v', '\f' { true }
         default { false }
     }
 }
 
-// char -- bool
-pub :isprint {
+pub :isprint (char -- bool) {
     dup (0x20 >=) swap (0x7e <=) &
 }
 
-// char -- bool
-pub :iscntrl {
+pub :iscntrl (char -- bool) {
     dup (0x20 <) swap (0x7f ==) |
 }
 
-// char -- lower_char
-pub :tolower {
+pub :tolower (char -- bool) {
     if dup isupper { 32+ }
 }
 
-// char -- upper_char
-pub :toupper {
+pub :toupper (char -- bool) {
     if dup islower { 32- }
 }

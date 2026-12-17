@@ -8,8 +8,8 @@
 
 :warn_memory_usage {
     #macro check_buf(buf, item_size, name) {
-        if (&buf stack_len item_size* 4*) (%buf) > {
-            "WARNING: "puts name puts " is more than 25% full\n"puts
+        if (&buf stack_len item_size* 2*) (%buf) > {
+            "COMPILER WARNING: "puts name puts " is more than 50% full\n"puts
         }
     }
     check_buf(strs_mem, %char, "strs_mem")
@@ -18,7 +18,7 @@
     check_buf(fn_ops_mem, %Op, "fn_ops_mem")
     check_buf(enum_variants_mem, %EnumVariant, "enum_variants_mem")
     check_buf(struct_fields_mem, %StructField, "struct_fields_mem")
-    check_buf(stack_effect_mem, %StackEffect, "stack_effect")
+    check_buf(stack_effects_mem, %StackEffect, "stack_effects_mem")
     check_buf(type_mem, %int, "type_mem")
     check_buf(dirs_mem, %ptr, "dirs_mem")
 }
@@ -64,11 +64,24 @@
 
     if debug_mode { warn_memory_usage }
 
-    // These can only happen due to compiler bugs, and should never occur
     if depth {
-        "WARNING: Compilation completed with a stack depth of "puts depth put "\n"puts
+        "COMPILER ERROR: Compilation completed with a stack depth of "puts depth put "\n"puts
+        1 exit
     }
     if &scope_stack stack_len 2 != {
-        "WARNING: Compilation completed with a scope depth of "puts &scope_stack stack_len put "\n"puts
+        "COMPILER ERROR: Compilation completed with a scope depth of "puts &scope_stack stack_len put "\n"puts
+        1 exit
+    }
+    if &alloc_stack stack_len {
+        "COMPILER ERROR: Compilation completed with an alloc depth of "puts &scope_stack stack_len put "\n"puts
+        1 exit
+    }
+    if &loop_stack stack_len {
+        "COMPILER ERROR: Compilation completed with a loop depth of "puts &scope_stack stack_len put "\n"puts
+        1 exit
+    }
+    if &effect_stack stack_len {
+        "COMPILER ERROR: Compilation completed with an effect depth of "puts &scope_stack stack_len put "\n"puts
+        1 exit
     }
 }

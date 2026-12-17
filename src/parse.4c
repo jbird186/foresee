@@ -4,10 +4,13 @@
 #use "token.4c"
 #use "op.4c"
 
+#macro TODO(body) { "TODO: "puts (body) cr 1 exit }
+
 static int ASM_LABEL_ID
 static int FN_ALLOC_SIZE
 static int CURRENT_ALLOC_SIZE
 static int TOTAL_DATA_SIZE
+static bool CHECK_STACK_EFFECTS: false
 
 // -- id
 :assign_label_id {
@@ -38,6 +41,17 @@ static int TOTAL_DATA_SIZE
     &scope_stack stack_shrink
 }
 
+// tok_ptr delta depth -- tok_ptr
+:update_stack_effect {
+    if CHECK_STACK_EFFECTS {
+        if EFFECT_STACK stack_last(int) > {
+            drop error "Local stack underflow\n"puts
+            1 exit
+        }
+    } else { drop }
+    EFFECT_STACK stack_last +=(int)
+}
+
 :parse_tok
 
 // ops_dest tok_ptr -- ops_dest tok_ptr
@@ -59,6 +73,8 @@ static int TOTAL_DATA_SIZE
 
 // ops_dest tok_ptr idx -- ops_dest tok_ptr
 :push_buf_ptr {
+    1 0 update_stack_effect
+
     var int idx: {}
     var &Buffer entry: {idx BUF_MAP map_idx}
     if entry@.is_static {
@@ -114,6 +130,8 @@ static int TOTAL_DATA_SIZE
 
 // ops_dest tok_ptr -- new_tok_ptr
 :parse_string {
+    1 0 update_stack_effect
+
     var int idx: { viewtd INLINE_STR_SET map_get_idx }
     var &StringItem s: { idx INLINE_STR_SET map_idx }
     if s slot_is_empty {
@@ -157,6 +175,8 @@ static int TOTAL_DATA_SIZE
 // navigate to the accessed address *without* fetching it.
 // ops_dest tok_ptr &type -- ops_dest new_tok_ptr has_changed &new_type
 :view_type_access {
+    0 1 update_stack_effect
+
     var &Type t: {}
     var &Op ops_dest: {over}
 
@@ -244,6 +264,7 @@ static int TOTAL_DATA_SIZE
     var int size: {view_buffer_access}
     switch size {
         case 8,4,2,1 {
+            0 1 update_stack_effect
             size OKind.FETCH 3 roll op_push
         }
         default {
@@ -288,78 +309,102 @@ static int TOTAL_DATA_SIZE
 // ops_dest tok_ptr -- new_tok_ptr
 :parse_ident {
     ////////// Intrinsics //////////
-    #macro define_intrinsic_opcode(data, op_code, alias) {
-        if viewtd alias strcmp not {
+    #macro define_intrinsic_opcode(data, op_code, alias, stack_delta, stack_reach) {
+        if viewtd (alias) strcmp not {
             // -- tok_ptr
-            (data) op_code 3 roll op_push
+            (stack_delta) (stack_reach) update_stack_effect
+            (data) (op_code) 3 roll op_push
+            %Token+
+            return
+        }
+    }
+    #macro define_intrinsic_opcode_unsafe(data, op_code, alias, display_name) {
+        if viewtd (alias) strcmp not {
+            // -- tok_ptr
+            if CHECK_STACK_EFFECTS {
+                error "\'"puts (display_name)puts "' has undefined stack effects\n"puts
+                1 exit
+            }
+            (data) (op_code) 3 roll op_push
             %Token+
             return
         }
     }
 
     // Misc / Special
-    define_intrinsic_opcode(0, OKind.NOOP, "__OP_NOOP")
+    define_intrinsic_opcode(0, OKind.NOOP, "__OP_NOOP", 0, 0)
     // Functions
-    define_intrinsic_opcode(0, OKind.RET, "__OP_RET")
+    define_intrinsic_opcode_unsafe(0, OKind.RET, "__OP_RET", "return")
+    define_intrinsic_opcode_unsafe(0, OKind.CALL, "__OP_CALL", "call")
     // Stack Primitives
-    define_intrinsic_opcode(0, OKind.DROP, "__OP_DROP")
-    define_intrinsic_opcode(0, OKind.PICK, "__OP_PICK")
-    define_intrinsic_opcode(assign_label_id, OKind.ROLL, "__OP_ROLL")
-    define_intrinsic_opcode(0, OKind.DUP, "__OP_DUP")
-    define_intrinsic_opcode(0, OKind.OVER, "__OP_OVER")
-    define_intrinsic_opcode(0, OKind.SWAP, "__OP_SWAP")
-    define_intrinsic_opcode(0, OKind.ROT, "__OP_ROT")
-    define_intrinsic_opcode(0, OKind.NIP, "__OP_NIP")
-    define_intrinsic_opcode(0, OKind.DEPTH, "__OP_DEPTH")
+    define_intrinsic_opcode(0, OKind.DROP, "__OP_DROP", -1, 1)
+    define_intrinsic_opcode_unsafe(0, OKind.PICK, "__OP_PICK", "pick")
+    define_intrinsic_opcode_unsafe(assign_label_id, OKind.ROLL, "__OP_ROLL", "roll")
+    define_intrinsic_opcode(0, OKind.DUP, "__OP_DUP", 1, 1)
+    define_intrinsic_opcode(0, OKind.OVER, "__OP_OVER", 1, 2)
+    define_intrinsic_opcode(0, OKind.SWAP, "__OP_SWAP", 0, 2)
+    define_intrinsic_opcode(0, OKind.ROT, "__OP_ROT", 0, 3)
+    define_intrinsic_opcode(0, OKind.NIP, "__OP_NIP", -1, 2)
+    define_intrinsic_opcode(0, OKind.DEPTH, "__OP_DEPTH", 1, 0)
     // Reference Primitives
-    define_intrinsic_opcode(8, OKind.STORE, "__OP_STORE8")
-    define_intrinsic_opcode(8, OKind.FETCH, "__OP_FETCH8")
-    define_intrinsic_opcode(4, OKind.STORE, "__OP_STORE4")
-    define_intrinsic_opcode(4, OKind.FETCH, "__OP_FETCH4")
-    define_intrinsic_opcode(2, OKind.STORE, "__OP_STORE2")
-    define_intrinsic_opcode(2, OKind.FETCH, "__OP_FETCH2")
-    define_intrinsic_opcode(1, OKind.STORE, "__OP_STORE1")
-    define_intrinsic_opcode(1, OKind.FETCH, "__OP_FETCH1")
-    define_intrinsic_opcode(assign_label_id, OKind.MEMCPY, "__OP_MEMCPY")
+    define_intrinsic_opcode(8, OKind.STORE, "__OP_STORE8", -1, 2)
+    define_intrinsic_opcode(8, OKind.FETCH, "__OP_FETCH8", 0, 1)
+    define_intrinsic_opcode(4, OKind.STORE, "__OP_STORE4", -1, 2)
+    define_intrinsic_opcode(4, OKind.FETCH, "__OP_FETCH4", 0, 1)
+    define_intrinsic_opcode(2, OKind.STORE, "__OP_STORE2", -1, 2)
+    define_intrinsic_opcode(2, OKind.FETCH, "__OP_FETCH2", 0, 1)
+    define_intrinsic_opcode(1, OKind.STORE, "__OP_STORE1", -1, 2)
+    define_intrinsic_opcode(1, OKind.FETCH, "__OP_FETCH1", 0, 1)
+    define_intrinsic_opcode(assign_label_id, OKind.MEMCPY, "__OP_MEMCPY", -3, 3)
     // Binary Operations
-    define_intrinsic_opcode(0, OKind.ADD, "__OP_ADD")
-    define_intrinsic_opcode(0, OKind.SUB, "__OP_SUB")
-    define_intrinsic_opcode(0, OKind.MUL, "__OP_MUL")
-    define_intrinsic_opcode(0, OKind.AND, "__OP_AND")
-    define_intrinsic_opcode(0, OKind.OR, "__OP_OR")
-    define_intrinsic_opcode(0, OKind.XOR, "__OP_XOR")
-    define_intrinsic_opcode(0, OKind.SHL, "__OP_SHL")
-    define_intrinsic_opcode(0, OKind.SHR, "__OP_SHR")
-    define_intrinsic_opcode(0, OKind.SAR, "__OP_SAR")
-    define_intrinsic_opcode(0, OKind.NOT, "__OP_NOT")
-    define_intrinsic_opcode(0, OKind.DIVMOD, "__OP_DIVMOD")
+    define_intrinsic_opcode(0, OKind.ADD, "__OP_ADD", -1, 2)
+    define_intrinsic_opcode(0, OKind.SUB, "__OP_SUB", -1, 2)
+    define_intrinsic_opcode(0, OKind.MUL, "__OP_MUL", -1, 2)
+    define_intrinsic_opcode(0, OKind.AND, "__OP_AND", -1, 2)
+    define_intrinsic_opcode(0, OKind.OR, "__OP_OR", -1, 2)
+    define_intrinsic_opcode(0, OKind.XOR, "__OP_XOR", -1, 2)
+    define_intrinsic_opcode(0, OKind.SHL, "__OP_SHL", -1, 2)
+    define_intrinsic_opcode(0, OKind.SHR, "__OP_SHR", -1, 2)
+    define_intrinsic_opcode(0, OKind.SAR, "__OP_SAR", -1, 2)
+    define_intrinsic_opcode(0, OKind.NOT, "__OP_NOT", 0, 1)
+    define_intrinsic_opcode(0, OKind.DIVMOD, "__OP_DIVMOD", 0, 2)
     // Comparison
-    define_intrinsic_opcode(0, OKind.EQ, "__OP_EQ")
-    define_intrinsic_opcode(0, OKind.NE, "__OP_NE")
-    define_intrinsic_opcode(0, OKind.GE, "__OP_GE")
-    define_intrinsic_opcode(0, OKind.GT, "__OP_GT")
-    define_intrinsic_opcode(0, OKind.LE, "__OP_LE")
-    define_intrinsic_opcode(0, OKind.LT, "__OP_LT")
+    define_intrinsic_opcode(0, OKind.EQ, "__OP_EQ", -1, 2)
+    define_intrinsic_opcode(0, OKind.NE, "__OP_NE", -1, 2)
+    define_intrinsic_opcode(0, OKind.GE, "__OP_GE", -1, 2)
+    define_intrinsic_opcode(0, OKind.GT, "__OP_GT", -1, 2)
+    define_intrinsic_opcode(0, OKind.LE, "__OP_LE", -1, 2)
+    define_intrinsic_opcode(0, OKind.LT, "__OP_LT", -1, 2)
     // Syscalls
-    define_intrinsic_opcode(0, OKind.EXIT, "__OP_EXIT")
-    define_intrinsic_opcode(assign_label_id, OKind.FOPEN, "__OP_FOPEN")
-    define_intrinsic_opcode(assign_label_id, OKind.FREAD, "__OP_FREAD")
-    define_intrinsic_opcode(assign_label_id, OKind.FWRITE, "__OP_FWRITE")
-    define_intrinsic_opcode(0, OKind.FCLOSE, "__OP_FCLOSE")
-    define_intrinsic_opcode(assign_label_id, OKind.GETCWD, "__OP_GETCWD")
+    define_intrinsic_opcode(0, OKind.EXIT, "__OP_EXIT", -1, 1)
+    define_intrinsic_opcode(assign_label_id, OKind.FOPEN, "__OP_FOPEN", -1, 2)
+    define_intrinsic_opcode(assign_label_id, OKind.FREAD, "__OP_FREAD", -2, 3)
+    define_intrinsic_opcode(assign_label_id, OKind.FWRITE, "__OP_FWRITE", -2, 3)
+    define_intrinsic_opcode(0, OKind.FCLOSE, "__OP_FCLOSE", 0, 1)
+    define_intrinsic_opcode(assign_label_id, OKind.GETCWD, "__OP_GETCWD", -1, 2)
     // Linux Only
-    define_intrinsic_opcode(0, OKind.LIN_syscall, "__LIN_syscall")
+    define_intrinsic_opcode(0, OKind.LIN_syscall, "__LIN_syscall", -6, 7)
     // Windows Only
-    define_intrinsic_opcode(0, OKind.WIN_GetCommandLineW, "__WIN_GetCommandLineW")
-    define_intrinsic_opcode(assign_label_id, OKind.WIN_CommandLineToArgvW, "__WIN_CommandLineToArgvW")
-    define_intrinsic_opcode(assign_label_id, OKind.WIN_WideCharToMultiByte, "__WIN_WideCharToMultiByte")
-    define_intrinsic_opcode(assign_label_id, OKind.WIN_LocalAlloc, "__WIN_LocalAlloc")
-    define_intrinsic_opcode(0, OKind.WIN_LocalFree, "__WIN_LocalFree")
-    define_intrinsic_opcode(0, OKind.WIN_GetStdHandle, "__WIN_GetStdHandle")
+    define_intrinsic_opcode(0, OKind.WIN_GetCommandLineW, "__WIN_GetCommandLineW", 1, 0)
+    define_intrinsic_opcode(assign_label_id, OKind.WIN_CommandLineToArgvW, "__WIN_CommandLineToArgvW", -1, 2)
+    define_intrinsic_opcode(assign_label_id, OKind.WIN_WideCharToMultiByte, "__WIN_WideCharToMultiByte", -2, 3)
+    define_intrinsic_opcode(assign_label_id, OKind.WIN_LocalAlloc, "__WIN_LocalAlloc", 0, 1)
+    define_intrinsic_opcode(0, OKind.WIN_LocalFree, "__WIN_LocalFree", 0, 1)
+    define_intrinsic_opcode(0, OKind.WIN_GetStdHandle, "__WIN_GetStdHandle", 0, 1)
 
     ////////// Functions //////////
     var int fn_idx: { viewtd FN_MAP scoped_map_find_idx }
     if fn_idx is_success {
+        if CHECK_STACK_EFFECTS {
+            #macro fn_stack(field) { fn_idx FN_MAP map_idx(Function).stack.field }
+            if fn_stack(enabled) not {
+                error "Function '"puts viewtd puts "' has undefined stack effects\n"puts
+                1 exit
+            }
+
+            fn_stack(in_n) fn_stack(out_n) over- swap update_stack_effect
+        }
+
         fn_idx OKind.CALL_FN 3 roll op_push
         %Token+
         return
@@ -367,6 +412,7 @@ static int TOTAL_DATA_SIZE
 
     ////////// Enums //////////
     if viewtd ENUM_MAP scoped_map_find_idx is_success {
+        1 0 update_stack_effect
         _view_enum_as_int OKind.PUSH_INT 3 roll op_push
         return
     }
@@ -382,17 +428,30 @@ static int TOTAL_DATA_SIZE
     // -- if_id else_id ops_dest tok_ptr
     3 roll 3 roll
     %Token+
+
     // Condition
+    var int prior_stack_effect: {EFFECT_STACK stack_last(int)}
     new_local_scope
     parse_until(TKind.BRACE_START)
     pop_local_scope
+    -1 1 update_stack_effect
+    if CHECK_STACK_EFFECTS {
+        if prior_stack_effect EFFECT_STACK stack_last(int) < {
+            error "'if' condition cannot grow the local stack (before "puts
+            prior_stack_effect put ", after "puts EFFECT_STACK stack_last(int) put ")\n"puts
+            1 exit
+        }
+    }
     // -- if_id else_id ops_dest tok_ptr
     2 pick OKind.JZ 3 pick op_push
 
     // Operations
+    EFFECT_STACK stack_last(int) EFFECT_STACK stack_push =(int)
     new_local_scope
     parse_until(TKind.BRACE_END)
     pop_local_scope
+    var int if_block_stack_effect: { EFFECT_STACK stack_last(int) }
+    &effect_stack stack_shrink
 
     // -- if_id else_id ops_dest tok_ptr
     3 pick OKind.JMP 3 pick op_push
@@ -404,6 +463,15 @@ static int TOTAL_DATA_SIZE
     if viewtk TKind.ELSE != {
         // tok_ptr
         nip nip
+
+        if CHECK_STACK_EFFECTS {
+            if if_block_stack_effect EFFECT_STACK stack_last(int) != {
+                error "'if' block must have consistent local stack size (inside "puts
+                if_block_stack_effect put ", outside "puts EFFECT_STACK stack_last(int) put ")\n"puts
+                1 exit
+            }
+        }
+
         return
     }
     %Token+
@@ -416,9 +484,25 @@ static int TOTAL_DATA_SIZE
         parse_until(TKind.BRACE_END)
         pop_local_scope
         nip nip
+
+        if CHECK_STACK_EFFECTS {
+            if if_block_stack_effect EFFECT_STACK stack_last(int) != {
+                error "'else' block must have consistent local stack size ('if' "puts
+                if_block_stack_effect put ", 'else' "puts EFFECT_STACK stack_last(int) put ")\n"puts
+                1 exit
+            }
+        }
     } else if viewtk TKind.IF == {
         // -- tok_ptr
         rot _parse_if_with_id
+
+        if CHECK_STACK_EFFECTS {
+            if if_block_stack_effect EFFECT_STACK stack_last(int) != {
+                error "'else-if' block must have consistent local stack size ('if' "puts
+                if_block_stack_effect put ", 'else-if' "puts EFFECT_STACK stack_last(int) put ")\n"puts
+                1 exit
+            }
+        }
     } else {
         error "Invalid 'if' condition\n"puts
         1 exit
@@ -544,7 +628,18 @@ static int TOTAL_DATA_SIZE
     var int n_cases: 0
 
     %Token+
+    var int prior_stack_effect: {EFFECT_STACK stack_last(int)}
+    new_local_scope
     parse_until(TKind.BRACE_START)
+    pop_local_scope
+    -1 1 update_stack_effect
+    if CHECK_STACK_EFFECTS {
+        if prior_stack_effect EFFECT_STACK stack_last(int) < {
+            error "'switch' condition cannot grow the local stack (before "puts
+            prior_stack_effect put ", after "puts EFFECT_STACK stack_last(int) put ")\n"puts
+            1 exit
+        }
+    }
     0 OKind.PRE_CMP 3 pick op_push
 
     var &Token original_tok_ptr: {dup}
@@ -620,19 +715,26 @@ static int TOTAL_DATA_SIZE
     n_cases 2+ +=ASM_LABEL_ID
     &cases n_cases switch_id 2 _parse_switch_tree
 
+    var int expected_stack_effect: -1
+
     if default_case {
         switch_id 1+ OKind.LABEL 3 pick op_push
+
+        EFFECT_STACK stack_last(int) EFFECT_STACK stack_push =(int)
         swap default_case new_local_scope
         parse_until(TKind.BRACE_END) drop swap
-        switch_id OKind.JMP 3 pick op_push
         pop_local_scope
+        EFFECT_STACK stack_last(int) =expected_stack_effect
+        &effect_stack stack_shrink
+
+        switch_id OKind.JMP 3 pick op_push
     }
 
     var int prev: 0
     for (var int i: 0, i n_cases <, 1 +=i) {
         if i {
             if prev cases[i].value == {
-                cases[ if cases[i].is_merged {cases[i].def} else {i} ].def
+                original_tok_ptr
                 error "Duplicate 'case' condition for "puts cases[i].value put "\n"puts
                 1 exit
             }
@@ -640,10 +742,24 @@ static int TOTAL_DATA_SIZE
 
         if cases[i].is_merged not {
             switch_id 2+ i+ OKind.LABEL 3 pick op_push
+
             swap cases[i].def new_local_scope
             parse_until(TKind.BRACE_END) drop swap
-            switch_id OKind.JMP 3 pick op_push
             pop_local_scope
+            if expected_stack_effect is_failure {
+                EFFECT_STACK stack_last(int) =expected_stack_effect
+            }
+
+            switch_id OKind.JMP 3 pick op_push
+
+            if CHECK_STACK_EFFECTS {
+                if expected_stack_effect EFFECT_STACK stack_last(int) != {
+                    original_tok_ptr
+                    error "'switch' case blocks must have consistent local stack size (expected "puts
+                    expected_stack_effect put ", found "puts EFFECT_STACK stack_last(int) put ")\n"puts
+                    1 exit
+                }
+            }
         }
 
         cases[i].value =prev
@@ -656,6 +772,7 @@ static int TOTAL_DATA_SIZE
 
 // ops_dest tok_ptr -- new_tok_ptr
 :parse_while {
+    if CHECK_STACK_EFFECTS { TODO("WHILE STACK EFFECT"puts) }
     %Token+
     var int label_id: {ASM_LABEL_ID}
     2 +=ASM_LABEL_ID
@@ -681,6 +798,7 @@ static int TOTAL_DATA_SIZE
 
 // ops_dest tok_ptr -- new_tok_ptr
 :parse_for {
+    if CHECK_STACK_EFFECTS { TODO("FOR STACK EFFECT"puts) }
     %Token+
     var int label_id: {ASM_LABEL_ID}
     3 +=ASM_LABEL_ID
@@ -731,6 +849,7 @@ static int TOTAL_DATA_SIZE
 
 // ops_dest tok_ptr -- new_tok_ptr
 :parse_continue {
+    if CHECK_STACK_EFFECTS { TODO("CONTINUE STACK EFFECT"puts) }
     if &loop_stack stack_len not {
         error "'continue' can only be used within loops\n"puts
         1 exit
@@ -741,6 +860,7 @@ static int TOTAL_DATA_SIZE
 
 // ops_dest tok_ptr -- new_tok_ptr
 :parse_break {
+    if CHECK_STACK_EFFECTS { TODO("BREAK STACK EFFECT"puts) }
     if &loop_stack stack_len not {
         error "'break' can only be used within loops\n"puts
         1 exit
@@ -890,7 +1010,7 @@ enum ViewTypeError {
     %Token+
     true =effect@.enabled
 
-    STACK_EFFECT_MEM stack_top =effect@.in_ptr
+    STACK_EFFECTS_MEM stack_top =effect@.in_ptr
     var int stack_effect_n: 0
     while true {
         switch viewtk {
@@ -904,13 +1024,13 @@ enum ViewTypeError {
             1 exit
         }
         else {
-            STACK_EFFECT_MEM stack_push =(&Type)
+            STACK_EFFECTS_MEM stack_push =(&Type)
             1+=stack_effect_n
         }
     }
     stack_effect_n =effect@.in_n
 
-    STACK_EFFECT_MEM stack_top =effect@.out_ptr
+    STACK_EFFECTS_MEM stack_top =effect@.out_ptr
     if viewtk TKind.PAREN_END == {
         0 =effect@.out_n
         %Token+
@@ -927,7 +1047,7 @@ enum ViewTypeError {
             1 exit
         }
         else {
-            STACK_EFFECT_MEM stack_push =(&Type)
+            STACK_EFFECTS_MEM stack_push =(&Type)
             1+=stack_effect_n
         }
     }
@@ -981,9 +1101,22 @@ enum ViewTypeError {
     0 =FN_ALLOC_SIZE
     0 =CURRENT_ALLOC_SIZE
     0 OKind.ALLOC &fn_ops_mem op_push
+
     new_local_scope
 
+    entry@.stack.in_n EFFECT_STACK stack_push=(int)
+    entry@.stack.enabled =CHECK_STACK_EFFECTS
     &fn_ops_mem swap parse_until(TKind.BRACE_END) nip
+    if CHECK_STACK_EFFECTS {
+        if entry@.stack.out_n EFFECT_STACK stack_last(int) != {
+            error "Function '"puts entry@.key.name puts
+            "' has invalid number of return values (expected "puts
+            entry@.stack.out_n put ", found "puts EFFECT_STACK stack_last(int) put ")\n"puts
+            1 exit
+        }
+    }
+    false =CHECK_STACK_EFFECTS
+    &effect_stack stack_shrink
 
     if &fn_ops_mem %Op stack_last (Token).kind OKind.RET != {
         0 OKind.RET &fn_ops_mem op_push
@@ -996,6 +1129,7 @@ enum ViewTypeError {
 
     // fn_ops tok_ptr
     pop_local_scope
+
     if FN_ALLOC_SIZE {
         FN_ALLOC_SIZE =fn_ptr@.data
     } else {
@@ -1130,6 +1264,7 @@ enum ViewTypeError {
                 viewtd OKind.PUSH_INT 3 pick op_push
                 %Token+
             } else if viewtk TKind.BRACE_START == {
+                -1 1 update_stack_effect
                 %Token+
                 new_local_scope
                 parse_until(TKind.BRACE_END)
@@ -1188,6 +1323,8 @@ enum ViewTypeError {
 
 // ops_dest tok_ptr -- new_tok_ptr
 :parse_ref {
+    1 0 update_stack_effect
+
     if viewtd 1 != {
         error "Invalid reference depth of "puts viewtd put "\n"puts
         1 exit
@@ -1226,8 +1363,10 @@ enum ViewTypeError {
 
     %Token+
     if viewtk TKind.PAREN_START == {
+        -2 2 update_stack_effect
         view_casted_access =size
     } else {
+        -1 1 update_stack_effect
         view_buffer_access =size
     }
 
@@ -1465,7 +1604,35 @@ enum ViewTypeError {
 }
 
 // ops_dest tok_ptr -- new_tok_ptr
+:parse_assume {
+    %Token+
+
+    if viewtk TKind.PAREN_START != {
+        error "Expected stack effect signature for 'assume' block\n"puts
+        1 exit
+    }
+
+    var StackEffect effect
+    &effect parse_stack_effect
+
+    effect.out_n effect.in_n - effect.in_n update_stack_effect
+    var bool original_check_status: {CHECK_STACK_EFFECTS}
+
+    false =CHECK_STACK_EFFECTS
+
+    %Token+
+    new_local_scope
+    parse_until(TKind.BRACE_END)
+    pop_local_scope
+    nip
+
+    original_check_status =CHECK_STACK_EFFECTS
+}
+
+// ops_dest tok_ptr -- new_tok_ptr
 :parse_size {
+    1 0 update_stack_effect
+
     %Token+
     if viewtd STRUCT_MAP scoped_map_find_idx is_success {
         view_type_size
@@ -1493,12 +1660,6 @@ enum ViewTypeError {
 }
 
 // ops_dest tok_ptr -- new_tok_ptr
-:parse_call {
-    0 OKind.CALL 3 roll op_push
-    %Token+
-}
-
-// ops_dest tok_ptr -- new_tok_ptr
 :parse_paren {
     %Token+
 
@@ -1512,6 +1673,7 @@ enum ViewTypeError {
         drop original_tok_ptr
         parse_until(TKind.PAREN_END)
     } else {
+        0 1 update_stack_effect
         if viewtk TKind.PAREN_END != {
             error "Invalid type casting\n"puts
             1 exit
@@ -1563,6 +1725,7 @@ enum ViewTypeError {
             1 exit
         }
         case TKind.INT, TKind.CHAR {
+            1 0 update_stack_effect
             viewtd OKind.PUSH_INT 3 roll op_push
             %Token+
         }
@@ -1591,7 +1754,7 @@ enum ViewTypeError {
         case TKind.STRUCT { parse_struct }
         case TKind.UNION { parse_union }
         case TKind.SIZE { parse_size }
-        case TKind.CALL { parse_call }
+        case TKind.ASSUME { parse_assume }
         case TKind.FILE_START {
             dup SCOPE_STACK stack_push=(int)
             nip %Token+

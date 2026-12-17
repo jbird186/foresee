@@ -477,7 +477,7 @@ static char[32] push_cache
         "x0" compile_push   // return value
     }
     default {
-        "ERROR: Invalid opcode (#"puts viewok put ")\n"puts
+        "COMPILER ERROR: Invalid opcode (#"puts viewok put ")\n"puts
         1 exit
     }
     }

@@ -33,7 +33,6 @@ pub enum TKind {
     FIELD
     DEREF
     SIZE
-    CALL
     PUB
     ASSUME
     STACK_SEP
@@ -120,7 +119,6 @@ pub :show_tok {
     case TKind.FIELD { "." puts }
     case TKind.DEREF { "@" puts }
     case TKind.SIZE { "%" puts }
-    case TKind.CALL { "call" puts }
     case TKind.PUB { "pub" puts }
     case TKind.PAREN_START { "(" puts }
     case TKind.PAREN_END { ")" puts }

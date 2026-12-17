@@ -2,6 +2,7 @@ pub static core_src: "
 #pub flag HERE_FILE
 #pub flag HERE_LINE
 #pub macro exit { __OP_EXIT }
+#pub macro call { __OP_CALL }
 #pub macro return { __OP_RET }
 #pub macro drop { __OP_DROP }
 #pub macro pick { __OP_PICK }

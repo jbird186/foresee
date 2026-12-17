@@ -228,7 +228,6 @@ static &char file
     match_ident_token("enum", TKind.ENUM)
     match_ident_token("struct", TKind.STRUCT)
     match_ident_token("union", TKind.UNION)
-    match_ident_token("call", TKind.CALL)
     match_ident_token("pub", TKind.PUB)
     match_ident_token("assume", TKind.ASSUME)
     TKind.IDENT file line &toks_mem tok_push

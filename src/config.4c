@@ -6,28 +6,30 @@ pub static char[SRC_STR_SIZE] src_str
 #pub macro out_fd_buffer { src_str }
 
 pub static [int char[1024][512]] strs_mem
-pub static [int Token[1024][88]] toks_mem
-pub static [int Token[1024][96]] out_toks_mem
-pub static [int Op[1024][96]] fn_ops_mem
+pub static [int Token[1024][128]] toks_mem
+pub static [int Token[1024][128]] out_toks_mem
+pub static [int Op[1024][128]] fn_ops_mem
 pub static [int Op[16]] start_ops_mem
 pub static [int Type[1024][8]] type_mem
 pub static [int EnumVariant[1024][8]] enum_variants_mem
 pub static [int StructField[1024][8]] struct_fields_mem
-pub static [int Type[1024][8]] stack_effect_mem
+pub static [int Type[1024][8]] stack_effects_mem
 pub static [int (&char)[1024]] dirs_mem
 #pub macro STRS_MEM { &strs_mem %char }
 #pub macro TYPE_MEM { &type_mem %Type }
 #pub macro ENUM_MEM { &enum_variants_mem %EnumVariant }
 #pub macro STRUCT_MEM { &struct_fields_mem %StructField }
-#pub macro STACK_EFFECT_MEM { &stack_effect_mem %ptr }
+#pub macro STACK_EFFECTS_MEM { &stack_effects_mem %ptr }
 #pub macro DIRS_MEM { &dirs_mem %ptr }
 
 pub static [int int[1024]] alloc_stack
 pub static [int int[1024]] scope_stack
 pub static [int int[1024]] loop_stack
+pub static [int int[1024]] effect_stack
 #pub macro ALLOC_STACK { &alloc_stack %int }
 #pub macro SCOPE_STACK { &scope_stack %ptr }
 #pub macro LOOP_STACK { &loop_stack %int }
+#pub macro EFFECT_STACK { &effect_stack %int }
 
 #pub macro MAP_SIZE { 8191 }
 pub static File[MAP_SIZE] file_set

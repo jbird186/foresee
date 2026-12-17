@@ -430,7 +430,7 @@ pub :x64n_compile_generic_op {
         "    jne     .l_"coms viewod com_label "\n"coms
     }
     default {
-        "ERROR: Invalid opcode (#"puts viewok put ")\n"puts
+        "COMPILER ERROR: Invalid opcode (#"puts viewok put ")\n"puts
         1 exit
     }
     }
