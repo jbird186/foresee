@@ -6,7 +6,7 @@ pub static char[24] __std_buf
 static int_min_buf: "-9223372036854775808"
 
 // int -- &buf len
-pub :__write_int_to_temp {
+pub :__write_int_to_temp (int -- &char int) {
     if dup INT_MIN == {
         drop &int_min_buf 20 return
     }
@@ -39,7 +39,7 @@ pub :__write_int_to_temp {
 }
 
 // int &buf --
-pub :itoa {
+pub :itoa (int &char --) {
     // -- buf &buf len
     swap __write_int_to_temp
     // -- len &buf buf
@@ -53,7 +53,7 @@ pub :itoa {
 }
 
 // &buf -- int
-pub :atoi {
+pub :atoi (&char -- int) {
     var &char buf: {}
     var bool is_neg: {buf(char) '-' ==}
     if is_neg { 1 +=buf }

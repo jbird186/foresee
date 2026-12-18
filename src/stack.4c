@@ -6,20 +6,20 @@ pub struct StackHead {
 // &stack -- len
 #pub macro stack_len { (StackHead).len }
 // &stack --
-pub :stack_shrink { 1 swap -=(StackHead).len }
+pub :stack_shrink (&StackHead) { 1 swap -=(StackHead).len }
 // &stack slot_size -- slot_ptr
-pub :stack_top {
+pub :stack_top (&StackHead int -- ptr) {
     over (StackHead).len * + %int+
 }
 // &stack slot_size -- slot_ptr
-pub :stack_last {
+pub :stack_last (&StackHead int -- ptr) {
     over (StackHead).len 1- * + %int+
 }
 // &stack slot_size -- slot_ptr
-pub :stack_push {
+pub :stack_push (&StackHead int -- ptr) {
     var &StackHead s: {swap}
     s@.len* s %int+ +
     1 +=s@.len
 }
 // idx &stack slot_size -- slot_ptr
-pub :stack_get { rot* + %int+ }
+pub :stack_get (int &StackHead int -- ptr) { rot* + %int+ }

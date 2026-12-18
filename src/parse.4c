@@ -1,16 +1,17 @@
+#use "stdlimits.4c"
 #use "stdstr.4c"
 #use "config.4c"
 #use "platform.4c"
 #use "token.4c"
 #use "op.4c"
 
-#macro TODO(body) { "TODO: "puts (body) cr 1 exit }
-
-static int ASM_LABEL_ID
-static int FN_ALLOC_SIZE
-static int CURRENT_ALLOC_SIZE
 static int TOTAL_DATA_SIZE
-static bool CHECK_STACK_EFFECTS: false
+static int ASM_LABEL_ID
+
+static &Function CURRENT_FN
+static int CURRENT_ALLOC_SIZE
+static int FN_ALLOC_SIZE
+static bool CHECK_STACK_EFFECTS
 
 // -- id
 :assign_label_id {
@@ -31,8 +32,10 @@ static bool CHECK_STACK_EFFECTS: false
 
 // tok_ptr -- tok_ptr
 :new_local_scope {
+    var &Scope scope: {SCOPE_STACK stack_push}
     0 ALLOC_STACK stack_push=(int)
-    dup SCOPE_STACK stack_push=(int)
+    dup =scope@.id
+    false =scope@.is_returned
 }
 
 :pop_local_scope {
@@ -41,15 +44,17 @@ static bool CHECK_STACK_EFFECTS: false
     &scope_stack stack_shrink
 }
 
+#macro SCOPE_IS_RETURNED { SCOPE_STACK stack_last(Scope).is_returned }
+
 // tok_ptr delta depth -- tok_ptr
 :update_stack_effect {
     if CHECK_STACK_EFFECTS {
-        if EFFECT_STACK stack_last(int) > {
+        if LOOP_EFFECT_STACK stack_last(int) > {
             drop error "Local stack underflow\n"puts
             1 exit
         }
     } else { drop }
-    EFFECT_STACK stack_last +=(int)
+    LOOP_EFFECT_STACK stack_last +=(int)
 }
 
 :parse_tok
@@ -322,7 +327,7 @@ static bool CHECK_STACK_EFFECTS: false
         if viewtd (alias) strcmp not {
             // -- tok_ptr
             if CHECK_STACK_EFFECTS {
-                error "\'"puts (display_name)puts "' has undefined stack effects\n"puts
+                error "'"puts (display_name)puts "' has undefined stack effects\n"puts
                 1 exit
             }
             (data) (op_code) 3 roll op_push
@@ -334,11 +339,37 @@ static bool CHECK_STACK_EFFECTS: false
     // Misc / Special
     define_intrinsic_opcode(0, OKind.NOOP, "__OP_NOOP", 0, 0)
     // Functions
-    define_intrinsic_opcode_unsafe(0, OKind.RET, "__OP_RET", "return")
+    if viewtd "__OP_RET" strcmp not {
+        if CHECK_STACK_EFFECTS {
+            if CURRENT_FN@.stack.out_n LOOP_EFFECT_STACK stack_last(int) != {
+                error "Function '"puts CURRENT_FN@.key.name puts
+                "' has invalid number of return values (expected "puts
+                CURRENT_FN@.stack.out_n put ", found "puts LOOP_EFFECT_STACK stack_last(int) put ")\n"puts
+                1 exit
+            }
+        }
+        true SCOPE_STACK stack_last =(Scope).is_returned
+        0 OKind.RET 3 roll op_push
+        %Token+
+        return
+    }
     define_intrinsic_opcode_unsafe(0, OKind.CALL, "__OP_CALL", "call")
     // Stack Primitives
     define_intrinsic_opcode(0, OKind.DROP, "__OP_DROP", -1, 1)
-    define_intrinsic_opcode_unsafe(0, OKind.PICK, "__OP_PICK", "pick")
+    if viewtd "__OP_PICK" strcmp not {
+        if CHECK_STACK_EFFECTS {
+            var &Op prev_op: {over %Op stack_last}
+            if prev_op@.kind OKind.PUSH_INT == {
+                0 prev_op@.data 1+ update_stack_effect
+            } else {
+                error "'pick' has undefined stack effects\n"puts
+                1 exit
+            }
+        }
+        0 OKind.PICK 3 roll op_push
+        %Token+
+        return
+    }
     define_intrinsic_opcode_unsafe(assign_label_id, OKind.ROLL, "__OP_ROLL", "roll")
     define_intrinsic_opcode(0, OKind.DUP, "__OP_DUP", 1, 1)
     define_intrinsic_opcode(0, OKind.OVER, "__OP_OVER", 1, 2)
@@ -421,8 +452,16 @@ static bool CHECK_STACK_EFFECTS: false
     parse_buffer_ident
 }
 
-// ops_dest tok_ptr if_id -- new_tok_ptr
+struct IfStackEffect {
+    bool enabled
+    int condition
+    int operations
+}
+
+// ops_dest tok_ptr if_id &IfStackEffect -- new_tok_ptr
 :_parse_if_with_id {
+    var &IfStackEffect expected_stack: {}
+
     // -- ops_dest tok_ptr if_id else_id
     assign_label_id
     // -- if_id else_id ops_dest tok_ptr
@@ -430,28 +469,41 @@ static bool CHECK_STACK_EFFECTS: false
     %Token+
 
     // Condition
-    var int prior_stack_effect: {EFFECT_STACK stack_last(int)}
+    var int prior_stack_effect: {LOOP_EFFECT_STACK stack_last(int)}
     new_local_scope
     parse_until(TKind.BRACE_START)
-    pop_local_scope
     -1 1 update_stack_effect
+    var int condition_stack_effect: {LOOP_EFFECT_STACK stack_last(int)}
     if CHECK_STACK_EFFECTS {
-        if prior_stack_effect EFFECT_STACK stack_last(int) < {
+        if expected_stack@.enabled {
+            if SCOPE_IS_RETURNED { }
+            else if expected_stack@.condition condition_stack_effect != {
+                error "'else-if' condition must have consistent local stack size ('if' "puts
+                expected_stack@.condition put ", 'else-if' "puts condition_stack_effect put ")\n"puts
+                1 exit
+            }
+        }
+        else if prior_stack_effect condition_stack_effect < {
             error "'if' condition cannot grow the local stack (before "puts
-            prior_stack_effect put ", after "puts EFFECT_STACK stack_last(int) put ")\n"puts
+            prior_stack_effect put ", after "puts condition_stack_effect put ")\n"puts
             1 exit
         }
     }
     // -- if_id else_id ops_dest tok_ptr
     2 pick OKind.JZ 3 pick op_push
 
-    // Operations
-    EFFECT_STACK stack_last(int) EFFECT_STACK stack_push =(int)
+    // Operation
     new_local_scope
     parse_until(TKind.BRACE_END)
-    pop_local_scope
-    var int if_block_stack_effect: { EFFECT_STACK stack_last(int) }
-    &effect_stack stack_shrink
+    var int operations_stack_effect: { LOOP_EFFECT_STACK stack_last(int) }
+    if CHECK_STACK_EFFECTS {
+        if SCOPE_IS_RETURNED { }
+        else if expected_stack@.enabled (expected_stack@.operations operations_stack_effect !=) & {
+            error "'else-if' block must have consistent local stack size ('if' "puts
+            expected_stack@.operations put ", 'else-if' "puts operations_stack_effect put ")\n"puts
+            1 exit
+        }
+    }
 
     // -- if_id else_id ops_dest tok_ptr
     3 pick OKind.JMP 3 pick op_push
@@ -459,21 +511,34 @@ static bool CHECK_STACK_EFFECTS: false
     // -- if_id ops_dest tok_ptr
     rot drop
 
+    if expected_stack@.enabled not {
+        true =expected_stack@.enabled
+        condition_stack_effect =expected_stack@.condition
+        operations_stack_effect =expected_stack@.operations
+    }
+
     // No else condition
     if viewtk TKind.ELSE != {
         // tok_ptr
         nip nip
 
         if CHECK_STACK_EFFECTS {
-            if if_block_stack_effect EFFECT_STACK stack_last(int) != {
+            if SCOPE_IS_RETURNED { }
+            else if condition_stack_effect LOOP_EFFECT_STACK stack_last(int) != {
                 error "'if' block must have consistent local stack size (inside "puts
-                if_block_stack_effect put ", outside "puts EFFECT_STACK stack_last(int) put ")\n"puts
+                LOOP_EFFECT_STACK stack_last(int) put ", outside "puts condition_stack_effect put ")\n"puts
                 1 exit
             }
         }
 
+        condition_stack_effect LOOP_EFFECT_STACK stack_last =(int)
+        pop_local_scope
+        pop_local_scope
         return
     }
+    condition_stack_effect LOOP_EFFECT_STACK stack_last =(int)
+    pop_local_scope
+    pop_local_scope
     %Token+
 
     // Else condition
@@ -482,27 +547,21 @@ static bool CHECK_STACK_EFFECTS: false
         %Token+
         new_local_scope
         parse_until(TKind.BRACE_END)
-        pop_local_scope
         nip nip
 
         if CHECK_STACK_EFFECTS {
-            if if_block_stack_effect EFFECT_STACK stack_last(int) != {
+            if SCOPE_IS_RETURNED { }
+            else if operations_stack_effect LOOP_EFFECT_STACK stack_last(int) != {
                 error "'else' block must have consistent local stack size ('if' "puts
-                if_block_stack_effect put ", 'else' "puts EFFECT_STACK stack_last(int) put ")\n"puts
+                operations_stack_effect put ", 'else' "puts LOOP_EFFECT_STACK stack_last(int) put ")\n"puts
                 1 exit
             }
         }
-    } else if viewtk TKind.IF == {
-        // -- tok_ptr
-        rot _parse_if_with_id
+        pop_local_scope
 
-        if CHECK_STACK_EFFECTS {
-            if if_block_stack_effect EFFECT_STACK stack_last(int) != {
-                error "'else-if' block must have consistent local stack size ('if' "puts
-                if_block_stack_effect put ", 'else-if' "puts EFFECT_STACK stack_last(int) put ")\n"puts
-                1 exit
-            }
-        }
+    } else if viewtk TKind.IF == {
+        rot expected_stack _parse_if_with_id
+
     } else {
         error "Invalid 'if' condition\n"puts
         1 exit
@@ -514,7 +573,9 @@ static bool CHECK_STACK_EFFECTS: false
     // -- ops_dest if_id tok_ptr
     assign_label_id swap
     // -- ops_dest if_id tok_ptr
-    2 pick swap 2 pick _parse_if_with_id
+    var IfStackEffect expected_stack
+    false =expected_stack.enabled
+    2 pick swap 2 pick &expected_stack _parse_if_with_id
     // -- tok_ptr
     swap OKind.LABEL 3 roll op_push
 }
@@ -628,18 +689,19 @@ static bool CHECK_STACK_EFFECTS: false
     var int n_cases: 0
 
     %Token+
-    var int prior_stack_effect: {EFFECT_STACK stack_last(int)}
+    var int prior_stack_effect: {LOOP_EFFECT_STACK stack_last(int)}
     new_local_scope
     parse_until(TKind.BRACE_START)
-    pop_local_scope
     -1 1 update_stack_effect
     if CHECK_STACK_EFFECTS {
-        if prior_stack_effect EFFECT_STACK stack_last(int) < {
+        if SCOPE_IS_RETURNED { }
+        else if prior_stack_effect LOOP_EFFECT_STACK stack_last(int) < {
             error "'switch' condition cannot grow the local stack (before "puts
-            prior_stack_effect put ", after "puts EFFECT_STACK stack_last(int) put ")\n"puts
+            prior_stack_effect put ", after "puts LOOP_EFFECT_STACK stack_last(int) put ")\n"puts
             1 exit
         }
     }
+    pop_local_scope
     0 OKind.PRE_CMP 3 pick op_push
 
     var &Token original_tok_ptr: {dup}
@@ -720,12 +782,12 @@ static bool CHECK_STACK_EFFECTS: false
     if default_case {
         switch_id 1+ OKind.LABEL 3 pick op_push
 
-        EFFECT_STACK stack_last(int) EFFECT_STACK stack_push =(int)
+        LOOP_EFFECT_STACK stack_last(int) =prior_stack_effect
         swap default_case new_local_scope
         parse_until(TKind.BRACE_END) drop swap
         pop_local_scope
-        EFFECT_STACK stack_last(int) =expected_stack_effect
-        &effect_stack stack_shrink
+        LOOP_EFFECT_STACK stack_last(int) =expected_stack_effect
+        prior_stack_effect LOOP_EFFECT_STACK stack_last =(int)
 
         switch_id OKind.JMP 3 pick op_push
     }
@@ -743,23 +805,25 @@ static bool CHECK_STACK_EFFECTS: false
         if cases[i].is_merged not {
             switch_id 2+ i+ OKind.LABEL 3 pick op_push
 
+            LOOP_EFFECT_STACK stack_last(int) =prior_stack_effect
             swap cases[i].def new_local_scope
             parse_until(TKind.BRACE_END) drop swap
-            pop_local_scope
             if expected_stack_effect is_failure {
-                EFFECT_STACK stack_last(int) =expected_stack_effect
+                LOOP_EFFECT_STACK stack_last(int) =expected_stack_effect
             }
-
-            switch_id OKind.JMP 3 pick op_push
-
             if CHECK_STACK_EFFECTS {
-                if expected_stack_effect EFFECT_STACK stack_last(int) != {
+                if SCOPE_IS_RETURNED { }
+                else if expected_stack_effect LOOP_EFFECT_STACK stack_last(int) != {
                     original_tok_ptr
                     error "'switch' case blocks must have consistent local stack size (expected "puts
-                    expected_stack_effect put ", found "puts EFFECT_STACK stack_last(int) put ")\n"puts
+                    expected_stack_effect put ", found "puts LOOP_EFFECT_STACK stack_last(int) put ")\n"puts
                     1 exit
                 }
             }
+            pop_local_scope
+            prior_stack_effect LOOP_EFFECT_STACK stack_last =(int)
+
+            switch_id OKind.JMP 3 pick op_push
         }
 
         cases[i].value =prev
@@ -768,26 +832,54 @@ static bool CHECK_STACK_EFFECTS: false
         switch_id 1+ OKind.LABEL 3 pick op_push
     }
     switch_id OKind.LABEL 3 roll op_push
+
+    if expected_stack_effect is_failure { 0 =expected_stack_effect }
+    expected_stack_effect LOOP_EFFECT_STACK stack_last =(int)
 }
 
 // ops_dest tok_ptr -- new_tok_ptr
 :parse_while {
-    if CHECK_STACK_EFFECTS { TODO("WHILE STACK EFFECT"puts) }
     %Token+
     var int label_id: {ASM_LABEL_ID}
     2 +=ASM_LABEL_ID
 
     label_id LOOP_STACK stack_push=(int)
-    new_local_scope
 
     label_id OKind.LABEL 3 pick op_push
 
     // Condition
+    var int prior_stack_effect: {LOOP_EFFECT_STACK stack_last(int)}
+    new_local_scope
     parse_until(TKind.BRACE_START)
+    -1 1 update_stack_effect
+    var int condition_stack_effect: {LOOP_EFFECT_STACK stack_last(int)}
+    if CHECK_STACK_EFFECTS {
+        if SCOPE_IS_RETURNED { }
+        else if prior_stack_effect condition_stack_effect < {
+            error "'while' condition cannot grow the local stack (before "puts
+            prior_stack_effect put ", after "puts condition_stack_effect put ")\n"puts
+            1 exit
+        }
+    }
     label_id 1+ OKind.JZ 3 pick op_push
 
     // Operations
+    var int prior_loop_stack_size: {&loop_effect_stack stack_len}
+    new_local_scope
     parse_until(TKind.BRACE_END)
+    while prior_loop_stack_size &loop_effect_stack stack_len <= {
+        if CHECK_STACK_EFFECTS {
+            if SCOPE_IS_RETURNED { }
+            else if prior_stack_effect LOOP_EFFECT_STACK stack_last(int) != {
+                error "'while' block must have consistent local stack size (inside "puts
+                LOOP_EFFECT_STACK stack_last(int) put ", outside "puts condition_stack_effect put ")\n"puts
+                1 exit
+            }
+        }
+        &loop_effect_stack stack_shrink
+    }
+    pop_local_scope
+    condition_stack_effect LOOP_EFFECT_STACK stack_push =(int)
 
     &loop_stack stack_shrink
     pop_local_scope
@@ -798,7 +890,6 @@ static bool CHECK_STACK_EFFECTS: false
 
 // ops_dest tok_ptr -- new_tok_ptr
 :parse_for {
-    if CHECK_STACK_EFFECTS { TODO("FOR STACK EFFECT"puts) }
     %Token+
     var int label_id: {ASM_LABEL_ID}
     3 +=ASM_LABEL_ID
@@ -823,22 +914,57 @@ static bool CHECK_STACK_EFFECTS: false
     label_id 2+ OKind.LABEL 3 pick op_push
 
     // Condition
+    var int prior_stack_effect: {LOOP_EFFECT_STACK stack_last(int)}
     parse_until(TKind.COMMA)
+    -1 1 update_stack_effect
+    if CHECK_STACK_EFFECTS {
+        if SCOPE_IS_RETURNED { }
+        else if prior_stack_effect LOOP_EFFECT_STACK stack_last(int) < {
+            error "'for' condition cannot grow the local stack (before "puts
+            prior_stack_effect put ", after "puts LOOP_EFFECT_STACK stack_last(int) put ")\n"puts
+            1 exit
+        }
+    }
     var &Token iter: {dup}
     if has_paren { skip_until(TKind.PAREN_END) %Token+ }
     else { skip_until(TKind.BRACE_START) }
     label_id 1+ OKind.JZ 3 pick op_push
 
     // Operations
+    var int prior_stack_size: {&loop_effect_stack stack_len}
+    LOOP_EFFECT_STACK stack_last(int) =prior_stack_effect
+    new_local_scope
     parse_until(TKind.BRACE_END)
+    while prior_stack_size &loop_effect_stack stack_len <= {
+        if CHECK_STACK_EFFECTS {
+            if SCOPE_IS_RETURNED { }
+            else if prior_stack_effect LOOP_EFFECT_STACK stack_last(int) != {
+                error "'for' block must have consistent local stack size (inside "puts
+                LOOP_EFFECT_STACK stack_last(int) put ", outside "puts prior_stack_effect put ")\n"puts
+                1 exit
+            }
+        }
+        &loop_effect_stack stack_shrink
+    }
+    pop_local_scope
+    prior_stack_effect LOOP_EFFECT_STACK stack_push =(int)
 
     label_id OKind.LABEL 3 pick op_push
 
     // Iteration
+    LOOP_EFFECT_STACK stack_last(int) =prior_stack_effect
     swap iter
     if has_paren { parse_until(TKind.PAREN_END) }
     else { parse_until(TKind.BRACE_START) }
     drop swap
+    if CHECK_STACK_EFFECTS {
+        if SCOPE_IS_RETURNED { }
+        else if prior_stack_effect LOOP_EFFECT_STACK stack_last(int) != {
+            error "'for' iteration cannot grow or shrink the local stack (before "puts
+            prior_stack_effect put ", after "puts LOOP_EFFECT_STACK stack_last(int) put ")\n"puts
+            1 exit
+        }
+    }
 
     &loop_stack stack_shrink
     pop_local_scope
@@ -849,23 +975,23 @@ static bool CHECK_STACK_EFFECTS: false
 
 // ops_dest tok_ptr -- new_tok_ptr
 :parse_continue {
-    if CHECK_STACK_EFFECTS { TODO("CONTINUE STACK EFFECT"puts) }
     if &loop_stack stack_len not {
         error "'continue' can only be used within loops\n"puts
         1 exit
     }
     LOOP_STACK stack_last(int) OKind.JMP 3 roll op_push
+    LOOP_EFFECT_STACK stack_last(int) LOOP_EFFECT_STACK stack_push=(int)
     %Token+
 }
 
 // ops_dest tok_ptr -- new_tok_ptr
 :parse_break {
-    if CHECK_STACK_EFFECTS { TODO("BREAK STACK EFFECT"puts) }
     if &loop_stack stack_len not {
         error "'break' can only be used within loops\n"puts
         1 exit
     }
     LOOP_STACK stack_last(int) 1+ OKind.JMP 3 roll op_push
+    LOOP_EFFECT_STACK stack_last(int) LOOP_EFFECT_STACK stack_push=(int)
     %Token+
 }
 
@@ -1069,32 +1195,32 @@ enum ViewTypeError {
         1 exit
     }
 
-    var int scope: {if IS_PUBLIC { NULL } else { SCOPE_STACK stack_last(int) }}
+    var int scope: {if IS_PUBLIC { NULL } else { SCOPE_STACK stack_last(Scope).id }}
     var &char name: {viewtd}
 
     name scope check_name_availability_fn
 
-    var &Function entry: {name scope FN_MAP scoped_map_get}
-    name =entry@.key.name
-    scope =entry@.key.scope
-    false =entry@.is_used
-    dup =entry@.tok
+    name scope FN_MAP scoped_map_get =CURRENT_FN
+    name =CURRENT_FN@.key.name
+    scope =CURRENT_FN@.key.scope
+    false =CURRENT_FN@.is_used
+    dup =CURRENT_FN@.tok
     %Token+
 
     if viewtk TKind.PAREN_START == {
-        &entry@.stack parse_stack_effect
+        &CURRENT_FN@.stack parse_stack_effect
     } else {
-        false =entry@.stack.enabled
+        false =CURRENT_FN@.stack.enabled
     }
 
     // Function prototype
     if viewtk TKind.BRACE_START != {
-        NULL =entry@.def
+        NULL =CURRENT_FN@.def
         return
     }
 
     var &Op fn_ptr: {&fn_ops_mem %Op stack_top}
-    fn_ptr =entry@.def
+    fn_ptr =CURRENT_FN@.def
     %Token+
 
     0 =ASM_LABEL_ID
@@ -1104,19 +1230,19 @@ enum ViewTypeError {
 
     new_local_scope
 
-    entry@.stack.in_n EFFECT_STACK stack_push=(int)
-    entry@.stack.enabled =CHECK_STACK_EFFECTS
+    CURRENT_FN@.stack.in_n LOOP_EFFECT_STACK stack_push=(int)
+    CURRENT_FN@.stack.enabled =CHECK_STACK_EFFECTS
     &fn_ops_mem swap parse_until(TKind.BRACE_END) nip
     if CHECK_STACK_EFFECTS {
-        if entry@.stack.out_n EFFECT_STACK stack_last(int) != {
-            error "Function '"puts entry@.key.name puts
+        if CURRENT_FN@.stack.out_n LOOP_EFFECT_STACK stack_last(int) != {
+            error "Function '"puts CURRENT_FN@.key.name puts
             "' has invalid number of return values (expected "puts
-            entry@.stack.out_n put ", found "puts EFFECT_STACK stack_last(int) put ")\n"puts
+            CURRENT_FN@.stack.out_n put ", found "puts LOOP_EFFECT_STACK stack_last(int) put ")\n"puts
             1 exit
         }
     }
     false =CHECK_STACK_EFFECTS
-    &effect_stack stack_shrink
+    &loop_effect_stack stack_shrink
 
     if &fn_ops_mem %Op stack_last (Token).kind OKind.RET != {
         0 OKind.RET &fn_ops_mem op_push
@@ -1141,7 +1267,7 @@ enum ViewTypeError {
 // ops_dest tok_ptr is_static -- new_tok_ptr
 :parse_buffer_def {
     var bool is_static: {}
-    var int buf_scope: {if IS_PUBLIC { NULL } else { SCOPE_STACK stack_last(int) }}
+    var int buf_scope: {if IS_PUBLIC { NULL } else { SCOPE_STACK stack_last(Scope).id }}
     if over is_static | not {
         error "Buffers defined at global scope must be static\n"puts
         1 exit
@@ -1264,11 +1390,11 @@ enum ViewTypeError {
                 viewtd OKind.PUSH_INT 3 pick op_push
                 %Token+
             } else if viewtk TKind.BRACE_START == {
-                -1 1 update_stack_effect
                 %Token+
                 new_local_scope
                 parse_until(TKind.BRACE_END)
                 pop_local_scope
+                -1 1 update_stack_effect
             } else {
                 error "Invalid initialization value for non-static buffer '"puts buf_name puts "'\n"puts
                 1 exit
@@ -1323,8 +1449,6 @@ enum ViewTypeError {
 
 // ops_dest tok_ptr -- new_tok_ptr
 :parse_ref {
-    1 0 update_stack_effect
-
     if viewtd 1 != {
         error "Invalid reference depth of "puts viewtd put "\n"puts
         1 exit
@@ -1333,6 +1457,7 @@ enum ViewTypeError {
     %Token+
     var int fn_idx: { viewtd FN_MAP scoped_map_find_idx }
     if fn_idx is_success {
+        1 0 update_stack_effect
         fn_idx OKind.PUSH_FN 3 roll op_push
         %Token+
         return
@@ -1363,13 +1488,12 @@ enum ViewTypeError {
 
     %Token+
     if viewtk TKind.PAREN_START == {
-        -2 2 update_stack_effect
         view_casted_access =size
     } else {
-        -1 1 update_stack_effect
         view_buffer_access =size
     }
 
+    -2 2 update_stack_effect
     if original_tok_ptr@.data "=" strcmp {
         0 OKind.DUP 3 pick op_push
         switch size {
@@ -1438,7 +1562,7 @@ enum ViewTypeError {
         1 exit
     }
 
-    var int scope: {if IS_PUBLIC { NULL } else { SCOPE_STACK stack_last(int) }}
+    var int scope: {if IS_PUBLIC { NULL } else { SCOPE_STACK stack_last(Scope).id }}
     var &char enum_name: {viewtd}
     var &EnumVariant variants_ptr: {ENUM_MEM stack_top}
     enum_name scope check_name_availability
@@ -1533,7 +1657,7 @@ enum ViewTypeError {
         1 exit
     }
 
-    var int scope: {if IS_PUBLIC { NULL } else { SCOPE_STACK stack_last(int) }}
+    var int scope: {if IS_PUBLIC { NULL } else { SCOPE_STACK stack_last(Scope).id }}
     var &char struct_name: {viewtd}
     var &StructField fields_ptr: {STRUCT_MEM stack_top}
     struct_name scope check_name_availability
@@ -1756,7 +1880,9 @@ enum ViewTypeError {
         case TKind.SIZE { parse_size }
         case TKind.ASSUME { parse_assume }
         case TKind.FILE_START {
-            dup SCOPE_STACK stack_push=(int)
+            var &Scope scope: {SCOPE_STACK stack_push}
+            dup =scope@.id
+            false =scope@.is_returned
             nip %Token+
         }
         case TKind.FILE_END {

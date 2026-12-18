@@ -80,8 +80,8 @@
         "COMPILER ERROR: Compilation completed with a loop depth of "puts &scope_stack stack_len put "\n"puts
         1 exit
     }
-    if &effect_stack stack_len {
-        "COMPILER ERROR: Compilation completed with an effect depth of "puts &scope_stack stack_len put "\n"puts
+    if &loop_effect_stack stack_len {
+        "COMPILER ERROR: Compilation completed with an loop effect depth of "puts &scope_stack stack_len put "\n"puts
         1 exit
     }
 }

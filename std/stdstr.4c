@@ -1,7 +1,7 @@
 #flag STD_STR
 
 // &dest byte len --
-pub :memset {
+pub :memset (&char char int --) {
     var int len: {}
     var char value: {}
     var ptr dest: {}
@@ -23,18 +23,18 @@ pub :memset {
 }
 
 // &str -- len
-pub :strlen {
+pub :strlen (&char -- int) {
     dup while dup(char) { 1+ }
     swap -
 }
 
 // &src &dest --
-pub :strcpy {
+pub :strcpy (&char &char --) {
     over strlen 1+ memcpy
 }
 
 // &src &dest n --
-pub :strncpy {
+pub :strncpy (&char &char int --) {
     var int n: {}
     if over strlen n < { over strlen =n }
     0 over n+ 1+ =(char)
@@ -42,51 +42,50 @@ pub :strncpy {
 }
 
 // &src &dest --
-pub :strcat {
+pub :strcat (&char &char --) {
     dup strlen+ strcpy
 }
 
 // &str1 &str2 -- diff
-pub :strcmp {
+pub :strcmp (&char &char -- int) {
     while over(char) over(char) | {
-        if over(char) over(char) - dup {
+        over(char) over(char) -
+        if dup {
             rot rot drop drop
             return
         } drop
         1+ swap 1+ swap
     }
-    drop drop
-    0
+    drop drop NULL
 }
 
 // &str1 &str2 n -- diff
-pub :strncmp {
+pub :strncmp (&char &char int -- int) {
     var int n: {}
     while (over(char) over(char) | flag) (n flag) & {
-        if over(char) over(char) - dup {
+        over(char) over(char) -
+        if dup {
             rot rot drop drop
             return
         } drop
         1+ swap 1+ swap
         1 -=n
     }
-    drop drop
-    0
+    drop drop NULL
 }
 
 // &str char -- [ptr, 0]
-pub :strchr {
-    while over(char) dup {
-        if over == {
-            drop return
-        }
-        swap 1+ swap
-    } drop
-    drop drop 0
+pub :strchr (&char &char -- &char) {
+    var char c: {}
+    while dup(char) {
+        if dup(char) c == { return }
+        1+
+    }
+    drop NULL
 }
 
 // &str &substr -- [ptr, 0]
-pub :strstr {
+pub :strstr (&char &char -- &char) {
     var &char src: {swap}
     var int sub_len: {dup strlen}
     while src(char) {
@@ -95,5 +94,5 @@ pub :strstr {
         }
         1 +=src
     }
-    drop 0
+    drop NULL
 }

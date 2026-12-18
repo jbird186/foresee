@@ -4,14 +4,14 @@
 #use "stdsys.4c"
 
 // &buf len -- bytes_read
-pub :stdin {STDIN_FD fread}
+pub :stdin (&char int -- int) {STDIN_FD fread}
 // &ptr len --
-pub :stdout {STDOUT_FD fwrite drop}
+pub :stdout (&char int --) {STDOUT_FD fwrite drop}
 // &ptr len --
-pub :stderr {STDERR_FD fwrite drop}
+pub :stderr (&char int --) {STDERR_FD fwrite drop}
 
 // &buf len -- bytes_read
-pub :stdinln {
+pub :stdinln (&char int -- int) {
     var &char buf: {over}
     var int res: {stdin}
     if res is_failure { res return }
@@ -20,12 +20,12 @@ pub :stdinln {
 }
 
 // int fd -- [bytes_written, -1]
-pub :fwrite_int { swap __write_int_to_temp rot fwrite }
+pub :fwrite_int (int int -- int) { swap __write_int_to_temp rot fwrite }
 
-pub :put { __write_int_to_temp stdout }
+pub :put (int --) { __write_int_to_temp stdout }
 #pub macro show{dup put}
 
-pub :putc {
+pub :putc (char --) {
     &__std_buf =(char)
     &__std_buf 1 stdout
 }
@@ -33,32 +33,32 @@ pub :putc {
 #pub macro cr{'\n' putc}
 #pub macro sp{' ' putc}
 
-pub :puts {
-    while dup(char) dup {
-        putc 1+
-    } drop drop
+pub :puts (&char --) {
+    while dup(char) {
+        dup(char) putc 1+
+    } drop
 }
 #pub macro shows{dup puts}
 
-pub :eput { __write_int_to_temp stderr }
-pub :eputc {
+pub :eput (int --) { __write_int_to_temp stderr }
+pub :eputc (char --) {
     &__std_buf =(char)
     &__std_buf 1 stderr
 }
-pub :eputs {
-    while dup(char) dup {
-        eputc 1+
-    } drop drop
-}
-
-// -- char
-pub :readc {
-    &__std_buf 1 stdin drop
-    &__std_buf(char)
+pub :eputs (&char --) {
+    while dup(char) {
+        dup(char) eputc 1+
+    } drop
 }
 
 // -- int
-pub :read {
+pub :read (-- int) {
     &__std_buf 24 stdinln drop
     &__std_buf atoi
+}
+
+// -- char
+pub :readc (-- char) {
+    &__std_buf 1 stdin drop
+    &__std_buf(char)
 }
