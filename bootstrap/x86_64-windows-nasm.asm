@@ -7407,7 +7407,7 @@ f_2448:
     call    f_6962
     jmp     .l_2448_0
 .l_2448_7:
-    lea     rax, [rel b_14616]
+    lea     rax, [rel b_14615]
     mov     qword [r12 - 8], rax
     sub     r12, 8
     call    f_6412
@@ -8087,7 +8087,7 @@ f_2448:
     mov     qword [r12 - 8], rax
     lea     rax, [rel b_14032]
     mov     qword [r12 - 16], rax
-    lea     rax, [rel b_10576]
+    lea     rax, [rel b_10577]
     mov     qword [r12 - 24], rax
     sub     r12, 24
     call    f_3330
@@ -8286,6 +8286,45 @@ f_2448:
     mov     qword [r12 - 8], rax
     sub     r12, 8
     call    f_6412
+    call    f_7283
+    mov     rax, [r12]
+    mov     qword [r12 - 8], rax
+    mov     rax, 2147483647
+    mov     rbx, qword [r12 - 8]
+    cmp     rbx, rax
+    setg    al
+    movzx   rax, al
+    mov     rbx, qword [r12]
+    mov     qword [r12], rax
+    mov     qword [r12 - 8], rbx
+    mov     rax, -2147483648
+    mov     rbx, qword [r12 - 8]
+    cmp     rbx, rax
+    setl    al
+    movzx   rax, al
+    mov     rcx, rax
+    mov     rax, qword [r12]
+    or  	rax, rcx
+    add     r12, 8
+    test    rax, rax
+    jz      .l_2448_106
+    call    f_692
+    lea     rax, [rel b_12922]
+    mov     qword [r12 - 8], rax
+    sub     r12, 8
+    call    f_6962
+    call    f_7283
+    call    f_3176
+    lea     rax, [rel b_8646]
+    mov     qword [r12 - 8], rax
+    sub     r12, 8
+    call    f_6962
+    lea     rax, [rel b_14681]
+    mov     qword [r12 - 8], rax
+    sub     r12, 8
+    call    f_6962
+    jmp     .l_2448_105
+.l_2448_106:
     lea     rax, [rel b_15438]
     mov     qword [r12 - 8], rax
     sub     r12, 8
@@ -8296,6 +8335,7 @@ f_2448:
     mov     qword [r12 - 8], rax
     sub     r12, 8
     call    f_6962
+.l_2448_105:
     jmp     .l_2448_0
 .l_2448_45:
     lea     rax, [rel b_13351]
@@ -8854,7 +8894,7 @@ f_2568:
     mov     rax, qword [r12]
     add     r12, 8
     call    rax
-    lea     rax, [rel b_13086]
+    lea     rax, [rel b_13085]
     mov     qword [r12 - 8], rax
     sub     r12, 8
     call    f_6962
@@ -11481,7 +11521,7 @@ f_3027:
 f_3028:
     push    rbp
     mov     rbp, rsp
-    sub     rsp, 8
+    sub     rsp, 24
     mov     rcx, qword [r12]
     mov     qword [rel b_4722], rcx
     mov     qword [r12], 1
@@ -11772,6 +11812,83 @@ f_3028:
     jmp     .l_3028_35
 .l_3028_38:
     call    f_3838
+    mov     rax, 98
+    mov     rbx, qword [r12]
+    cmp     rbx, rax
+    sete    al
+    movzx   rax, al
+    mov     qword [r12], rax
+    mov     rax, [r12 + 8]
+    mov     qword [r12 - 8], rax
+    mov     rcx, 1
+    mov     rax, qword [r12 - 8]
+    add 	rax, rcx
+    movzx   rax, byte [rax]
+    mov     qword [r12 - 8], rax
+    mov     rax, 34
+    mov     rbx, qword [r12 - 8]
+    cmp     rbx, rax
+    sete    al
+    movzx   rax, al
+    mov     rcx, rax
+    mov     rax, qword [r12]
+    and 	rax, rcx
+    add     r12, 8
+    test    rax, rax
+    jz      .l_3028_41
+    mov     rcx, 1
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    call    f_3027
+    mov     rcx, qword [r12]
+    mov     qword [rbp - 8], rcx
+    mov     rax, qword [rbp - 8]
+    mov     qword [r12], rax
+    call    f_1240
+    mov     rax, 8
+    mov     rbx, qword [r12]
+    cmp     rbx, rax
+    setg    al
+    movzx   rax, al
+    add     r12, 8
+    test    rax, rax
+    jz      .l_3028_43
+    call    f_6871
+    lea     rax, [rel b_10868]
+    mov     qword [r12 - 8], rax
+    sub     r12, 8
+    call    f_6317
+    mov     rcx, 1
+    sub     rsp, 32
+    call    ExitProcess
+    add     rsp, 32
+.l_3028_43:
+.l_3028_42:
+    mov     qword [r12 - 8], 0
+    mov     rcx, qword [r12 - 8]
+    mov     qword [rbp - 16], rcx
+    mov     rax, qword [rbp - 8]
+    mov     qword [r12 - 8], rax
+    lea     rax, [rbp - 16]
+    mov     qword [r12 - 16], rax
+    mov     qword [r12 - 24], 8
+    sub     r12, 24
+    call    f_3853
+    mov     rax, qword [rbp - 16]
+    mov     qword [r12 - 8], rax
+    mov     qword [r12 - 16], 1
+    mov     rax, qword [rel b_4722]
+    mov     qword [r12 - 24], rax
+    mov     rax, qword [rel b_1082]
+    mov     qword [r12 - 32], rax
+    lea     rax, [rel b_2158]
+    mov     qword [r12 - 40], rax
+    sub     r12, 40
+    call    f_5120
+    jmp     .l_3028_35
+.l_3028_41:
+    call    f_3838
     mov     rax, 45
     mov     rbx, qword [r12]
     cmp     rbx, rax
@@ -11795,7 +11912,7 @@ f_3028:
     and 	rax, rcx
     add     r12, 8
     test    rax, rax
-    jz      .l_3028_41
+    jz      .l_3028_44
     mov     qword [r12 - 8], 0
     mov     qword [r12 - 16], 31
     mov     rax, qword [rel b_4722]
@@ -11811,7 +11928,7 @@ f_3028:
     add 	rax, rcx
     mov     qword [r12], rax
     jmp     .l_3028_35
-.l_3028_41:
+.l_3028_44:
     call    f_3838
     mov     rax, 45
     mov     rbx, qword [r12]
@@ -11843,7 +11960,7 @@ f_3028:
     or  	rax, rcx
     add     r12, 16
     test    rax, rax
-    jz      .l_3028_42
+    jz      .l_3028_45
     call    f_7214
     mov     qword [r12 - 8], 1
     mov     rax, qword [rel b_4722]
@@ -11855,16 +11972,16 @@ f_3028:
     sub     r12, 32
     call    f_5120
     jmp     .l_3028_35
-.l_3028_42:
+.l_3028_45:
     call    f_730
     mov     rax, qword [r12]
     add     r12, 8
     test    rax, rax
-    jz      .l_3028_43
+    jz      .l_3028_46
     mov     qword [r12 - 8], 0
     mov     rcx, qword [r12 - 8]
     mov     qword [rbp - 8], rcx
-.l_3028_44:
+.l_3028_47:
     mov     rax, [r12]
     movzx   rax, byte [rax]
     mov     qword [r12 - 8], rax
@@ -11874,7 +11991,7 @@ f_3028:
     sete    al
     movzx   rax, al
     test    rax, rax
-    jz      .l_3028_45
+    jz      .l_3028_48
     mov     qword [r12 - 8], 1
     lea     rax, [rbp - 8]
     mov     qword [r12 - 16], rax
@@ -11897,8 +12014,8 @@ f_3028:
     add 	rax, rcx
     mov     qword [r12 + 16], rax
     add     r12, 16
-    jmp     .l_3028_44
-.l_3028_45:
+    jmp     .l_3028_47
+.l_3028_48:
     mov     rax, qword [rbp - 8]
     mov     qword [r12 - 8], rax
     mov     qword [r12 - 16], 21
@@ -11911,16 +12028,16 @@ f_3028:
     sub     r12, 40
     call    f_5120
     jmp     .l_3028_35
-.l_3028_43:
+.l_3028_46:
     call    f_3838
     call    f_7750
     mov     rax, qword [r12]
     add     r12, 8
     test    rax, rax
-    jz      .l_3028_46
+    jz      .l_3028_49
     call    f_4099
     jmp     .l_3028_35
-.l_3028_46:
+.l_3028_49:
     call    f_5819
     mov     rax, [r12 + 8]
     movzx   rax, byte [rax]
@@ -11944,14 +12061,14 @@ f_3028:
     or  	rax, rcx
     add     r12, 16
     test    rax, rax
-    jz      .l_3028_48
+    jz      .l_3028_51
     mov     qword [r12 - 8], 22
     sub     r12, 8
-    jmp     .l_3028_47
-.l_3028_48:
+    jmp     .l_3028_50
+.l_3028_51:
     mov     qword [r12 - 8], 5
     sub     r12, 8
-.l_3028_47:
+.l_3028_50:
     mov     rax, qword [rel b_4722]
     mov     qword [r12 - 8], rax
     mov     rax, qword [rel b_1082]
@@ -14519,7 +14636,7 @@ f_3838:
 f_3853:
     push    rbp
     mov     rbp, rsp
-    sub     rsp, 8
+    sub     rsp, 24
     mov     rcx, qword [r12]
     mov     qword [rbp - 8], rcx
     add     r12, 8
@@ -14527,7 +14644,15 @@ f_3853:
     mov     qword [r12 - 8], rax
     sub     r12, 8
     call    f_1240
+    mov     rcx, 1
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    mov     rcx, qword [r12]
+    mov     qword [rbp - 16], rcx
     mov     rax, qword [rbp - 8]
+    mov     qword [r12], rax
+    mov     rax, qword [rbp - 16]
     mov     rbx, qword [r12]
     cmp     rbx, rax
     setl    al
@@ -14535,32 +14660,16 @@ f_3853:
     add     r12, 8
     test    rax, rax
     jz      .l_3853_1
-    mov     rax, [r12 + 8]
+    mov     rax, qword [rbp - 8]
     mov     qword [r12 - 8], rax
     sub     r12, 8
-    call    f_1240
-    mov     rcx, qword [r12]
-    mov     qword [rbp - 8], rcx
-    add     r12, 8
     jmp     .l_3853_0
 .l_3853_1:
-.l_3853_0:
-    mov     qword [r12 - 8], 0
+    mov     rax, qword [rbp - 16]
+    mov     qword [r12 - 8], rax
     sub     r12, 8
-    mov     rax, [r12 + 8]
-    mov     qword [r12 - 8], rax
-    mov     rax, qword [rbp - 8]
-    mov     rcx, rax
-    mov     rax, qword [r12 - 8]
-    add 	rax, rcx
-    mov     qword [r12 - 8], rax
-    mov     rcx, 1
-    mov     rax, qword [r12 - 8]
-    add 	rax, rcx
+.l_3853_0:
     mov     rcx, qword [r12]
-    mov     byte [rax], cl
-    mov     rax, qword [rbp - 8]
-    mov     rcx, rax
     mov     rdi, qword [r12 + 8]
     mov     rsi, qword [r12 + 16]
     cld
@@ -15024,18 +15133,122 @@ f_4099:
     call    f_1140
     mov     rax, [r12]
     mov     qword [r12 - 8], rax
-    lea     rax, [rel b_11786]
-    mov     qword [r12 - 16], rax
-    sub     r12, 16
-    call    f_3887
-    mov     rax, 0
+    sub     r12, 8
+    call    f_1240
+    mov     rax, 8
     mov     rbx, qword [r12]
     cmp     rbx, rax
-    sete    al
+    setg    al
     movzx   rax, al
     add     r12, 8
     test    rax, rax
     jz      .l_4099_1
+    mov     qword [r12 - 8], 4
+    mov     rax, qword [rel b_4722]
+    mov     qword [r12 - 16], rax
+    mov     rax, qword [rel b_1082]
+    mov     qword [r12 - 24], rax
+    lea     rax, [rel b_2158]
+    mov     qword [r12 - 32], rax
+    sub     r12, 32
+    call    f_5120
+    leave
+    ret
+.l_4099_1:
+.l_4099_0:
+    mov     qword [r12 - 8], 0
+    mov     rcx, qword [r12 - 8]
+    mov     qword [rbp - 8], rcx
+    mov     rax, [r12]
+    mov     qword [r12 - 8], rax
+    lea     rax, [rbp - 8]
+    mov     qword [r12 - 16], rax
+    mov     qword [r12 - 24], 8
+    sub     r12, 24
+    call    f_3853
+    mov     rax, qword [rbp - 8]
+    mov     [rsp-8], rax
+    mov     rax, 461195539042
+    cmp     qword [rsp-8], rax
+    jl      .l_4099_20
+    jg      .l_4099_21
+    jmp     .l_4099_12
+.l_4099_20:
+    cmp     qword [rsp-8], 1702060387
+    jl      .l_4099_22
+    jg      .l_4099_23
+    jmp     .l_4099_8
+.l_4099_22:
+    cmp     qword [rsp-8], 7496054
+    jl      .l_4099_24
+    jg      .l_4099_25
+    jmp     .l_4099_6
+.l_4099_24:
+    cmp     qword [rsp-8], 6452592
+    jl      .l_4099_26
+    jg      .l_4099_3
+    jmp     .l_4099_5
+.l_4099_26:
+    cmp     qword [rsp-8], 26217
+    jne     .l_4099_3
+    jmp     .l_4099_4
+.l_4099_25:
+    cmp     qword [rsp-8], 7499622
+    jne     .l_4099_3
+    jmp     .l_4099_7
+.l_4099_23:
+    cmp     qword [rsp-8], 1836412517
+    jl      .l_4099_27
+    jg      .l_4099_28
+    jmp     .l_4099_10
+.l_4099_27:
+    cmp     qword [rsp-8], 1702063205
+    jne     .l_4099_3
+    jmp     .l_4099_9
+.l_4099_28:
+    mov     rax, 435610544247
+    cmp     qword [rsp-8], rax
+    jne     .l_4099_3
+    jmp     .l_4099_11
+.l_4099_21:
+    mov     rax, 114776364119923
+    cmp     qword [rsp-8], rax
+    jl      .l_4099_29
+    jg      .l_4099_30
+    jmp     .l_4099_16
+.l_4099_29:
+    mov     rax, 109304575259763
+    cmp     qword [rsp-8], rax
+    jl      .l_4099_31
+    jg      .l_4099_32
+    jmp     .l_4099_14
+.l_4099_31:
+    mov     rax, 474315583093
+    cmp     qword [rsp-8], rax
+    jne     .l_4099_3
+    jmp     .l_4099_13
+.l_4099_32:
+    mov     rax, 111520796341089
+    cmp     qword [rsp-8], rax
+    jne     .l_4099_3
+    jmp     .l_4099_15
+.l_4099_30:
+    mov     rax, 32770348699510116
+    cmp     qword [rsp-8], rax
+    jl      .l_4099_33
+    jg      .l_4099_34
+    jmp     .l_4099_18
+.l_4099_33:
+    mov     rax, 127970521019507
+    cmp     qword [rsp-8], rax
+    jne     .l_4099_3
+    jmp     .l_4099_17
+.l_4099_34:
+    mov     rax, 7310870969309884259
+    cmp     qword [rsp-8], rax
+    jne     .l_4099_3
+    jmp     .l_4099_19
+.l_4099_4:
     mov     qword [r12 - 8], 0
     mov     qword [r12 - 16], 7
     mov     rax, qword [rel b_4722]
@@ -15071,685 +15284,7 @@ f_4099:
     add     r12, 16
     leave
     ret
-.l_4099_1:
-.l_4099_0:
-    mov     rax, [r12]
-    mov     qword [r12 - 8], rax
-    lea     rax, [rel b_13790]
-    mov     qword [r12 - 16], rax
-    sub     r12, 16
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_4099_3
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 8
-    mov     rax, qword [rel b_4722]
-    mov     qword [r12 - 24], rax
-    mov     rax, qword [rel b_1082]
-    mov     qword [r12 - 32], rax
-    lea     rax, [rel b_2158]
-    mov     qword [r12 - 40], rax
-    sub     r12, 40
-    call    f_5120
-    lea     rax, [rel b_5194]
-    mov     qword [r12 - 8], rax
-    mov     qword [r12 - 16], 1
-    sub     r12, 16
-    call    f_3123
-    mov     rax, qword [r12]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    lea     rax, [rel b_5194]
-    mov     rax, qword [rax]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    mov     rcx, qword [r12 + 8]
-    mov     qword [rel b_5194], rcx
-    add     r12, 16
-    leave
-    ret
-.l_4099_3:
-.l_4099_2:
-    mov     rax, [r12]
-    mov     qword [r12 - 8], rax
-    lea     rax, [rel b_10161]
-    mov     qword [r12 - 16], rax
-    sub     r12, 16
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_4099_5
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 9
-    mov     rax, qword [rel b_4722]
-    mov     qword [r12 - 24], rax
-    mov     rax, qword [rel b_1082]
-    mov     qword [r12 - 32], rax
-    lea     rax, [rel b_2158]
-    mov     qword [r12 - 40], rax
-    sub     r12, 40
-    call    f_5120
-    lea     rax, [rel b_5194]
-    mov     qword [r12 - 8], rax
-    mov     qword [r12 - 16], 1
-    sub     r12, 16
-    call    f_3123
-    mov     rax, qword [r12]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    lea     rax, [rel b_5194]
-    mov     rax, qword [rax]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    mov     rcx, qword [r12 + 8]
-    mov     qword [rel b_5194], rcx
-    add     r12, 16
-    leave
-    ret
 .l_4099_5:
-.l_4099_4:
-    mov     rax, [r12]
-    mov     qword [r12 - 8], rax
-    lea     rax, [rel b_8505]
-    mov     qword [r12 - 16], rax
-    sub     r12, 16
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_4099_7
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 10
-    mov     rax, qword [rel b_4722]
-    mov     qword [r12 - 24], rax
-    mov     rax, qword [rel b_1082]
-    mov     qword [r12 - 32], rax
-    lea     rax, [rel b_2158]
-    mov     qword [r12 - 40], rax
-    sub     r12, 40
-    call    f_5120
-    lea     rax, [rel b_5194]
-    mov     qword [r12 - 8], rax
-    mov     qword [r12 - 16], 1
-    sub     r12, 16
-    call    f_3123
-    mov     rax, qword [r12]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    lea     rax, [rel b_5194]
-    mov     rax, qword [rax]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    mov     rcx, qword [r12 + 8]
-    mov     qword [rel b_5194], rcx
-    add     r12, 16
-    leave
-    ret
-.l_4099_7:
-.l_4099_6:
-    mov     rax, [r12]
-    mov     qword [r12 - 8], rax
-    lea     rax, [rel b_11575]
-    mov     qword [r12 - 16], rax
-    sub     r12, 16
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_4099_9
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 11
-    mov     rax, qword [rel b_4722]
-    mov     qword [r12 - 24], rax
-    mov     rax, qword [rel b_1082]
-    mov     qword [r12 - 32], rax
-    lea     rax, [rel b_2158]
-    mov     qword [r12 - 40], rax
-    sub     r12, 40
-    call    f_5120
-    lea     rax, [rel b_5194]
-    mov     qword [r12 - 8], rax
-    mov     qword [r12 - 16], 1
-    sub     r12, 16
-    call    f_3123
-    mov     rax, qword [r12]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    lea     rax, [rel b_5194]
-    mov     rax, qword [rax]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    mov     rcx, qword [r12 + 8]
-    mov     qword [rel b_5194], rcx
-    add     r12, 16
-    leave
-    ret
-.l_4099_9:
-.l_4099_8:
-    mov     rax, [r12]
-    mov     qword [r12 - 8], rax
-    lea     rax, [rel b_15222]
-    mov     qword [r12 - 16], rax
-    sub     r12, 16
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_4099_11
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 12
-    mov     rax, qword [rel b_4722]
-    mov     qword [r12 - 24], rax
-    mov     rax, qword [rel b_1082]
-    mov     qword [r12 - 32], rax
-    lea     rax, [rel b_2158]
-    mov     qword [r12 - 40], rax
-    sub     r12, 40
-    call    f_5120
-    lea     rax, [rel b_5194]
-    mov     qword [r12 - 8], rax
-    mov     qword [r12 - 16], 1
-    sub     r12, 16
-    call    f_3123
-    mov     rax, qword [r12]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    lea     rax, [rel b_5194]
-    mov     rax, qword [rax]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    mov     rcx, qword [r12 + 8]
-    mov     qword [rel b_5194], rcx
-    add     r12, 16
-    leave
-    ret
-.l_4099_11:
-.l_4099_10:
-    mov     rax, [r12]
-    mov     qword [r12 - 8], rax
-    lea     rax, [rel b_11120]
-    mov     qword [r12 - 16], rax
-    sub     r12, 16
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_4099_13
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 13
-    mov     rax, qword [rel b_4722]
-    mov     qword [r12 - 24], rax
-    mov     rax, qword [rel b_1082]
-    mov     qword [r12 - 32], rax
-    lea     rax, [rel b_2158]
-    mov     qword [r12 - 40], rax
-    sub     r12, 40
-    call    f_5120
-    lea     rax, [rel b_5194]
-    mov     qword [r12 - 8], rax
-    mov     qword [r12 - 16], 1
-    sub     r12, 16
-    call    f_3123
-    mov     rax, qword [r12]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    lea     rax, [rel b_5194]
-    mov     rax, qword [rax]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    mov     rcx, qword [r12 + 8]
-    mov     qword [rel b_5194], rcx
-    add     r12, 16
-    leave
-    ret
-.l_4099_13:
-.l_4099_12:
-    mov     rax, [r12]
-    mov     qword [r12 - 8], rax
-    lea     rax, [rel b_10558]
-    mov     qword [r12 - 16], rax
-    sub     r12, 16
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_4099_15
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 14
-    mov     rax, qword [rel b_4722]
-    mov     qword [r12 - 24], rax
-    mov     rax, qword [rel b_1082]
-    mov     qword [r12 - 32], rax
-    lea     rax, [rel b_2158]
-    mov     qword [r12 - 40], rax
-    sub     r12, 40
-    call    f_5120
-    lea     rax, [rel b_5194]
-    mov     qword [r12 - 8], rax
-    mov     qword [r12 - 16], 1
-    sub     r12, 16
-    call    f_3123
-    mov     rax, qword [r12]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    lea     rax, [rel b_5194]
-    mov     rax, qword [rax]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    mov     rcx, qword [r12 + 8]
-    mov     qword [rel b_5194], rcx
-    add     r12, 16
-    leave
-    ret
-.l_4099_15:
-.l_4099_14:
-    mov     rax, [r12]
-    mov     qword [r12 - 8], rax
-    lea     rax, [rel b_15354]
-    mov     qword [r12 - 16], rax
-    sub     r12, 16
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_4099_17
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 15
-    mov     rax, qword [rel b_4722]
-    mov     qword [r12 - 24], rax
-    mov     rax, qword [rel b_1082]
-    mov     qword [r12 - 32], rax
-    lea     rax, [rel b_2158]
-    mov     qword [r12 - 40], rax
-    sub     r12, 40
-    call    f_5120
-    lea     rax, [rel b_5194]
-    mov     qword [r12 - 8], rax
-    mov     qword [r12 - 16], 1
-    sub     r12, 16
-    call    f_3123
-    mov     rax, qword [r12]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    lea     rax, [rel b_5194]
-    mov     rax, qword [rax]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    mov     rcx, qword [r12 + 8]
-    mov     qword [rel b_5194], rcx
-    add     r12, 16
-    leave
-    ret
-.l_4099_17:
-.l_4099_16:
-    mov     rax, [r12]
-    mov     qword [r12 - 8], rax
-    lea     rax, [rel b_11418]
-    mov     qword [r12 - 16], rax
-    sub     r12, 16
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_4099_19
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 19
-    mov     rax, qword [rel b_4722]
-    mov     qword [r12 - 24], rax
-    mov     rax, qword [rel b_1082]
-    mov     qword [r12 - 32], rax
-    lea     rax, [rel b_2158]
-    mov     qword [r12 - 40], rax
-    sub     r12, 40
-    call    f_5120
-    lea     rax, [rel b_5194]
-    mov     qword [r12 - 8], rax
-    mov     qword [r12 - 16], 1
-    sub     r12, 16
-    call    f_3123
-    mov     rax, qword [r12]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    lea     rax, [rel b_5194]
-    mov     rax, qword [rax]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    mov     rcx, qword [r12 + 8]
-    mov     qword [rel b_5194], rcx
-    add     r12, 16
-    leave
-    ret
-.l_4099_19:
-.l_4099_18:
-    mov     rax, [r12]
-    mov     qword [r12 - 8], rax
-    lea     rax, [rel b_13177]
-    mov     qword [r12 - 16], rax
-    sub     r12, 16
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_4099_21
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 20
-    mov     rax, qword [rel b_4722]
-    mov     qword [r12 - 24], rax
-    mov     rax, qword [rel b_1082]
-    mov     qword [r12 - 32], rax
-    lea     rax, [rel b_2158]
-    mov     qword [r12 - 40], rax
-    sub     r12, 40
-    call    f_5120
-    lea     rax, [rel b_5194]
-    mov     qword [r12 - 8], rax
-    mov     qword [r12 - 16], 1
-    sub     r12, 16
-    call    f_3123
-    mov     rax, qword [r12]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    lea     rax, [rel b_5194]
-    mov     rax, qword [rax]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    mov     rcx, qword [r12 + 8]
-    mov     qword [rel b_5194], rcx
-    add     r12, 16
-    leave
-    ret
-.l_4099_21:
-.l_4099_20:
-    mov     rax, [r12]
-    mov     qword [r12 - 8], rax
-    lea     rax, [rel b_11117]
-    mov     qword [r12 - 16], rax
-    sub     r12, 16
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_4099_23
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 23
-    mov     rax, qword [rel b_4722]
-    mov     qword [r12 - 24], rax
-    mov     rax, qword [rel b_1082]
-    mov     qword [r12 - 32], rax
-    lea     rax, [rel b_2158]
-    mov     qword [r12 - 40], rax
-    sub     r12, 40
-    call    f_5120
-    lea     rax, [rel b_5194]
-    mov     qword [r12 - 8], rax
-    mov     qword [r12 - 16], 1
-    sub     r12, 16
-    call    f_3123
-    mov     rax, qword [r12]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    lea     rax, [rel b_5194]
-    mov     rax, qword [rax]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    mov     rcx, qword [r12 + 8]
-    mov     qword [rel b_5194], rcx
-    add     r12, 16
-    leave
-    ret
-.l_4099_23:
-.l_4099_22:
-    mov     rax, [r12]
-    mov     qword [r12 - 8], rax
-    lea     rax, [rel b_12631]
-    mov     qword [r12 - 16], rax
-    sub     r12, 16
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_4099_25
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 24
-    mov     rax, qword [rel b_4722]
-    mov     qword [r12 - 24], rax
-    mov     rax, qword [rel b_1082]
-    mov     qword [r12 - 32], rax
-    lea     rax, [rel b_2158]
-    mov     qword [r12 - 40], rax
-    sub     r12, 40
-    call    f_5120
-    lea     rax, [rel b_5194]
-    mov     qword [r12 - 8], rax
-    mov     qword [r12 - 16], 1
-    sub     r12, 16
-    call    f_3123
-    mov     rax, qword [r12]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    lea     rax, [rel b_5194]
-    mov     rax, qword [rax]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    mov     rcx, qword [r12 + 8]
-    mov     qword [rel b_5194], rcx
-    add     r12, 16
-    leave
-    ret
-.l_4099_25:
-.l_4099_24:
-    mov     rax, [r12]
-    mov     qword [r12 - 8], rax
-    lea     rax, [rel b_14434]
-    mov     qword [r12 - 16], rax
-    sub     r12, 16
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_4099_27
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 25
-    mov     rax, qword [rel b_4722]
-    mov     qword [r12 - 24], rax
-    mov     rax, qword [rel b_1082]
-    mov     qword [r12 - 32], rax
-    lea     rax, [rel b_2158]
-    mov     qword [r12 - 40], rax
-    sub     r12, 40
-    call    f_5120
-    lea     rax, [rel b_5194]
-    mov     qword [r12 - 8], rax
-    mov     qword [r12 - 16], 1
-    sub     r12, 16
-    call    f_3123
-    mov     rax, qword [r12]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    lea     rax, [rel b_5194]
-    mov     rax, qword [rax]
-    mov     rbx, qword [r12 + 8]
-    mov     qword [r12 + 8], rax
-    mov     rcx, rbx
-    mov     rax, qword [r12 + 8]
-    sub 	rax, rcx
-    mov     qword [r12 + 8], rax
-    mov     rcx, qword [r12 + 8]
-    mov     qword [rel b_5194], rcx
-    add     r12, 16
-    leave
-    ret
-.l_4099_27:
-.l_4099_26:
-    mov     rax, [r12]
-    mov     qword [r12 - 8], rax
-    lea     rax, [rel b_8586]
-    mov     qword [r12 - 16], rax
-    sub     r12, 16
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_4099_29
     mov     qword [r12 - 8], 0
     mov     qword [r12 - 16], 29
     mov     rax, qword [rel b_4722]
@@ -15785,22 +15320,331 @@ f_4099:
     add     r12, 16
     leave
     ret
-.l_4099_29:
-.l_4099_28:
-    mov     rax, [r12]
+.l_4099_6:
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 20
+    mov     rax, qword [rel b_4722]
+    mov     qword [r12 - 24], rax
+    mov     rax, qword [rel b_1082]
+    mov     qword [r12 - 32], rax
+    lea     rax, [rel b_2158]
+    mov     qword [r12 - 40], rax
+    sub     r12, 40
+    call    f_5120
+    lea     rax, [rel b_5194]
     mov     qword [r12 - 8], rax
-    lea     rax, [rel b_15387]
-    mov     qword [r12 - 16], rax
+    mov     qword [r12 - 16], 1
     sub     r12, 16
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_4099_31
+    call    f_3123
+    mov     rax, qword [r12]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    lea     rax, [rel b_5194]
+    mov     rax, qword [rax]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    mov     rcx, qword [r12 + 8]
+    mov     qword [rel b_5194], rcx
+    add     r12, 16
+    leave
+    ret
+.l_4099_7:
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 13
+    mov     rax, qword [rel b_4722]
+    mov     qword [r12 - 24], rax
+    mov     rax, qword [rel b_1082]
+    mov     qword [r12 - 32], rax
+    lea     rax, [rel b_2158]
+    mov     qword [r12 - 40], rax
+    sub     r12, 40
+    call    f_5120
+    lea     rax, [rel b_5194]
+    mov     qword [r12 - 8], rax
+    mov     qword [r12 - 16], 1
+    sub     r12, 16
+    call    f_3123
+    mov     rax, qword [r12]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    lea     rax, [rel b_5194]
+    mov     rax, qword [rax]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    mov     rcx, qword [r12 + 8]
+    mov     qword [rel b_5194], rcx
+    add     r12, 16
+    leave
+    ret
+.l_4099_8:
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 10
+    mov     rax, qword [rel b_4722]
+    mov     qword [r12 - 24], rax
+    mov     rax, qword [rel b_1082]
+    mov     qword [r12 - 32], rax
+    lea     rax, [rel b_2158]
+    mov     qword [r12 - 40], rax
+    sub     r12, 40
+    call    f_5120
+    lea     rax, [rel b_5194]
+    mov     qword [r12 - 8], rax
+    mov     qword [r12 - 16], 1
+    sub     r12, 16
+    call    f_3123
+    mov     rax, qword [r12]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    lea     rax, [rel b_5194]
+    mov     rax, qword [rax]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    mov     rcx, qword [r12 + 8]
+    mov     qword [rel b_5194], rcx
+    add     r12, 16
+    leave
+    ret
+.l_4099_9:
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 8
+    mov     rax, qword [rel b_4722]
+    mov     qword [r12 - 24], rax
+    mov     rax, qword [rel b_1082]
+    mov     qword [r12 - 32], rax
+    lea     rax, [rel b_2158]
+    mov     qword [r12 - 40], rax
+    sub     r12, 40
+    call    f_5120
+    lea     rax, [rel b_5194]
+    mov     qword [r12 - 8], rax
+    mov     qword [r12 - 16], 1
+    sub     r12, 16
+    call    f_3123
+    mov     rax, qword [r12]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    lea     rax, [rel b_5194]
+    mov     rax, qword [rax]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    mov     rcx, qword [r12 + 8]
+    mov     qword [rel b_5194], rcx
+    add     r12, 16
+    leave
+    ret
+.l_4099_10:
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 23
+    mov     rax, qword [rel b_4722]
+    mov     qword [r12 - 24], rax
+    mov     rax, qword [rel b_1082]
+    mov     qword [r12 - 32], rax
+    lea     rax, [rel b_2158]
+    mov     qword [r12 - 40], rax
+    sub     r12, 40
+    call    f_5120
+    lea     rax, [rel b_5194]
+    mov     qword [r12 - 8], rax
+    mov     qword [r12 - 16], 1
+    sub     r12, 16
+    call    f_3123
+    mov     rax, qword [r12]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    lea     rax, [rel b_5194]
+    mov     rax, qword [rax]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    mov     rcx, qword [r12 + 8]
+    mov     qword [rel b_5194], rcx
+    add     r12, 16
+    leave
+    ret
+.l_4099_11:
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 12
+    mov     rax, qword [rel b_4722]
+    mov     qword [r12 - 24], rax
+    mov     rax, qword [rel b_1082]
+    mov     qword [r12 - 32], rax
+    lea     rax, [rel b_2158]
+    mov     qword [r12 - 40], rax
+    sub     r12, 40
+    call    f_5120
+    lea     rax, [rel b_5194]
+    mov     qword [r12 - 8], rax
+    mov     qword [r12 - 16], 1
+    sub     r12, 16
+    call    f_3123
+    mov     rax, qword [r12]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    lea     rax, [rel b_5194]
+    mov     rax, qword [rax]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    mov     rcx, qword [r12 + 8]
+    mov     qword [rel b_5194], rcx
+    add     r12, 16
+    leave
+    ret
+.l_4099_12:
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 15
+    mov     rax, qword [rel b_4722]
+    mov     qword [r12 - 24], rax
+    mov     rax, qword [rel b_1082]
+    mov     qword [r12 - 32], rax
+    lea     rax, [rel b_2158]
+    mov     qword [r12 - 40], rax
+    sub     r12, 40
+    call    f_5120
+    lea     rax, [rel b_5194]
+    mov     qword [r12 - 8], rax
+    mov     qword [r12 - 16], 1
+    sub     r12, 16
+    call    f_3123
+    mov     rax, qword [r12]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    lea     rax, [rel b_5194]
+    mov     rax, qword [rax]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    mov     rcx, qword [r12 + 8]
+    mov     qword [rel b_5194], rcx
+    add     r12, 16
+    leave
+    ret
+.l_4099_13:
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 25
+    mov     rax, qword [rel b_4722]
+    mov     qword [r12 - 24], rax
+    mov     rax, qword [rel b_1082]
+    mov     qword [r12 - 32], rax
+    lea     rax, [rel b_2158]
+    mov     qword [r12 - 40], rax
+    sub     r12, 40
+    call    f_5120
+    lea     rax, [rel b_5194]
+    mov     qword [r12 - 8], rax
+    mov     qword [r12 - 16], 1
+    sub     r12, 16
+    call    f_3123
+    mov     rax, qword [r12]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    lea     rax, [rel b_5194]
+    mov     rax, qword [rax]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    mov     rcx, qword [r12 + 8]
+    mov     qword [rel b_5194], rcx
+    add     r12, 16
+    leave
+    ret
+.l_4099_14:
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 19
+    mov     rax, qword [rel b_4722]
+    mov     qword [r12 - 24], rax
+    mov     rax, qword [rel b_1082]
+    mov     qword [r12 - 32], rax
+    lea     rax, [rel b_2158]
+    mov     qword [r12 - 40], rax
+    sub     r12, 40
+    call    f_5120
+    lea     rax, [rel b_5194]
+    mov     qword [r12 - 8], rax
+    mov     qword [r12 - 16], 1
+    sub     r12, 16
+    call    f_3123
+    mov     rax, qword [r12]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    lea     rax, [rel b_5194]
+    mov     rax, qword [rax]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    mov     rcx, qword [r12 + 8]
+    mov     qword [rel b_5194], rcx
+    add     r12, 16
+    leave
+    ret
+.l_4099_15:
     mov     qword [r12 - 8], 0
     mov     qword [r12 - 16], 30
     mov     rax, qword [rel b_4722]
@@ -15836,8 +15680,152 @@ f_4099:
     add     r12, 16
     leave
     ret
-.l_4099_31:
-.l_4099_30:
+.l_4099_16:
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 9
+    mov     rax, qword [rel b_4722]
+    mov     qword [r12 - 24], rax
+    mov     rax, qword [rel b_1082]
+    mov     qword [r12 - 32], rax
+    lea     rax, [rel b_2158]
+    mov     qword [r12 - 40], rax
+    sub     r12, 40
+    call    f_5120
+    lea     rax, [rel b_5194]
+    mov     qword [r12 - 8], rax
+    mov     qword [r12 - 16], 1
+    sub     r12, 16
+    call    f_3123
+    mov     rax, qword [r12]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    lea     rax, [rel b_5194]
+    mov     rax, qword [rax]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    mov     rcx, qword [r12 + 8]
+    mov     qword [rel b_5194], rcx
+    add     r12, 16
+    leave
+    ret
+.l_4099_17:
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 24
+    mov     rax, qword [rel b_4722]
+    mov     qword [r12 - 24], rax
+    mov     rax, qword [rel b_1082]
+    mov     qword [r12 - 32], rax
+    lea     rax, [rel b_2158]
+    mov     qword [r12 - 40], rax
+    sub     r12, 40
+    call    f_5120
+    lea     rax, [rel b_5194]
+    mov     qword [r12 - 8], rax
+    mov     qword [r12 - 16], 1
+    sub     r12, 16
+    call    f_3123
+    mov     rax, qword [r12]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    lea     rax, [rel b_5194]
+    mov     rax, qword [rax]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    mov     rcx, qword [r12 + 8]
+    mov     qword [rel b_5194], rcx
+    add     r12, 16
+    leave
+    ret
+.l_4099_18:
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 11
+    mov     rax, qword [rel b_4722]
+    mov     qword [r12 - 24], rax
+    mov     rax, qword [rel b_1082]
+    mov     qword [r12 - 32], rax
+    lea     rax, [rel b_2158]
+    mov     qword [r12 - 40], rax
+    sub     r12, 40
+    call    f_5120
+    lea     rax, [rel b_5194]
+    mov     qword [r12 - 8], rax
+    mov     qword [r12 - 16], 1
+    sub     r12, 16
+    call    f_3123
+    mov     rax, qword [r12]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    lea     rax, [rel b_5194]
+    mov     rax, qword [rax]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    mov     rcx, qword [r12 + 8]
+    mov     qword [rel b_5194], rcx
+    add     r12, 16
+    leave
+    ret
+.l_4099_19:
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 14
+    mov     rax, qword [rel b_4722]
+    mov     qword [r12 - 24], rax
+    mov     rax, qword [rel b_1082]
+    mov     qword [r12 - 32], rax
+    lea     rax, [rel b_2158]
+    mov     qword [r12 - 40], rax
+    sub     r12, 40
+    call    f_5120
+    lea     rax, [rel b_5194]
+    mov     qword [r12 - 8], rax
+    mov     qword [r12 - 16], 1
+    sub     r12, 16
+    call    f_3123
+    mov     rax, qword [r12]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    lea     rax, [rel b_5194]
+    mov     rax, qword [rax]
+    mov     rbx, qword [r12 + 8]
+    mov     qword [r12 + 8], rax
+    mov     rcx, rbx
+    mov     rax, qword [r12 + 8]
+    sub 	rax, rcx
+    mov     qword [r12 + 8], rax
+    mov     rcx, qword [r12 + 8]
+    mov     qword [rel b_5194], rcx
+    add     r12, 16
+    leave
+    ret
+.l_4099_3:
+.l_4099_2:
     mov     qword [r12 - 8], 4
     mov     rax, qword [rel b_4722]
     mov     qword [r12 - 16], rax
@@ -17673,7 +17661,7 @@ f_5181:
     jmp     .l_5181_25
 .l_5181_22:
     call    f_6138
-    lea     rax, [rel b_11413]
+    lea     rax, [rel b_11244]
     mov     qword [r12 - 8], rax
     sub     r12, 8
     call    f_6317
@@ -17682,7 +17670,7 @@ f_5181:
     call    ExitProcess
     add     rsp, 32
 .l_5181_23:
-    call    f_7283
+    call    f_6176
     lea     rax, [rbp - 17408]
     mov     qword [r12 - 8], rax
     mov     rax, qword [rbp - 17432]
@@ -17717,7 +17705,7 @@ f_5181:
     test    rax, rax
     jz      .l_5181_29
     call    f_6138
-    lea     rax, [rel b_8686]
+    lea     rax, [rel b_11244]
     mov     qword [r12 - 8], rax
     sub     r12, 8
     call    f_6317
@@ -20207,12 +20195,13 @@ f_5859:
 f_5916:
     push    rbp
     mov     rbp, rsp
-    sub     rsp, 8
+    sub     rsp, 24
     call    f_6176
-    lea     rax, [rel b_14257]
+    lea     rax, [rel b_14307]
     mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
+    mov     qword [r12 - 16], 5
+    sub     r12, 16
+    call    f_509
     mov     rax, 0
     mov     rbx, qword [r12]
     cmp     rbx, rax
@@ -20221,24 +20210,306 @@ f_5916:
     add     r12, 8
     test    rax, rax
     jz      .l_5916_1
+    call    f_6176
+    mov     rcx, 5
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    call    f_1240
+    mov     rax, 8
+    mov     rbx, qword [r12]
+    cmp     rbx, rax
+    setg    al
+    movzx   rax, al
+    add     r12, 8
+    test    rax, rax
+    jz      .l_5916_3
+    call    f_6138
+    lea     rax, [rel b_9764]
+    mov     qword [r12 - 8], rax
+    sub     r12, 8
+    call    f_6317
+    call    f_6176
+    call    f_6317
+    lea     rax, [rel b_14824]
+    mov     qword [r12 - 8], rax
+    sub     r12, 8
+    call    f_6317
+    mov     rcx, 1
+    sub     rsp, 32
+    call    ExitProcess
+    add     rsp, 32
+.l_5916_3:
+.l_5916_2:
     mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 0
+    mov     rcx, qword [r12 - 8]
+    mov     qword [rbp - 8], rcx
+    call    f_6176
+    mov     rcx, 5
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    lea     rax, [rbp - 8]
+    mov     qword [r12 - 8], rax
+    mov     qword [r12 - 16], 8
+    sub     r12, 16
+    call    f_3853
+    mov     rax, qword [rbp - 8]
+    mov     [rsp-8], rax
+    cmp     qword [rsp-8], 1280069458
+    jl      .l_5916_50
+    jg      .l_5916_51
+    jmp     .l_5916_28
+.l_5916_50:
+    cmp     qword [rsp-8], 5002573
+    jl      .l_5916_52
+    jg      .l_5916_53
+    jmp     .l_5916_17
+.l_5916_52:
+    cmp     qword [rsp-8], 21575
+    jl      .l_5916_54
+    jg      .l_5916_55
+    jmp     .l_5916_11
+.l_5916_54:
+    cmp     qword [rsp-8], 17742
+    jl      .l_5916_56
+    jg      .l_5916_57
+    jmp     .l_5916_8
+.l_5916_56:
+    cmp     qword [rsp-8], 17740
+    jl      .l_5916_58
+    jg      .l_5916_5
+    jmp     .l_5916_7
+.l_5916_58:
+    cmp     qword [rsp-8], 17735
+    jne     .l_5916_5
+    jmp     .l_5916_6
+.l_5916_57:
+    cmp     qword [rsp-8], 21071
+    jl      .l_5916_59
+    jg      .l_5916_5
+    jmp     .l_5916_10
+.l_5916_59:
+    cmp     qword [rsp-8], 20805
+    jne     .l_5916_5
+    jmp     .l_5916_9
+.l_5916_55:
+    cmp     qword [rsp-8], 4473921
+    jl      .l_5916_60
+    jg      .l_5916_61
+    jmp     .l_5916_14
+.l_5916_60:
+    cmp     qword [rsp-8], 4347219
+    jl      .l_5916_62
+    jg      .l_5916_5
+    jmp     .l_5916_13
+.l_5916_62:
+    cmp     qword [rsp-8], 21580
+    jne     .l_5916_5
+    jmp     .l_5916_12
+.l_5916_61:
+    cmp     qword [rsp-8], 4999251
+    jl      .l_5916_63
+    jg      .l_5916_5
+    jmp     .l_5916_16
+.l_5916_63:
+    cmp     qword [rsp-8], 4476481
+    jne     .l_5916_5
+    jmp     .l_5916_15
+.l_5916_53:
+    cmp     qword [rsp-8], 5522770
+    jl      .l_5916_64
+    jg      .l_5916_65
+    jmp     .l_5916_23
+.l_5916_64:
+    cmp     qword [rsp-8], 5390675
+    jl      .l_5916_66
+    jg      .l_5916_67
+    jmp     .l_5916_20
+.l_5916_66:
+    cmp     qword [rsp-8], 5264708
+    jl      .l_5916_68
+    jg      .l_5916_5
+    jmp     .l_5916_19
+.l_5916_68:
+    cmp     qword [rsp-8], 5261646
+    jne     .l_5916_5
+    jmp     .l_5916_18
+.l_5916_67:
+    cmp     qword [rsp-8], 5394264
+    jl      .l_5916_69
+    jg      .l_5916_5
+    jmp     .l_5916_22
+.l_5916_69:
+    cmp     qword [rsp-8], 5392467
+    jne     .l_5916_5
+    jmp     .l_5916_21
+.l_5916_65:
+    cmp     qword [rsp-8], 1262700880
+    jl      .l_5916_70
+    jg      .l_5916_71
+    jmp     .l_5916_26
+.l_5916_70:
+    cmp     qword [rsp-8], 5525330
+    jl      .l_5916_72
+    jg      .l_5916_5
+    jmp     .l_5916_25
+.l_5916_72:
+    cmp     qword [rsp-8], 5525326
+    jne     .l_5916_5
+    jmp     .l_5916_24
+.l_5916_71:
+    cmp     qword [rsp-8], 1280065859
+    jne     .l_5916_5
+    jmp     .l_5916_27
+.l_5916_51:
+    mov     rax, 55273315062867
+    cmp     qword [rsp-8], rax
+    jl      .l_5916_73
+    jg      .l_5916_74
+    jmp     .l_5916_39
+.l_5916_73:
+    mov     rax, 293152838214
+    cmp     qword [rsp-8], rax
+    jl      .l_5916_75
+    jg      .l_5916_76
+    jmp     .l_5916_34
+.l_5916_75:
+    cmp     qword [rsp-8], 1347375684
+    jl      .l_5916_77
+    jg      .l_5916_78
+    jmp     .l_5916_31
+.l_5916_77:
+    cmp     qword [rsp-8], 1347374926
+    jl      .l_5916_79
+    jg      .l_5916_5
+    jmp     .l_5916_30
+.l_5916_79:
+    cmp     qword [rsp-8], 1346459475
+    jne     .l_5916_5
+    jmp     .l_5916_29
+.l_5916_78:
+    cmp     qword [rsp-8], 1414092869
+    jl      .l_5916_80
+    jg      .l_5916_5
+    jmp     .l_5916_33
+.l_5916_80:
+    cmp     qword [rsp-8], 1380275791
+    jne     .l_5916_5
+    jmp     .l_5916_32
+.l_5916_76:
+    mov     rax, 54173803435091
+    cmp     qword [rsp-8], rax
+    jl      .l_5916_81
+    jg      .l_5916_82
+    jmp     .l_5916_37
+.l_5916_81:
+    mov     rax, 336170340166
+    cmp     qword [rsp-8], rax
+    jl      .l_5916_83
+    jg      .l_5916_5
+    jmp     .l_5916_36
+.l_5916_83:
+    mov     rax, 310652192068
+    cmp     qword [rsp-8], rax
+    jne     .l_5916_5
+    jmp     .l_5916_35
+.l_5916_82:
+    mov     rax, 54186437002566
+    cmp     qword [rsp-8], rax
+    jne     .l_5916_5
+    jmp     .l_5916_38
+.l_5916_74:
+    mov     rax, 75107390605636
+    cmp     qword [rsp-8], rax
+    jl      .l_5916_84
+    jg      .l_5916_85
+    jmp     .l_5916_45
+.l_5916_84:
+    mov     rax, 57484971885894
+    cmp     qword [rsp-8], rax
+    jl      .l_5916_86
+    jg      .l_5916_87
+    jmp     .l_5916_42
+.l_5916_86:
+    mov     rax, 57472338318419
+    cmp     qword [rsp-8], rax
+    jl      .l_5916_88
+    jg      .l_5916_5
+    jmp     .l_5916_41
+.l_5916_88:
+    mov     rax, 55285948630342
+    cmp     qword [rsp-8], rax
+    jne     .l_5916_5
+    jmp     .l_5916_40
+.l_5916_87:
+    mov     rax, 61883018396998
+    cmp     qword [rsp-8], rax
+    jl      .l_5916_89
+    jg      .l_5916_5
+    jmp     .l_5916_44
+.l_5916_89:
+    mov     rax, 61870384829523
+    cmp     qword [rsp-8], rax
+    jne     .l_5916_5
+    jmp     .l_5916_43
+.l_5916_85:
+    mov     rax, 76228309702470
+    cmp     qword [rsp-8], rax
+    jl      .l_5916_90
+    jg      .l_5916_91
+    jmp     .l_5916_48
+.l_5916_90:
+    mov     rax, 76224115000134
+    cmp     qword [rsp-8], rax
+    jl      .l_5916_92
+    jg      .l_5916_5
+    jmp     .l_5916_47
+.l_5916_92:
+    mov     rax, 75141582439751
+    cmp     qword [rsp-8], rax
+    jne     .l_5916_5
+    jmp     .l_5916_46
+.l_5916_91:
+    mov     rax, 98201261393229
+    cmp     qword [rsp-8], rax
+    jne     .l_5916_5
+    jmp     .l_5916_49
+.l_5916_5:
+    call    f_6138
+    lea     rax, [rel b_9764]
+    mov     qword [r12 - 8], rax
+    sub     r12, 8
+    call    f_6317
+    call    f_6176
+    call    f_6317
+    lea     rax, [rel b_14824]
+    mov     qword [r12 - 8], rax
+    sub     r12, 8
+    call    f_6317
+    mov     rcx, 1
+    sub     rsp, 32
+    call    ExitProcess
+    add     rsp, 32
+.l_5916_6:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
     sub     r12, 16
     call    f_2486
     mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 1
+    mov     qword [r12 - 16], 35
     mov     rax, 3
     sub     r12, 16
     mov     rcx, [r12 + rax*8]
     lea     rbx, [r12 + rax*8]
-    .ral_5916_2:
+    .ral_5916_93:
     cmp     rbx, r12
-    je      .rbl_5916_2
+    je      .rbl_5916_93
     mov     rdx, [rbx - 8]
     mov     [rbx], rdx
     sub     rbx, 8
-    jmp     .ral_5916_2
-    .rbl_5916_2:
+    jmp     .ral_5916_93
+    .rbl_5916_93:
     mov     [r12], rcx
     call    f_934
     mov     rcx, 15
@@ -20247,24 +20518,442 @@ f_5916:
     mov     qword [r12], rax
     leave
     ret
-.l_5916_1:
-.l_5916_0:
-    call    f_6176
-    lea     rax, [rel b_13085]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_4
+.l_5916_7:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 37
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_94:
+    cmp     rbx, r12
+    je      .rbl_5916_94
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_94
+    .rbl_5916_94:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_8:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 34
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_95:
+    cmp     rbx, r12
+    je      .rbl_5916_95
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_95
+    .rbl_5916_95:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_9:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 33
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_96:
+    cmp     rbx, r12
+    je      .rbl_5916_96
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_96
+    .rbl_5916_96:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_10:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 26
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_97:
+    cmp     rbx, r12
+    je      .rbl_5916_97
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_97
+    .rbl_5916_97:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_11:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 36
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_98:
+    cmp     rbx, r12
+    je      .rbl_5916_98
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_98
+    .rbl_5916_98:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_12:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 38
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_99:
+    cmp     rbx, r12
+    je      .rbl_5916_99
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_99
+    .rbl_5916_99:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_13:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 23
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_100:
+    cmp     rbx, r12
+    je      .rbl_5916_100
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_100
+    .rbl_5916_100:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_14:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 22
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_101:
+    cmp     rbx, r12
+    je      .rbl_5916_101
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_101
+    .rbl_5916_101:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_15:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 25
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_102:
+    cmp     rbx, r12
+    je      .rbl_5916_102
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_102
+    .rbl_5916_102:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_16:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 28
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_103:
+    cmp     rbx, r12
+    je      .rbl_5916_103
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_103
+    .rbl_5916_103:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_17:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 24
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_104:
+    cmp     rbx, r12
+    je      .rbl_5916_104
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_104
+    .rbl_5916_104:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_18:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 14
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_105:
+    cmp     rbx, r12
+    je      .rbl_5916_105
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_105
+    .rbl_5916_105:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_19:
+    mov     qword [r12 - 8], 1
+    mov     qword [r12 - 16], 1
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 10
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_106:
+    cmp     rbx, r12
+    je      .rbl_5916_106
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_106
+    .rbl_5916_106:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_20:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 30
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_107:
+    cmp     rbx, r12
+    je      .rbl_5916_107
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_107
+    .rbl_5916_107:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_21:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 29
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_108:
+    cmp     rbx, r12
+    je      .rbl_5916_108
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_108
+    .rbl_5916_108:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_22:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 27
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_109:
+    cmp     rbx, r12
+    je      .rbl_5916_109
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_109
+    .rbl_5916_109:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_23:
     movzx   rax, byte [rel b_7645]
     test    rax, rax
-    jz      .l_5916_6
+    jz      .l_5916_111
     mov     rax, qword [rel b_2347]
     mov     qword [r12 - 8], rax
     mov     rcx, 33
@@ -20289,7 +20978,7 @@ f_5916:
     movzx   rax, al
     add     r12, 16
     test    rax, rax
-    jz      .l_5916_8
+    jz      .l_5916_113
     call    f_6138
     lea     rax, [rel b_11774]
     mov     qword [r12 - 8], rax
@@ -20338,11 +21027,11 @@ f_5916:
     sub     rsp, 32
     call    ExitProcess
     add     rsp, 32
-.l_5916_8:
-.l_5916_7:
-    jmp     .l_5916_5
-.l_5916_6:
-.l_5916_5:
+.l_5916_113:
+.l_5916_112:
+    jmp     .l_5916_110
+.l_5916_111:
+.l_5916_110:
     mov     qword [r12 - 8], 1
     lea     rax, [rel b_261]
     mov     qword [r12 - 16], rax
@@ -20359,14 +21048,14 @@ f_5916:
     mov     rax, 3
     mov     rcx, [r12 + rax*8]
     lea     rbx, [r12 + rax*8]
-    .ral_5916_9:
+    .ral_5916_114:
     cmp     rbx, r12
-    je      .rbl_5916_9
+    je      .rbl_5916_114
     mov     rdx, [rbx - 8]
     mov     [rbx], rdx
     sub     rbx, 8
-    jmp     .ral_5916_9
-    .rbl_5916_9:
+    jmp     .ral_5916_114
+    .rbl_5916_114:
     mov     [r12], rcx
     call    f_934
     mov     rcx, 15
@@ -20375,1251 +21064,7 @@ f_5916:
     mov     qword [r12], rax
     leave
     ret
-.l_5916_4:
-.l_5916_3:
-    call    f_6176
-    lea     rax, [rel b_9403]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_11
-    movzx   rax, byte [rel b_7645]
-    test    rax, rax
-    jz      .l_5916_13
-    call    f_6138
-    lea     rax, [rel b_14260]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_6317
-    lea     rax, [rel b_14615]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_6317
-    lea     rax, [rel b_15030]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_6317
-    mov     rcx, 1
-    sub     rsp, 32
-    call    ExitProcess
-    add     rsp, 32
-.l_5916_13:
-.l_5916_12:
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 2
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_14:
-    cmp     rbx, r12
-    je      .rbl_5916_14
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_14
-    .rbl_5916_14:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_11:
-.l_5916_10:
-    call    f_6176
-    lea     rax, [rel b_11822]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_16
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 1
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 7
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_17:
-    cmp     rbx, r12
-    je      .rbl_5916_17
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_17
-    .rbl_5916_17:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_16:
-.l_5916_15:
-    call    f_6176
-    lea     rax, [rel b_8552]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_19
-    movzx   rax, byte [rel b_7645]
-    test    rax, rax
-    jz      .l_5916_21
-    mov     rax, [r12 + 8]
-    mov     qword [r12 - 8], rax
-    mov     qword [r12 - 16], 9
-    sub     r12, 16
-    call    f_5825
-    mov     rcx, qword [r12]
-    mov     qword [rbp - 8], rcx
-    mov     rax, qword [rbp - 8]
-    movzx   rax, byte [rax]
-    mov     qword [r12], rax
-    mov     rax, 6
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_23
-    mov     qword [r12 - 8], 0
-    mov     rax, qword [rbp - 8]
-    mov     qword [r12 - 16], rax
-    mov     rcx, 1
-    mov     rax, qword [r12 - 16]
-    add 	rax, rcx
-    mov     rax, qword [rax]
-    mov     qword [r12 - 16], rax
-    mov     rcx, 1
-    mov     rax, qword [r12 - 16]
-    add 	rax, rcx
-    mov     qword [r12 - 16], rax
-    sub     r12, 16
-    call    f_2486
-    jmp     .l_5916_22
-.l_5916_23:
-    call    f_6138
-    lea     rax, [rel b_8327]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_6317
-    mov     rcx, 1
-    sub     rsp, 32
-    call    ExitProcess
-    add     rsp, 32
-.l_5916_22:
-    jmp     .l_5916_20
-.l_5916_21:
-.l_5916_20:
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 8
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_24:
-    cmp     rbx, r12
-    je      .rbl_5916_24
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_24
-    .rbl_5916_24:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_19:
-.l_5916_18:
-    call    f_6176
-    lea     rax, [rel b_16154]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_26
-    movzx   rax, byte [rel b_7645]
-    test    rax, rax
-    jz      .l_5916_28
-    call    f_6138
-    lea     rax, [rel b_14260]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_6317
-    lea     rax, [rel b_9021]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_6317
-    lea     rax, [rel b_15030]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_6317
-    mov     rcx, 1
-    sub     rsp, 32
-    call    ExitProcess
-    add     rsp, 32
-.l_5916_28:
-.l_5916_27:
-    call    f_1815
-    mov     qword [r12 - 8], 9
-    mov     rax, 3
-    sub     r12, 8
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_29:
-    cmp     rbx, r12
-    je      .rbl_5916_29
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_29
-    .rbl_5916_29:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_26:
-.l_5916_25:
-    call    f_6176
-    lea     rax, [rel b_15511]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_31
-    mov     qword [r12 - 8], 1
-    mov     qword [r12 - 16], 1
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 10
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_32:
-    cmp     rbx, r12
-    je      .rbl_5916_32
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_32
-    .rbl_5916_32:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_31:
-.l_5916_30:
-    call    f_6176
-    lea     rax, [rel b_9683]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_34
-    mov     qword [r12 - 8], 1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 11
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_35:
-    cmp     rbx, r12
-    je      .rbl_5916_35
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_35
-    .rbl_5916_35:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_34:
-.l_5916_33:
-    call    f_6176
-    lea     rax, [rel b_11884]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_37
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 12
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_38:
-    cmp     rbx, r12
-    je      .rbl_5916_38
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_38
-    .rbl_5916_38:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_37:
-.l_5916_36:
-    call    f_6176
-    lea     rax, [rel b_14364]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_40
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 3
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 13
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_41:
-    cmp     rbx, r12
-    je      .rbl_5916_41
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_41
-    .rbl_5916_41:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_40:
-.l_5916_39:
-    call    f_6176
-    lea     rax, [rel b_8922]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_43
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 14
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_44:
-    cmp     rbx, r12
-    je      .rbl_5916_44
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_44
-    .rbl_5916_44:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_43:
-.l_5916_42:
-    call    f_6176
-    lea     rax, [rel b_15794]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_46
-    mov     qword [r12 - 8], 1
-    mov     qword [r12 - 16], 0
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 15
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_47:
-    cmp     rbx, r12
-    je      .rbl_5916_47
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_47
-    .rbl_5916_47:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_46:
-.l_5916_45:
-    call    f_6176
-    lea     rax, [rel b_12055]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_49
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 8
-    mov     qword [r12 - 16], 17
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_50:
-    cmp     rbx, r12
-    je      .rbl_5916_50
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_50
-    .rbl_5916_50:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_49:
-.l_5916_48:
-    call    f_6176
-    lea     rax, [rel b_15580]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_52
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 1
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 8
-    mov     qword [r12 - 16], 18
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_53:
-    cmp     rbx, r12
-    je      .rbl_5916_53
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_53
-    .rbl_5916_53:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_52:
-.l_5916_51:
-    call    f_6176
-    lea     rax, [rel b_10442]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_55
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 4
-    mov     qword [r12 - 16], 17
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_56:
-    cmp     rbx, r12
-    je      .rbl_5916_56
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_56
-    .rbl_5916_56:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_55:
-.l_5916_54:
-    call    f_6176
-    lea     rax, [rel b_10741]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_58
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 1
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 4
-    mov     qword [r12 - 16], 18
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_59:
-    cmp     rbx, r12
-    je      .rbl_5916_59
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_59
-    .rbl_5916_59:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_58:
-.l_5916_57:
-    call    f_6176
-    lea     rax, [rel b_12118]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_61
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 2
-    mov     qword [r12 - 16], 17
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_62:
-    cmp     rbx, r12
-    je      .rbl_5916_62
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_62
-    .rbl_5916_62:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_61:
-.l_5916_60:
-    call    f_6176
-    lea     rax, [rel b_15643]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_64
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 1
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 2
-    mov     qword [r12 - 16], 18
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_65:
-    cmp     rbx, r12
-    je      .rbl_5916_65
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_65
-    .rbl_5916_65:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_64:
-.l_5916_63:
-    call    f_6176
-    lea     rax, [rel b_11280]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_67
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 1
-    mov     qword [r12 - 16], 17
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_68:
-    cmp     rbx, r12
-    je      .rbl_5916_68
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_68
-    .rbl_5916_68:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_67:
-.l_5916_66:
-    call    f_6176
-    lea     rax, [rel b_9903]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_70
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 1
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 1
-    mov     qword [r12 - 16], 18
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_71:
-    cmp     rbx, r12
-    je      .rbl_5916_71
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_71
-    .rbl_5916_71:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_70:
-.l_5916_69:
-    call    f_6176
-    lea     rax, [rel b_12554]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_73
-    mov     qword [r12 - 8], -3
-    mov     qword [r12 - 16], 3
-    sub     r12, 16
-    call    f_2486
-    call    f_1815
-    mov     qword [r12 - 8], 19
-    mov     rax, 3
-    sub     r12, 8
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_74:
-    cmp     rbx, r12
-    je      .rbl_5916_74
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_74
-    .rbl_5916_74:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_73:
-.l_5916_72:
-    call    f_6176
-    lea     rax, [rel b_11254]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_76
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 22
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_77:
-    cmp     rbx, r12
-    je      .rbl_5916_77
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_77
-    .rbl_5916_77:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_76:
-.l_5916_75:
-    call    f_6176
-    lea     rax, [rel b_14839]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_79
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 23
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_80:
-    cmp     rbx, r12
-    je      .rbl_5916_80
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_80
-    .rbl_5916_80:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_79:
-.l_5916_78:
-    call    f_6176
-    lea     rax, [rel b_13902]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_82
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 24
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_83:
-    cmp     rbx, r12
-    je      .rbl_5916_83
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_83
-    .rbl_5916_83:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_82:
-.l_5916_81:
-    call    f_6176
-    lea     rax, [rel b_12034]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_85
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 25
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_86:
-    cmp     rbx, r12
-    je      .rbl_5916_86
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_86
-    .rbl_5916_86:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_85:
-.l_5916_84:
-    call    f_6176
-    lea     rax, [rel b_12447]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_88
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 26
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_89:
-    cmp     rbx, r12
-    je      .rbl_5916_89
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_89
-    .rbl_5916_89:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_88:
-.l_5916_87:
-    call    f_6176
-    lea     rax, [rel b_15737]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_91
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 27
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_92:
-    cmp     rbx, r12
-    je      .rbl_5916_92
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_92
-    .rbl_5916_92:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_91:
-.l_5916_90:
-    call    f_6176
-    lea     rax, [rel b_10288]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_94
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 28
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_95:
-    cmp     rbx, r12
-    je      .rbl_5916_95
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_95
-    .rbl_5916_95:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_94:
-.l_5916_93:
-    call    f_6176
-    lea     rax, [rel b_13577]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_97
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 29
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_98:
-    cmp     rbx, r12
-    je      .rbl_5916_98
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_98
-    .rbl_5916_98:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_97:
-.l_5916_96:
-    call    f_6176
-    lea     rax, [rel b_14146]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_100
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 30
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_101:
-    cmp     rbx, r12
-    je      .rbl_5916_101
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_101
-    .rbl_5916_101:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_100:
-.l_5916_99:
-    call    f_6176
-    lea     rax, [rel b_12618]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_103
+.l_5916_24:
     mov     qword [r12 - 8], 0
     mov     qword [r12 - 16], 1
     sub     r12, 16
@@ -21630,14 +21075,14 @@ f_5916:
     sub     r12, 16
     mov     rcx, [r12 + rax*8]
     lea     rbx, [r12 + rax*8]
-    .ral_5916_104:
+    .ral_5916_115:
     cmp     rbx, r12
-    je      .rbl_5916_104
+    je      .rbl_5916_115
     mov     rdx, [rbx - 8]
     mov     [rbx], rdx
     sub     rbx, 8
-    jmp     .ral_5916_104
-    .rbl_5916_104:
+    jmp     .ral_5916_115
+    .rbl_5916_115:
     mov     [r12], rcx
     call    f_934
     mov     rcx, 15
@@ -21646,150 +21091,13 @@ f_5916:
     mov     qword [r12], rax
     leave
     ret
-.l_5916_103:
-.l_5916_102:
-    call    f_6176
-    lea     rax, [rel b_10610]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_106
+.l_5916_25:
     mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 2
+    mov     qword [r12 - 16], 3
     sub     r12, 16
     call    f_2486
     mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 32
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_107:
-    cmp     rbx, r12
-    je      .rbl_5916_107
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_107
-    .rbl_5916_107:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_106:
-.l_5916_105:
-    call    f_6176
-    lea     rax, [rel b_13991]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_109
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 33
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_110:
-    cmp     rbx, r12
-    je      .rbl_5916_110
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_110
-    .rbl_5916_110:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_109:
-.l_5916_108:
-    call    f_6176
-    lea     rax, [rel b_14662]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_112
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 34
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_113:
-    cmp     rbx, r12
-    je      .rbl_5916_113
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_113
-    .rbl_5916_113:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_112:
-.l_5916_111:
-    call    f_6176
-    lea     rax, [rel b_15512]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_115
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 35
+    mov     qword [r12 - 16], 13
     mov     rax, 3
     sub     r12, 16
     mov     rcx, [r12 + rax*8]
@@ -21810,80 +21118,79 @@ f_5916:
     mov     qword [r12], rax
     leave
     ret
-.l_5916_115:
-.l_5916_114:
-    call    f_6176
-    lea     rax, [rel b_16224]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
+.l_5916_26:
+    movzx   rax, byte [rel b_7645]
     test    rax, rax
     jz      .l_5916_118
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
+    mov     rax, [r12 + 8]
+    mov     qword [r12 - 8], rax
+    mov     qword [r12 - 16], 9
+    sub     r12, 16
+    call    f_5825
+    mov     rcx, qword [r12]
+    mov     qword [rbp - 16], rcx
+    mov     rax, qword [rbp - 16]
+    movzx   rax, byte [rax]
+    mov     qword [r12], rax
+    mov     rax, 6
+    mov     rbx, qword [r12]
+    cmp     rbx, rax
+    sete    al
+    movzx   rax, al
+    add     r12, 8
+    test    rax, rax
+    jz      .l_5916_120
+    mov     qword [r12 - 8], 0
+    mov     rax, qword [rbp - 16]
+    mov     qword [r12 - 16], rax
+    mov     rcx, 1
+    mov     rax, qword [r12 - 16]
+    add 	rax, rcx
+    mov     rax, qword [rax]
+    mov     qword [r12 - 16], rax
+    mov     rcx, 1
+    mov     rax, qword [r12 - 16]
+    add 	rax, rcx
+    mov     qword [r12 - 16], rax
     sub     r12, 16
     call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 36
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_119:
-    cmp     rbx, r12
-    je      .rbl_5916_119
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_119
-    .rbl_5916_119:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
+    jmp     .l_5916_119
+.l_5916_120:
+    call    f_6138
+    lea     rax, [rel b_14260]
+    mov     qword [r12 - 8], rax
+    sub     r12, 8
+    call    f_6317
+    lea     rax, [rel b_15401]
+    mov     qword [r12 - 8], rax
+    sub     r12, 8
+    call    f_6317
+    lea     rax, [rel b_15030]
+    mov     qword [r12 - 8], rax
+    sub     r12, 8
+    call    f_6317
+    mov     rcx, 1
+    sub     rsp, 32
+    call    ExitProcess
+    add     rsp, 32
+.l_5916_119:
+    jmp     .l_5916_117
 .l_5916_118:
 .l_5916_117:
-    call    f_6176
-    lea     rax, [rel b_13267]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_121
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
     mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 37
+    mov     qword [r12 - 16], 8
     mov     rax, 3
     sub     r12, 16
     mov     rcx, [r12 + rax*8]
     lea     rbx, [r12 + rax*8]
-    .ral_5916_122:
+    .ral_5916_121:
     cmp     rbx, r12
-    je      .rbl_5916_122
+    je      .rbl_5916_121
     mov     rdx, [rbx - 8]
     mov     [rbx], rdx
     sub     rbx, 8
-    jmp     .ral_5916_122
-    .rbl_5916_122:
+    jmp     .ral_5916_121
+    .rbl_5916_121:
     mov     [r12], rcx
     call    f_934
     mov     rcx, 15
@@ -21892,80 +21199,35 @@ f_5916:
     mov     qword [r12], rax
     leave
     ret
-.l_5916_121:
-.l_5916_120:
-    call    f_6176
-    lea     rax, [rel b_12555]
+.l_5916_27:
+    movzx   rax, byte [rel b_7645]
+    test    rax, rax
+    jz      .l_5916_123
+    call    f_6138
+    lea     rax, [rel b_10576]
     mov     qword [r12 - 8], rax
     sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_124
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 38
-    mov     rax, 3
-    sub     r12, 16
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_125:
-    cmp     rbx, r12
-    je      .rbl_5916_125
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_125
-    .rbl_5916_125:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_124:
+    call    f_6317
+    mov     rcx, 1
+    sub     rsp, 32
+    call    ExitProcess
+    add     rsp, 32
 .l_5916_123:
-    call    f_6176
-    lea     rax, [rel b_10494]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_127
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 1
-    sub     r12, 16
-    call    f_2486
+.l_5916_122:
     mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 47
+    mov     qword [r12 - 16], 2
     mov     rax, 3
     sub     r12, 16
     mov     rcx, [r12 + rax*8]
     lea     rbx, [r12 + rax*8]
-    .ral_5916_128:
+    .ral_5916_124:
     cmp     rbx, r12
-    je      .rbl_5916_128
+    je      .rbl_5916_124
     mov     rdx, [rbx - 8]
     mov     [rbx], rdx
     sub     rbx, 8
-    jmp     .ral_5916_128
-    .rbl_5916_128:
+    jmp     .ral_5916_124
+    .rbl_5916_124:
     mov     [r12], rcx
     call    f_934
     mov     rcx, 15
@@ -21974,29 +21236,123 @@ f_5916:
     mov     qword [r12], rax
     leave
     ret
-.l_5916_127:
-.l_5916_126:
-    call    f_6176
-    lea     rax, [rel b_10329]
+.l_5916_28:
+    movzx   rax, byte [rel b_7645]
+    test    rax, rax
+    jz      .l_5916_126
+    mov     rax, [r12 + 8]
     mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
+    mov     qword [r12 - 16], 9
+    sub     r12, 16
+    call    f_5825
+    mov     rcx, qword [r12]
+    mov     qword [rbp - 16], rcx
+    mov     rax, qword [rbp - 16]
+    movzx   rax, byte [rax]
+    mov     qword [r12], rax
+    mov     rax, 6
     mov     rbx, qword [r12]
     cmp     rbx, rax
     sete    al
     movzx   rax, al
     add     r12, 8
     test    rax, rax
-    jz      .l_5916_130
+    jz      .l_5916_128
     mov     qword [r12 - 8], -1
+    mov     rax, qword [rbp - 16]
+    mov     qword [r12 - 16], rax
+    mov     rcx, 1
+    mov     rax, qword [r12 - 16]
+    add 	rax, rcx
+    mov     rax, qword [rax]
+    mov     qword [r12 - 16], rax
+    mov     rcx, 1
+    mov     rax, qword [r12 - 16]
+    add 	rax, rcx
+    mov     qword [r12 - 16], rax
+    sub     r12, 16
+    call    f_2486
+    jmp     .l_5916_127
+.l_5916_128:
+    call    f_6138
+    lea     rax, [rel b_14260]
+    mov     qword [r12 - 8], rax
+    sub     r12, 8
+    call    f_6317
+    lea     rax, [rel b_9021]
+    mov     qword [r12 - 8], rax
+    sub     r12, 8
+    call    f_6317
+    lea     rax, [rel b_15030]
+    mov     qword [r12 - 8], rax
+    sub     r12, 8
+    call    f_6317
+    mov     rcx, 1
+    sub     rsp, 32
+    call    ExitProcess
+    add     rsp, 32
+.l_5916_127:
+    jmp     .l_5916_125
+.l_5916_126:
+.l_5916_125:
+    call    f_1815
+    mov     qword [r12 - 8], 9
+    mov     rax, 3
+    sub     r12, 8
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_129:
+    cmp     rbx, r12
+    je      .rbl_5916_129
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_129
+    .rbl_5916_129:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_29:
+    mov     qword [r12 - 8], 0
     mov     qword [r12 - 16], 2
     sub     r12, 16
     call    f_2486
-    call    f_1815
-    mov     qword [r12 - 8], 48
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 12
     mov     rax, 3
-    sub     r12, 8
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_130:
+    cmp     rbx, r12
+    je      .rbl_5916_130
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_130
+    .rbl_5916_130:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_30:
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 0
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 1
+    mov     rax, 3
+    sub     r12, 16
     mov     rcx, [r12 + rax*8]
     lea     rbx, [r12 + rax*8]
     .ral_5916_131:
@@ -22015,29 +21371,69 @@ f_5916:
     mov     qword [r12], rax
     leave
     ret
-.l_5916_130:
-.l_5916_129:
-    call    f_6176
-    lea     rax, [rel b_14503]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_133
-    mov     qword [r12 - 8], -2
-    mov     qword [r12 - 16], 3
+.l_5916_31:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 1
     sub     r12, 16
     call    f_2486
-    call    f_1815
-    mov     qword [r12 - 8], 49
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 7
     mov     rax, 3
-    sub     r12, 8
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_132:
+    cmp     rbx, r12
+    je      .rbl_5916_132
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_132
+    .rbl_5916_132:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_32:
+    mov     qword [r12 - 8], 1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 11
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_133:
+    cmp     rbx, r12
+    je      .rbl_5916_133
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_133
+    .rbl_5916_133:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_33:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 1
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 47
+    mov     rax, 3
+    sub     r12, 16
     mov     rcx, [r12 + rax*8]
     lea     rbx, [r12 + rax*8]
     .ral_5916_134:
@@ -22056,27 +21452,67 @@ f_5916:
     mov     qword [r12], rax
     leave
     ret
-.l_5916_133:
-.l_5916_132:
-    call    f_6176
-    lea     rax, [rel b_11726]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_136
+.l_5916_34:
     mov     qword [r12 - 8], -2
     mov     qword [r12 - 16], 3
     sub     r12, 16
     call    f_2486
     call    f_1815
-    mov     qword [r12 - 8], 50
+    mov     qword [r12 - 8], 49
+    mov     rax, 3
+    sub     r12, 8
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_135:
+    cmp     rbx, r12
+    je      .rbl_5916_135
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_135
+    .rbl_5916_135:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_35:
+    mov     qword [r12 - 8], 1
+    mov     qword [r12 - 16], 0
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 15
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_136:
+    cmp     rbx, r12
+    je      .rbl_5916_136
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_136
+    .rbl_5916_136:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_36:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    call    f_1815
+    mov     qword [r12 - 8], 48
     mov     rax, 3
     sub     r12, 8
     mov     rcx, [r12 + rax*8]
@@ -22097,27 +21533,67 @@ f_5916:
     mov     qword [r12], rax
     leave
     ret
-.l_5916_136:
-.l_5916_135:
-    call    f_6176
-    lea     rax, [rel b_9011]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_139
+.l_5916_37:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 1
+    mov     qword [r12 - 16], 17
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_138:
+    cmp     rbx, r12
+    je      .rbl_5916_138
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_138
+    .rbl_5916_138:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_38:
     mov     qword [r12 - 8], 0
     mov     qword [r12 - 16], 1
     sub     r12, 16
     call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 51
+    mov     qword [r12 - 8], 1
+    mov     qword [r12 - 16], 18
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_139:
+    cmp     rbx, r12
+    je      .rbl_5916_139
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_139
+    .rbl_5916_139:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_39:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 2
+    mov     qword [r12 - 16], 17
     mov     rax, 3
     sub     r12, 16
     mov     rcx, [r12 + rax*8]
@@ -22138,29 +21614,69 @@ f_5916:
     mov     qword [r12], rax
     leave
     ret
-.l_5916_139:
-.l_5916_138:
-    call    f_6176
-    lea     rax, [rel b_16095]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_142
+.l_5916_40:
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 1
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 2
+    mov     qword [r12 - 16], 18
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_141:
+    cmp     rbx, r12
+    je      .rbl_5916_141
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_141
+    .rbl_5916_141:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_41:
     mov     qword [r12 - 8], -1
     mov     qword [r12 - 16], 2
     sub     r12, 16
     call    f_2486
-    call    f_1815
-    mov     qword [r12 - 8], 52
+    mov     qword [r12 - 8], 4
+    mov     qword [r12 - 16], 17
     mov     rax, 3
-    sub     r12, 8
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_142:
+    cmp     rbx, r12
+    je      .rbl_5916_142
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_142
+    .rbl_5916_142:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_42:
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 1
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 4
+    mov     qword [r12 - 16], 18
+    mov     rax, 3
+    sub     r12, 16
     mov     rcx, [r12 + rax*8]
     lea     rbx, [r12 + rax*8]
     .ral_5916_143:
@@ -22179,27 +21695,67 @@ f_5916:
     mov     qword [r12], rax
     leave
     ret
-.l_5916_142:
-.l_5916_141:
-    call    f_6176
-    lea     rax, [rel b_10508]
-    mov     qword [r12 - 8], rax
-    sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_145
-    mov     qword [r12 - 8], -6
-    mov     qword [r12 - 16], 7
+.l_5916_43:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 8
+    mov     qword [r12 - 16], 17
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_144:
+    cmp     rbx, r12
+    je      .rbl_5916_144
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_144
+    .rbl_5916_144:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_44:
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 1
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 8
+    mov     qword [r12 - 16], 18
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_145:
+    cmp     rbx, r12
+    je      .rbl_5916_145
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_145
+    .rbl_5916_145:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_45:
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 2
     sub     r12, 16
     call    f_2486
     mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 53
+    mov     qword [r12 - 16], 32
     mov     rax, 3
     sub     r12, 16
     mov     rcx, [r12 + rax*8]
@@ -22220,29 +21776,69 @@ f_5916:
     mov     qword [r12], rax
     leave
     ret
-.l_5916_145:
-.l_5916_144:
-    call    f_6176
-    lea     rax, [rel b_8225]
-    mov     qword [r12 - 8], rax
+.l_5916_46:
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
+    sub     r12, 16
+    call    f_2486
+    call    f_1815
+    mov     qword [r12 - 8], 52
+    mov     rax, 3
     sub     r12, 8
-    call    f_3887
-    mov     rax, 0
-    mov     rbx, qword [r12]
-    cmp     rbx, rax
-    sete    al
-    movzx   rax, al
-    add     r12, 8
-    test    rax, rax
-    jz      .l_5916_148
-    mov     qword [r12 - 8], 1
-    mov     qword [r12 - 16], 0
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_147:
+    cmp     rbx, r12
+    je      .rbl_5916_147
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_147
+    .rbl_5916_147:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_47:
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 1
     sub     r12, 16
     call    f_2486
     mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 54
+    mov     qword [r12 - 16], 51
     mov     rax, 3
     sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_148:
+    cmp     rbx, r12
+    je      .rbl_5916_148
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_148
+    .rbl_5916_148:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_48:
+    mov     qword [r12 - 8], -2
+    mov     qword [r12 - 16], 3
+    sub     r12, 16
+    call    f_2486
+    call    f_1815
+    mov     qword [r12 - 8], 50
+    mov     rax, 3
+    sub     r12, 8
     mov     rcx, [r12 + rax*8]
     lea     rbx, [r12 + rax*8]
     .ral_5916_149:
@@ -22261,13 +21857,42 @@ f_5916:
     mov     qword [r12], rax
     leave
     ret
-.l_5916_148:
-.l_5916_147:
-    call    f_6176
-    lea     rax, [rel b_12899]
-    mov     qword [r12 - 8], rax
+.l_5916_49:
+    mov     qword [r12 - 8], -3
+    mov     qword [r12 - 16], 3
+    sub     r12, 16
+    call    f_2486
+    call    f_1815
+    mov     qword [r12 - 8], 19
+    mov     rax, 3
     sub     r12, 8
-    call    f_3887
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_150:
+    cmp     rbx, r12
+    je      .rbl_5916_150
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_150
+    .rbl_5916_150:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_4:
+    jmp     .l_5916_0
+.l_5916_1:
+    call    f_6176
+    lea     rax, [rel b_12195]
+    mov     qword [r12 - 8], rax
+    mov     qword [r12 - 16], 6
+    sub     r12, 16
+    call    f_509
     mov     rax, 0
     mov     rbx, qword [r12]
     cmp     rbx, rax
@@ -22276,36 +21901,8 @@ f_5916:
     add     r12, 8
     test    rax, rax
     jz      .l_5916_151
-    mov     qword [r12 - 8], -1
-    mov     qword [r12 - 16], 2
-    sub     r12, 16
-    call    f_2486
-    call    f_1815
-    mov     qword [r12 - 8], 55
-    mov     rax, 3
-    sub     r12, 8
-    mov     rcx, [r12 + rax*8]
-    lea     rbx, [r12 + rax*8]
-    .ral_5916_152:
-    cmp     rbx, r12
-    je      .rbl_5916_152
-    mov     rdx, [rbx - 8]
-    mov     [rbx], rdx
-    sub     rbx, 8
-    jmp     .ral_5916_152
-    .rbl_5916_152:
-    mov     [r12], rcx
-    call    f_934
-    mov     rcx, 15
-    mov     rax, qword [r12]
-    add 	rax, rcx
-    mov     qword [r12], rax
-    leave
-    ret
-.l_5916_151:
-.l_5916_150:
     call    f_6176
-    lea     rax, [rel b_15305]
+    lea     rax, [rel b_10508]
     mov     qword [r12 - 8], rax
     sub     r12, 8
     call    f_3887
@@ -22316,25 +21913,25 @@ f_5916:
     movzx   rax, al
     add     r12, 8
     test    rax, rax
-    jz      .l_5916_154
-    mov     qword [r12 - 8], -2
-    mov     qword [r12 - 16], 3
+    jz      .l_5916_153
+    mov     qword [r12 - 8], -6
+    mov     qword [r12 - 16], 7
     sub     r12, 16
     call    f_2486
-    call    f_1815
-    mov     qword [r12 - 8], 56
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 53
     mov     rax, 3
-    sub     r12, 8
+    sub     r12, 16
     mov     rcx, [r12 + rax*8]
     lea     rbx, [r12 + rax*8]
-    .ral_5916_155:
+    .ral_5916_154:
     cmp     rbx, r12
-    je      .rbl_5916_155
+    je      .rbl_5916_154
     mov     rdx, [rbx - 8]
     mov     [rbx], rdx
     sub     rbx, 8
-    jmp     .ral_5916_155
-    .rbl_5916_155:
+    jmp     .ral_5916_154
+    .rbl_5916_154:
     mov     [r12], rcx
     call    f_934
     mov     rcx, 15
@@ -22343,10 +21940,26 @@ f_5916:
     mov     qword [r12], rax
     leave
     ret
-.l_5916_154:
 .l_5916_153:
+.l_5916_152:
+    jmp     .l_5916_0
+.l_5916_151:
     call    f_6176
-    lea     rax, [rel b_14697]
+    lea     rax, [rel b_10958]
+    mov     qword [r12 - 8], rax
+    mov     qword [r12 - 16], 6
+    sub     r12, 16
+    call    f_509
+    mov     rax, 0
+    mov     rbx, qword [r12]
+    cmp     rbx, rax
+    sete    al
+    movzx   rax, al
+    add     r12, 8
+    test    rax, rax
+    jz      .l_5916_155
+    call    f_6176
+    lea     rax, [rel b_8225]
     mov     qword [r12 - 8], rax
     sub     r12, 8
     call    f_3887
@@ -22358,14 +21971,14 @@ f_5916:
     add     r12, 8
     test    rax, rax
     jz      .l_5916_157
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 1
+    mov     qword [r12 - 8], 1
+    mov     qword [r12 - 16], 0
     sub     r12, 16
     call    f_2486
-    call    f_1815
-    mov     qword [r12 - 8], 57
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 54
     mov     rax, 3
-    sub     r12, 8
+    sub     r12, 16
     mov     rcx, [r12 + rax*8]
     lea     rbx, [r12 + rax*8]
     .ral_5916_158:
@@ -22387,7 +22000,7 @@ f_5916:
 .l_5916_157:
 .l_5916_156:
     call    f_6176
-    lea     rax, [rel b_13863]
+    lea     rax, [rel b_12899]
     mov     qword [r12 - 8], rax
     sub     r12, 8
     call    f_3887
@@ -22399,14 +22012,14 @@ f_5916:
     add     r12, 8
     test    rax, rax
     jz      .l_5916_160
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 1
+    mov     qword [r12 - 8], -1
+    mov     qword [r12 - 16], 2
     sub     r12, 16
     call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 58
+    call    f_1815
+    mov     qword [r12 - 8], 55
     mov     rax, 3
-    sub     r12, 16
+    sub     r12, 8
     mov     rcx, [r12 + rax*8]
     lea     rbx, [r12 + rax*8]
     .ral_5916_161:
@@ -22428,7 +22041,7 @@ f_5916:
 .l_5916_160:
 .l_5916_159:
     call    f_6176
-    lea     rax, [rel b_13341]
+    lea     rax, [rel b_15305]
     mov     qword [r12 - 8], rax
     sub     r12, 8
     call    f_3887
@@ -22440,14 +22053,14 @@ f_5916:
     add     r12, 8
     test    rax, rax
     jz      .l_5916_163
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 1
+    mov     qword [r12 - 8], -2
+    mov     qword [r12 - 16], 3
     sub     r12, 16
     call    f_2486
-    mov     qword [r12 - 8], 0
-    mov     qword [r12 - 16], 59
+    call    f_1815
+    mov     qword [r12 - 8], 56
     mov     rax, 3
-    sub     r12, 16
+    sub     r12, 8
     mov     rcx, [r12 + rax*8]
     lea     rbx, [r12 + rax*8]
     .ral_5916_164:
@@ -22469,6 +22082,132 @@ f_5916:
 .l_5916_163:
 .l_5916_162:
     call    f_6176
+    lea     rax, [rel b_14697]
+    mov     qword [r12 - 8], rax
+    sub     r12, 8
+    call    f_3887
+    mov     rax, 0
+    mov     rbx, qword [r12]
+    cmp     rbx, rax
+    sete    al
+    movzx   rax, al
+    add     r12, 8
+    test    rax, rax
+    jz      .l_5916_166
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 1
+    sub     r12, 16
+    call    f_2486
+    call    f_1815
+    mov     qword [r12 - 8], 57
+    mov     rax, 3
+    sub     r12, 8
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_167:
+    cmp     rbx, r12
+    je      .rbl_5916_167
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_167
+    .rbl_5916_167:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_166:
+.l_5916_165:
+    call    f_6176
+    lea     rax, [rel b_13863]
+    mov     qword [r12 - 8], rax
+    sub     r12, 8
+    call    f_3887
+    mov     rax, 0
+    mov     rbx, qword [r12]
+    cmp     rbx, rax
+    sete    al
+    movzx   rax, al
+    add     r12, 8
+    test    rax, rax
+    jz      .l_5916_169
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 1
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 58
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_170:
+    cmp     rbx, r12
+    je      .rbl_5916_170
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_170
+    .rbl_5916_170:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_169:
+.l_5916_168:
+    call    f_6176
+    lea     rax, [rel b_13341]
+    mov     qword [r12 - 8], rax
+    sub     r12, 8
+    call    f_3887
+    mov     rax, 0
+    mov     rbx, qword [r12]
+    cmp     rbx, rax
+    sete    al
+    movzx   rax, al
+    add     r12, 8
+    test    rax, rax
+    jz      .l_5916_172
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 1
+    sub     r12, 16
+    call    f_2486
+    mov     qword [r12 - 8], 0
+    mov     qword [r12 - 16], 59
+    mov     rax, 3
+    sub     r12, 16
+    mov     rcx, [r12 + rax*8]
+    lea     rbx, [r12 + rax*8]
+    .ral_5916_173:
+    cmp     rbx, r12
+    je      .rbl_5916_173
+    mov     rdx, [rbx - 8]
+    mov     [rbx], rdx
+    sub     rbx, 8
+    jmp     .ral_5916_173
+    .rbl_5916_173:
+    mov     [r12], rcx
+    call    f_934
+    mov     rcx, 15
+    mov     rax, qword [r12]
+    add 	rax, rcx
+    mov     qword [r12], rax
+    leave
+    ret
+.l_5916_172:
+.l_5916_171:
+    jmp     .l_5916_0
+.l_5916_155:
+.l_5916_0:
+    call    f_6176
     lea     rax, [rel b_300]
     mov     qword [r12 - 8], rax
     mov     qword [r12 - 16], 54
@@ -22485,10 +22224,10 @@ f_5916:
     movzx   rax, al
     add     r12, 8
     test    rax, rax
-    jz      .l_5916_166
+    jz      .l_5916_175
     movzx   rax, byte [rel b_7645]
     test    rax, rax
-    jz      .l_5916_168
+    jz      .l_5916_177
     mov     rax, qword [rbp - 8]
     mov     qword [r12 - 8], rax
     lea     rax, [rel b_300]
@@ -22508,7 +22247,7 @@ f_5916:
     movzx   rax, al
     add     r12, 8
     test    rax, rax
-    jz      .l_5916_170
+    jz      .l_5916_179
     call    f_6138
     lea     rax, [rel b_11774]
     mov     qword [r12 - 8], rax
@@ -22524,8 +22263,8 @@ f_5916:
     sub     rsp, 32
     call    ExitProcess
     add     rsp, 32
-.l_5916_170:
-.l_5916_169:
+.l_5916_179:
+.l_5916_178:
     mov     rax, qword [rbp - 8]
     mov     qword [r12 - 8], rax
     lea     rax, [rel b_300]
@@ -22566,9 +22305,9 @@ f_5916:
     mov     qword [r12 + 8], rax
     mov     qword [r12], rbx
     call    f_2486
-    jmp     .l_5916_167
-.l_5916_168:
-.l_5916_167:
+    jmp     .l_5916_176
+.l_5916_177:
+.l_5916_176:
     mov     rax, qword [rbp - 8]
     mov     qword [r12 - 8], rax
     mov     qword [r12 - 16], 4
@@ -22576,14 +22315,14 @@ f_5916:
     sub     r12, 16
     mov     rcx, [r12 + rax*8]
     lea     rbx, [r12 + rax*8]
-    .ral_5916_171:
+    .ral_5916_180:
     cmp     rbx, r12
-    je      .rbl_5916_171
+    je      .rbl_5916_180
     mov     rdx, [rbx - 8]
     mov     [rbx], rdx
     sub     rbx, 8
-    jmp     .ral_5916_171
-    .rbl_5916_171:
+    jmp     .ral_5916_180
+    .rbl_5916_180:
     mov     [r12], rcx
     call    f_934
     mov     rcx, 15
@@ -22592,8 +22331,8 @@ f_5916:
     mov     qword [r12], rax
     leave
     ret
-.l_5916_166:
-.l_5916_165:
+.l_5916_175:
+.l_5916_174:
     call    f_6176
     lea     rax, [rel b_359]
     mov     qword [r12 - 8], rax
@@ -22607,7 +22346,7 @@ f_5916:
     movzx   rax, al
     add     r12, 8
     test    rax, rax
-    jz      .l_5916_173
+    jz      .l_5916_182
     mov     qword [r12 - 8], 1
     mov     qword [r12 - 16], 0
     sub     r12, 16
@@ -22618,20 +22357,20 @@ f_5916:
     sub     r12, 8
     mov     rcx, [r12 + rax*8]
     lea     rbx, [r12 + rax*8]
-    .ral_5916_174:
+    .ral_5916_183:
     cmp     rbx, r12
-    je      .rbl_5916_174
+    je      .rbl_5916_183
     mov     rdx, [rbx - 8]
     mov     [rbx], rdx
     sub     rbx, 8
-    jmp     .ral_5916_174
-    .rbl_5916_174:
+    jmp     .ral_5916_183
+    .rbl_5916_183:
     mov     [r12], rcx
     call    f_934
     leave
     ret
-.l_5916_173:
-.l_5916_172:
+.l_5916_182:
+.l_5916_181:
     call    f_4662
     leave
     ret
@@ -25202,7 +24941,7 @@ f_6220:
 .l_6220_29:
     lea     rax, [rel b_8873]
     mov     qword [r12 - 8], rax
-    lea     rax, [rel b_10576]
+    lea     rax, [rel b_10577]
     mov     qword [r12 - 16], rax
     sub     r12, 16
     call    f_3331
@@ -25397,13 +25136,17 @@ f_6220:
     mov     qword [r12 - 8], rax
     sub     r12, 8
     call    f_6962
-    lea     rax, [rel b_11207]
+    lea     rax, [rel b_8966]
     mov     qword [r12 - 8], rax
     sub     r12, 8
     call    f_6962
     call    f_7283
     call    f_3176
     lea     rax, [rel b_8646]
+    mov     qword [r12 - 8], rax
+    sub     r12, 8
+    call    f_6962
+    lea     rax, [rel b_8841]
     mov     qword [r12 - 8], rax
     sub     r12, 8
     call    f_6962
@@ -25433,7 +25176,7 @@ f_6220:
     call    f_6412
     call    f_1612
     call    f_3809
-    lea     rax, [rel b_10495]
+    lea     rax, [rel b_10494]
     mov     qword [r12 - 8], rax
     sub     r12, 8
     call    f_6962
@@ -28339,7 +28082,14 @@ f_6871:
     sub     rsp, 8
     mov     rax, qword [rel b_4722]
     mov     qword [r12 - 8], rax
-    sub     r12, 8
+    lea     rax, [rel b_6246]
+    mov     qword [r12 - 16], rax
+    mov     qword [r12 - 24], 8
+    sub     r12, 24
+    call    f_3545
+    mov     rax, qword [r12]
+    mov     rax, qword [rax]
+    mov     qword [r12], rax
     call    f_6317
     lea     rax, [rel b_11620]
     mov     qword [r12 - 8], rax
@@ -34879,7 +34629,6 @@ section .rodata
     b_8264 db "    sub     x12, x12, ",0
     b_8271 db "    mov     qword [rsp+40], 80h",10,0
     b_8325 db "    jg      .csl_",0
-    b_8327 db "'pick' has undefined stack effects",10,0
     b_8410 db "    // OP_RET",10,0
     b_8420 db "Macro expansion cannot exceed depth ",0
     b_8422 db "x0",0
@@ -34899,7 +34648,6 @@ section .rodata
     b_8520 db "&",0
     b_8534 db "section .text",10,0
     b_8549 db "WARNING: 'use' directive failed to open file '",0
-    b_8552 db "__OP_PICK",0
     b_8570 db "    lea     r12, [bsp + ",0
     b_8586 db "pub",0
     b_8587 db "Macro '",0
@@ -34911,7 +34659,6 @@ section .rodata
     b_8663 db "    b       .ffl_",0
     b_8669 db "r9",0
     b_8683 db "    // OP_PUSH_BUF",10,0
-    b_8686 db "Expected literal integer, literal char, or enum variant for 'case' condition",10,0
     b_8699 db "Invalid type casting",10,0
     b_8700 db "    call    rax",10,0
     b_8704 db "./",0
@@ -34931,6 +34678,7 @@ section .rodata
     b_8818 db "    mov     [rsp-8], rax",10,0
     b_8835 db "Duplicate 'case' condition for ",0
     b_8838 db "lt",0
+    b_8841 db "    cmp     x0, x1",10,0
     b_8845 db "    mov     rax, -1",10,0
     b_8856 db "' is never used",10,0
     b_8864 db "    sub     rsp, 32+8",10,0
@@ -34940,16 +34688,15 @@ section .rodata
     b_8892 db "    mov     rdx, 0",10,0
     b_8913 db "    add     rsp, 32",10,0
     b_8916 db "Buffer (",0
-    b_8922 db "__OP_NIP",0
     b_8933 db "Unrecognized type",10,0
     b_8948 db "OP_GE",0
     b_8952 db "raise",0
     b_8965 db "    ; OP_PICK",10,0
+    b_8966 db "    ldr     x1, =",0
     b_8980 db "    jnz     .cll_",0
     b_8987 db "    mov     rax, 0",10,0
     b_9005 db "setl    ",0
     b_9007 db "mul",0
-    b_9011 db "__OP_FCLOSE",0
     b_9021 db "roll",0
     b_9031 db "    call    ReadFile",10,0
     b_9044 db "Usage: ",0
@@ -34991,7 +34738,6 @@ section .rodata
     b_9368 db "    ; OP_CALL",10,0
     b_9378 db "' was never defined",10,0
     b_9391 db "|=",0
-    b_9403 db "__OP_CALL",0
     b_9414 db "        .skip ",0
     b_9426 db "' must be defined in global scope",10,0
     b_9438 db "'else-if' block must have consistent local stack size ('if' ",0
@@ -35028,12 +34774,12 @@ section .rodata
     b_9661 db "global _start",10,0
     b_9676 db "CloseHandle",0
     b_9681 db "    .fel_",0
-    b_9683 db "__OP_OVER",0
     b_9710 db "    cmp     rbx, r12",10,0
     b_9725 db "ERROR: Failed to write string to output file",10,0
     b_9736 db "    ldr     x1, [x0]",10,0
     b_9749 db "Expected braces for 'if' directive",10,0
     b_9754 db "Buffer '",0
+    b_9764 db "Unrecognized opcode '",0
     b_9768 db "    ldr     w0, [x0]",10,0
     b_9774 db "    leave",10,0
     b_9799 db "_",0
@@ -35044,7 +34790,6 @@ section .rodata
     b_9874 db "; ",0
     b_9893 db "'for' condition cannot grow the local stack (before ",0
     b_9897 db "    .fwl_",0
-    b_9903 db "__OP_FETCH1",0
     b_9927 db "    add     rsp, 32+8",10,0
     b_9952 db "^=",0
     b_9956 db "sar",0
@@ -35068,10 +34813,8 @@ section .rodata
     b_10179 db "-=",0
     b_10188 db "    ldr     x0, =",0
     b_10235 db ":",10,0
-    b_10288 db "__OP_SHL",0
     b_10318 db "Invalid struct name",10,0
     b_10326 db ", lsl #12",10,0
-    b_10329 db "__OP_FOPEN",0
     b_10343 db "ERROR: Invalid target '",0
     b_10349 db "toks_mem",0
     b_10359 db "section '.bss' writeable",10,0
@@ -35081,13 +34824,11 @@ section .rodata
     b_10410 db ") db 0",10,0
     b_10424 db "section .rodata",10,0
     b_10432 db "    test    rax, rax",10,0
-    b_10442 db "__OP_STORE4",0
     b_10443 db "    je      .rbl_",0
     b_10446 db "extern LocalAlloc",10,0
     b_10465 db "    ldr     x0, [x0]",10,0
     b_10483 db "    ldr     x0, [sp]",10,0
-    b_10494 db "__OP_EXIT",0
-    b_10495 db "    b.gt    .l_",0
+    b_10494 db "    b.gt    .l_",0
     b_10499 db "stack_effects_mem",0
     b_10504 db "    call    WideCharToMultiByte",10,0
     b_10508 db "__LIN_syscall",0
@@ -35097,9 +34838,9 @@ section .rodata
     b_10543 db ", 'else' ",0
     b_10545 db "OP_SUB",0
     b_10558 db "continue",0
-    b_10576 db "OP_SHL",0
+    b_10576 db "'call' has undefined stack effects",10,0
+    b_10577 db "OP_SHL",0
     b_10589 db "ge",0
-    b_10610 db "__OP_DIVMOD",0
     b_10619 db "    lsr     x0, x0, #3",10,0
     b_10627 db "char(",0
     b_10639 db "rdx",0
@@ -35109,7 +34850,6 @@ section .rodata
     b_10679 db " bytes) cannot be automatically assigned to",10,0
     b_10707 db "+=",0
     b_10716 db "Expected identifer for field name",10,0
-    b_10741 db "__OP_FETCH4",0
     b_10743 db "Private function '",0
     b_10777 db "    push    rbp",10,0
     b_10796 db "    b.ne    .l_",0
@@ -35120,12 +34860,14 @@ section .rodata
     b_10842 db "'continue' can only be used within loops",10,0
     b_10845 db "=",0
     b_10867 db "' already defined for enum '",0
+    b_10868 db "Byte literals must not exceed 8 bytes",10,0
     b_10889 db "    mov     qword [",0
     b_10902 db "    // OP_ROLL",10,0
     b_10903 db "File paths must not contain '../'",10,0
     b_10917 db "setge   ",0
     b_10923 db "    ldrh    w0, [x0]",10,0
     b_10945 db "Expected message for 'raise' directive",10,0
+    b_10958 db "__WIN_",0
     b_10967 db "Local stack underflow",10,0
     b_10975 db "Item cannot overwrite intrinsic opcode",10,0
     b_10976 db ", outside ",0
@@ -35148,24 +34890,21 @@ section .rodata
     b_11167 db "    ; OP_FCLOSE",10,0
     b_11168 db "nasm",0
     b_11191 db "type_mem",0
-    b_11207 db "    cmp     x0, ",0
     b_11211 db "    // OP_DEPTH",10,0
     b_11224 db "    cmp     rbx, rax",10,0
     b_11235 db "format ELF64",10,0
     b_11238 db "    mov     rax, qword [",0
     b_11239 db "    add     rsp, 32+24",10,0
-    b_11254 db "__OP_ADD",0
+    b_11244 db "Expected literal integer, literal char, literal bytes, or enum variant for 'case' condition",10,0
     b_11262 db " + ",0
     b_11266 db "setle   ",0
     b_11272 db "OS_LINUX",0
-    b_11280 db "__OP_STORE1",0
     b_11321 db "    mov     x8, #56",10,0
     b_11351 db "rdi",0
     b_11360 db "Invalid initialization value for non-static buffer '",0
     b_11384 db "Invalid initialization value for buffer '",0
     b_11385 db "extern LocalFree",10,0
     b_11412 db "[",0
-    b_11413 db "Invalid 'case' condition",10,0
     b_11418 db "static",0
     b_11419 db "    svc     #0",10,0
     b_11423 db "undef",0
@@ -35194,19 +34933,16 @@ section .rodata
     b_11662 db 92,"?",0
     b_11689 db "    ; OP_GETCWD",10,0
     b_11711 db "x2",0
-    b_11726 db "__OP_FWRITE",0
     b_11728 db "--optimize",0
     b_11746 db ".",0
     b_11750 db "    mov     x2, #577",10,0
     b_11768 db "    sub     sp, sp, x0",10,0
     b_11774 db "Function '",0
     b_11786 db "if",0
-    b_11822 db "__OP_DROP",0
     b_11840 db "OP_MUL",0
     b_11841 db "COMPILER ERROR: Compilation completed with a stack depth of ",0
     b_11861 db "extern CommandLineToArgvW",10,0
     b_11866 db "macro",0
-    b_11884 db "__OP_SWAP",0
     b_11885 db "' must have values in ascending order",10,0
     b_11903 db "    // OP_GETCWD",10,0
     b_11905 db "    je      .fwl_",0
@@ -35224,15 +34960,12 @@ section .rodata
     b_11996 db "    b_",0
     b_12002 db "Variant '",0
     b_12023 db "    blr     x0",10,0
-    b_12034 db "__OP_AND",0
     b_12037 db ": ",0
     b_12040 db "WARNING: 'use' directive failed to read file '",0
-    b_12055 db "__OP_STORE8",0
     b_12064 db "    mov     qword [rsp+40], rax",10,0
     b_12077 db "    rep     movsb",10,0
     b_12092 db "    mov     rcx, 64",10,0
     b_12103 db "ERROR: Unsupported OS '",0
-    b_12118 db "__OP_STORE2",0
     b_12121 db "    mov     x29, sp",10,0
     b_12122 db "extern GetStdHandle",10,0
     b_12125 db ".global _start",10,0
@@ -35243,6 +34976,7 @@ section .rodata
     b_12167 db "    mov     rax, 1",10,0
     b_12171 db ", after ",0
     b_12176 db "    ; OP_PUSH_FN",10,0
+    b_12195 db "__LIN_",0
     b_12205 db "extern WriteFile",10,0
     b_12214 db "    mov     rax, [rsp]",10,0
     b_12218 db " dq ",0
@@ -35265,7 +34999,6 @@ section .rodata
     b_12435 db "    mov     ",0
     b_12437 db 92,"0",0
     b_12446 db "../",0
-    b_12447 db "__OP_OR",0
     b_12452 db "    mov     qword [rsp+56], 0",10,0
     b_12454 db "]",10,0
     b_12458 db "    // OP_JMP",10,0
@@ -35279,13 +35012,10 @@ section .rodata
     b_12549 db "x5",0
     b_12551 db "    // OP_FCLOSE",10,0
     b_12553 db "    sub     rax, r12",10,0
-    b_12554 db "__OP_MEMCPY",0
-    b_12555 db "__OP_LT",0
     b_12562 db "    str     ",0
     b_12577 db "    lea     rbx, [r12 + rax*8]",10,0
     b_12592 db "Expected name for 'macro' directive",10,0
     b_12610 db "Expected identifier for 'flag' directive",10,0
-    b_12618 db "__OP_NOT",0
     b_12627 db "    // OP_FREAD",10,0
     b_12631 db "struct",0
     b_12659 db "    movzx   rax, al",10,0
@@ -35324,8 +35054,7 @@ section .rodata
     b_13045 db "    mov     [rbx], rdx",10,0
     b_13063 db "' already defined for struct '",0
     b_13067 db 92,92,0
-    b_13085 db "__OP_RET",0
-    b_13086 db "], cl",10,0
+    b_13085 db "], cl",10,0
     b_13088 db "]",0
     b_13098 db "    sub     r12, ",0
     b_13106 db "    mov     x8, #57",10,0
@@ -35341,7 +35070,6 @@ section .rodata
     b_13218 db "    // ",0
     b_13256 db "COMPILER ERROR: Compilation completed with a scope depth of ",0
     b_13261 db "flag",0
-    b_13267 db "__OP_LE",0
     b_13300 db "    mov     rax, [r12 + rax*8]",10,0
     b_13313 db "ERROR: Failed to obtain current working directory",10,0
     b_13317 db "    add     x0, x0, :lo12:bsp",10,0
@@ -35379,7 +35107,6 @@ section .rodata
     b_13565 db "    add     x0, x0, #",0
     b_13574 db "FILE_START",0
     b_13575 db "    sdiv    x2, x0, x1",10,0
-    b_13577 db "__OP_SHR",0
     b_13580 db ": ERROR: ",0
     b_13595 db " - ($ - b_",0
     b_13627 db "OP_OR",0
@@ -35403,7 +35130,6 @@ section .rodata
     b_13859 db "    sub     x0, x0, #8",10,0
     b_13863 db "__WIN_LocalFree",0
     b_13871 db "Invalid enum definition",10,0
-    b_13902 db "__OP_MUL",0
     b_13922 db "    mov     r9, -1",10,0
     b_13930 db "OP_XOR",0
     b_13931 db "Struct '",0
@@ -35414,7 +35140,6 @@ section .rodata
     b_13969 db "Expected stack effect signature for 'assume' block",10,0
     b_13976 db "    ; OP_STORE",10,0
     b_13987 db 92,34,0
-    b_13991 db "__OP_EQ",0
     b_14000 db "    cbz     x0, .l_",0
     b_14001 db "    sub     x0, x29, #",0
     b_14006 db "    mov     rbp, rsp",10,0
@@ -35439,7 +35164,6 @@ section .rodata
     b_14124 db "    mov     rax, [r12]",10,0
     b_14125 db "    mov     rax, 3",10,0
     b_14138 db "Public items must be defined at global scope",10,0
-    b_14146 db "__OP_SAR",0
     b_14162 db "x1",0
     b_14172 db "    adrp    x0, f_",0
     b_14176 db "TOOLCHAIN_GCC",0
@@ -35452,7 +35176,6 @@ section .rodata
     b_14226 db "Invalid reference depth of ",0
     b_14239 db "    mov     rdx, [rbx - 8]",10,0
     b_14251 db "Total data usage cannot exceed ",0
-    b_14257 db "__OP_NOOP",0
     b_14258 db " ",9,"x0, x1, x0",10,0
     b_14260 db "'",0
     b_14261 db "extern CloseHandle",10,0
@@ -35466,7 +35189,6 @@ section .rodata
     b_14307 db "__OP_",0
     b_14345 db "    ; OP_JCMPNE",10,0
     b_14348 db "    ; OP_PUSH_VAR, OP_STORE",10,0
-    b_14364 db "__OP_ROT",0
     b_14365 db 92,"f",0
     b_14372 db "    mov     rdx, 577",10,0
     b_14389 db "    mov     x3, #420",10,0
@@ -35477,13 +35199,11 @@ section .rodata
     b_14466 db "Invalid parameter in definition for macro '",0
     b_14491 db 92,"r",0
     b_14498 db " ",9,"rax, ",0
-    b_14503 db "__OP_FREAD",0
     b_14544 db "    ; OP_DIVMOD",10,0
     b_14565 db "    .csl_",0
     b_14590 db "gt",0
     b_14591 db "    mov     rax, [rel windata]",10,0
-    b_14615 db "call",0
-    b_14616 db "    ; OP_PUSH_INT",10,0
+    b_14615 db "    ; OP_PUSH_INT",10,0
     b_14617 db "(){}[],",0
     b_14621 db "eor",0
     b_14626 db "    b       .fel_",0
@@ -35492,7 +35212,7 @@ section .rodata
     b_14636 db "--debug",0
     b_14646 db "', expected <architecture>-<OS>-<toolchain>",10,0
     b_14653 db "    mov     rax, bsp + ",0
-    b_14662 db "__OP_NE",0
+    b_14681 db "    cmp     qword [rsp-8], rax",10,0
     b_14682 db "Expected braces for 'default' block",10,0
     b_14686 db "EOF",0
     b_14693 db "    b.eq    .rbl_",0
@@ -35509,7 +35229,6 @@ section .rodata
     b_14805 db "    mov     eax, dword [",0
     b_14807 db "Invalid hexadecimal integer literal",10,0
     b_14824 db "'",10,0
-    b_14839 db "__OP_SUB",0
     b_14862 db "    b.eq    .frl_",0
     b_14903 db "GetCurrentDirectoryA",0
     b_14907 db "Expected endquote after valid character '",0
@@ -35560,9 +35279,9 @@ section .rodata
     b_15367 db "' following 'pub'",10,0
     b_15374 db "    cmp     x0, #2",10,0
     b_15381 db "setg    ",0
-    b_15387 db "assume",0
     b_15390 db ", #",0
     b_15397 db "File paths must not contain './'",10,0
+    b_15401 db "pick",0
     b_15402 db "    ; OP_FETCH",10,0
     b_15408 db "    bsp:",0
     b_15434 db "    jmp     .ffl_",0
@@ -35574,19 +35293,15 @@ section .rodata
     b_15502 db "debug",0
     b_15504 db ".section .data",10,0
     b_15508 db "sete    ",0
-    b_15511 db "__OP_DUP",0
-    b_15512 db "__OP_GE",0
     b_15536 db "    add     r12, ",0
     b_15549 db "rsi",0
     b_15572 db "fail",0
-    b_15580 db "__OP_FETCH8",0
     b_15597 db "0",10,0
     b_15599 db "    mov     rbx, rcx",10,0
     b_15607 db ": WARNING: ",0
     b_15612 db "    movzx   rax, byte [",0
     b_15618 db "Invalid escape character '",92,0
     b_15629 db "CORE",0
-    b_15643 db "__OP_FETCH2",0
     b_15648 db "extern ExitProcess",10,0
     b_15662 db "ERROR: flag '",0
     b_15665 db "@",0
@@ -35596,13 +35311,11 @@ section .rodata
     b_15717 db "    ldrb    w3, [x2], #1",10,0
     b_15731 db "    ; OP_CMP",10,0
     b_15736 db "    mov     byte [",0
-    b_15737 db "__OP_XOR",0
     b_15748 db "    add     x12, x12, ",0
     b_15767 db "    ; WIN_LocalAlloc",10,0
     b_15774 db "    mov     sp, x29",10,0
     b_15782 db "ERROR: Function '",0
     b_15786 db "section .data",10,0
-    b_15794 db "__OP_DEPTH",0
     b_15805 db "Invalid value for enum variant '",0
     b_15826 db "    jnz     .lal_",0
     b_15866 db "    ldr     x0, [sp, #-8]",10,0
@@ -35625,19 +35338,16 @@ section .rodata
     b_16048 db "COMPILER ERROR: Compilation completed with an loop effect depth of ",0
     b_16049 db "    movzx   rax, word [",0
     b_16054 db "struct_fields_mem",0
-    b_16095 db "__OP_GETCWD",0
     b_16096 db "rax",0
     b_16104 db 92,"v",0
     b_16125 db "{",0
     b_16130 db "    call    CreateFileA",10,0
     b_16150 db "Public preprocessor items can only be defined at the global scope",10,0
-    b_16154 db "__OP_ROLL",0
     b_16159 db "    adrp    x0, ",0
     b_16163 db "    // OP_PRE_CMP",10,0
     b_16201 db "COMPILER ERROR: Compilation completed with an alloc depth of ",0
     b_16202 db "    ; OP_DEPTH",10,0
     b_16218 db "Invalid buffer name",10,0
-    b_16224 db "__OP_GT",0
     b_16240 db "public _start",10,0
     b_16244 db " after 'pub'",10,0
     b_16253 db "    add     x0, x0, :lo12:",0

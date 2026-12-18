@@ -364,7 +364,8 @@ static char[32] push_cache
         "    // OP_CMP\n"coms_dbg
         flush_push_cache
         "    ldr     x0, [sp, #-8]\n"coms
-        "    cmp     x0, "coms viewod com "\n"coms
+        "    ldr     x1, ="coms viewod com "\n"coms
+        "    cmp     x0, x1\n"coms
     }
     case OKind.JCMPL {
         "    // OP_JCMPL\n"coms_dbg

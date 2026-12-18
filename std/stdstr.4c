@@ -36,9 +36,8 @@ pub :strcpy (&char &char --) {
 // &src &dest n --
 pub :strncpy (&char &char int --) {
     var int n: {}
-    if over strlen n < { over strlen =n }
-    0 over n+ 1+ =(char)
-    n memcpy
+    var int len: {over strlen 1+}
+    if n len < { n } else { len } memcpy
 }
 
 // &src &dest --

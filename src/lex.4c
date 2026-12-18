@@ -6,10 +6,10 @@
 #use "token.4c"
 
 static int line
-static &char file
+static int file
 
 :lex_error {
-    file puts ":"puts line put ": ERROR: "puts
+    file FILE_SET map_idx(&char) puts ":"puts line put ": ERROR: "puts
 }
 
 // src_ptr -- src_ptr char
@@ -201,35 +201,44 @@ static &char file
     swap
 }
 
-#macro match_ident_token(token_str, token_id) {
-    if dup token_str strcmp not {
-        0 token_id file line &toks_mem tok_push
+// src_ptr -- new_src_ptr
+:lex_ident {
+    view_ident
+
+    if dup strlen 8 > {
+        TKind.IDENT file line &toks_mem tok_push
+        return
+    }
+
+    #macro match_ident_token(token_id) {
+        0 (token_id) file line &toks_mem tok_push
         // -- new_src_ptr n_chars
         STRS_MEM stack_top swap -
         &strs_mem stack_len swap - &strs_mem=(int)
         return
     }
-}
 
-// src_ptr -- new_src_ptr
-:lex_ident {
-    view_ident
-    match_ident_token("if", TKind.IF)
-    match_ident_token("else", TKind.ELSE)
-    match_ident_token("switch", TKind.SWITCH)
-    match_ident_token("case", TKind.CASE)
-    match_ident_token("default", TKind.DEFAULT)
-    match_ident_token("while", TKind.WHILE)
-    match_ident_token("for", TKind.FOR)
-    match_ident_token("continue", TKind.CONTINUE)
-    match_ident_token("break", TKind.BREAK)
-    match_ident_token("static", TKind.STATIC)
-    match_ident_token("var", TKind.VAR)
-    match_ident_token("enum", TKind.ENUM)
-    match_ident_token("struct", TKind.STRUCT)
-    match_ident_token("union", TKind.UNION)
-    match_ident_token("pub", TKind.PUB)
-    match_ident_token("assume", TKind.ASSUME)
+    var int to_check: 0
+    dup &to_check 8 strncpy
+    switch to_check {
+        case b"if" { match_ident_token(TKind.IF) }
+        case b"else" { match_ident_token(TKind.ELSE) }
+        case b"switch" { match_ident_token(TKind.SWITCH) }
+        case b"case" { match_ident_token(TKind.CASE) }
+        case b"default" { match_ident_token(TKind.DEFAULT) }
+        case b"while" { match_ident_token(TKind.WHILE) }
+        case b"for" { match_ident_token(TKind.FOR) }
+        case b"continue" { match_ident_token(TKind.CONTINUE) }
+        case b"break" { match_ident_token(TKind.BREAK) }
+        case b"static" { match_ident_token(TKind.STATIC) }
+        case b"var" { match_ident_token(TKind.VAR) }
+        case b"enum" { match_ident_token(TKind.ENUM) }
+        case b"struct" { match_ident_token(TKind.STRUCT) }
+        case b"union" { match_ident_token(TKind.UNION) }
+        case b"pub" { match_ident_token(TKind.PUB) }
+        case b"assume" { match_ident_token(TKind.ASSUME) }
+    }
+
     TKind.IDENT file line &toks_mem tok_push
     return
 }
@@ -316,6 +325,18 @@ pub :lex_src {
                 else lex_tagged_ident('%', TKind.SIZE)
                 else if (viewc '/' ==) (over 1+ (char) '/' ==) & {
                     while viewc dup ('\n' !=) swap (flag) & { 1+ }
+                } else if (viewc 'b' ==) (over 1+ (char) '"' ==) & {
+                    1+
+                    var &char ref: {view_str}
+                    if ref strlen 8 > {
+                        lex_error "Byte literals must not exceed 8 bytes\n"puts
+                        1 exit
+                    }
+
+                    var int buf: 0
+                    ref &buf 8 strncpy
+
+                    buf TKind.INT file line &toks_mem tok_push
                 } else if (viewc '-' ==) (over 1+ (char) '-' ==) & {
                     0 TKind.STACK_SEP file line &toks_mem tok_push
                     2+
